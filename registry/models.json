@@ -1,0 +1,288 @@
+{
+  "source": "DeltaX Informe Modelos Predictivos 2026-12-25",
+  "status": "research_candidates",
+  "entries": [
+    {
+      "id": 1,
+      "name": "TimesFM",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 2,
+      "name": "Chronos",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 3,
+      "name": "Moirai",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 4,
+      "name": "Lag-Llama",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 5,
+      "name": "AquaCrop",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 6,
+      "name": "ASIS",
+      "status": "pending_verification",
+      "kind": "platform_or_tool"
+    },
+    {
+      "id": 7,
+      "name": "RothC",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 8,
+      "name": "Prithvi WxC",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 9,
+      "name": "AIFS",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 10,
+      "name": "HungerMap LIVE",
+      "status": "pending_verification",
+      "kind": "platform_or_tool"
+    },
+    {
+      "id": 11,
+      "name": "CAF2021",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 12,
+      "name": "DSSAT",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 13,
+      "name": "APSIM",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 14,
+      "name": "SIMPLE",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 15,
+      "name": "Banana-N",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 16,
+      "name": "AgWise",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 17,
+      "name": "QUEFTS + ML",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 18,
+      "name": "IMPACT",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 19,
+      "name": "Adaptation Framework",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 20,
+      "name": "VM0042",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 21,
+      "name": "VMD0053",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 22,
+      "name": "SOC Guidelines",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 23,
+      "name": "CENTURY",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 24,
+      "name": "DayCent",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 25,
+      "name": "DNDC",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 26,
+      "name": "ICBM",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 27,
+      "name": "Yasso",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 28,
+      "name": "NDICEA",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 29,
+      "name": "MINIP",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 30,
+      "name": "SALUS",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 31,
+      "name": "SNAP",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 32,
+      "name": "SNAPGRAZE",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 33,
+      "name": "ORYZA",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 34,
+      "name": "Rothamsted Landscape Model",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 35,
+      "name": "VSD+",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 36,
+      "name": "DynACof",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 37,
+      "name": "WaNuLCAS",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 38,
+      "name": "CO2FIX",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 39,
+      "name": "LISF",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 40,
+      "name": "CARD",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 41,
+      "name": "ISIMIP",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 42,
+      "name": "CLIMADA",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 43,
+      "name": "Oasis LMF",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 44,
+      "name": "UFS",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    },
+    {
+      "id": 45,
+      "name": "UFS Analysis",
+      "status": "pending_verification",
+      "kind": "platform_or_tool"
+    },
+    {
+      "id": 46,
+      "name": "PhilEO Bench",
+      "status": "pending_verification",
+      "kind": "reference_or_tool"
+    },
+    {
+      "id": 47,
+      "name": "Aurora",
+      "status": "pending_verification",
+      "kind": "model_candidate"
+    }
+  ]
+}
