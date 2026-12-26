@@ -2,6 +2,8 @@
 
 Motor transversal independiente de inteligencia artificial, modelos predictivos, simulación científica y agentes para investigación no comercial de DeltaX en El Salvador, Perú, República Dominicana y Panamá.
 
+Página: https://carlosvargasm.github.io/DeltaX-AI/ — pronósticos por territorio, error medido de cada modelo y catálogo.
+
 ## Catálogo y evidencia
 
 - [Catálogo de 67 referencias](registry/models.json): 47 principales, 17 complementarias, TradingAgents y 2 modelos preexistentes de CoffeeProbability. Diferencia modelos, fuentes, herramientas y metodologías; no supone aprobación institucional ni ejecución automática.

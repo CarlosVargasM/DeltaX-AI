@@ -84,4 +84,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update forecast comparison on the master territories"
           git pull --rebase origin main
-          git push origin HEAD:main
+          git push origin HEAD:main HEAD:gh-pages
