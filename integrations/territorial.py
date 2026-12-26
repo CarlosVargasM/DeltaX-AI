@@ -29,7 +29,7 @@ def monthly_series(territory, variable, loader=None):
     data = _read(territory + '.json', loader)
     if data.get('schema') != 'deltax.territorial-stock/1' or data['territory']['id'] != territory:
         raise ValueError('Unexpected territorial series')
-    rows = [{'month': m['month'], 'value': m[variable]} for m in data['months']
+    rows = [{'month': m['month'], 'value': m[variable], 'coverage_pct': m.get('coverage_pct')} for m in data['months']
             if m['status'] == 'calculated' and not m['partial']]
     if not rows:
         raise ValueError('No complete month calculated for ' + territory)

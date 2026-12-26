@@ -28,18 +28,16 @@ def load_months(path, indicator, start, end):
     return rows, values
 
 
-def evaluate(path, model_names=None, *, indicator, start, end, horizon, source, unit, local_files_only=False):
-    rows, values = load_months(path, indicator, start, end)
-    if not isinstance(horizon,int) or not 0<horizon<len(values):
-        raise ValueError('invalid holdout horizon')
+def compare(values, horizon, first_month, model_names=None, local_files_only=False):
+    """Score each model on the last months, which it never sees."""
     train, actual = values[:-horizon], values[-horizon:]
     methods = {'persistence': lambda x,h: {'point':persistence(x,h)},
                'seasonal_naive': lambda x,h: {'point':[x[-12+i%12] for i in range(h)]},
                'TimesFM 2.5':lambda x,h: timesfm_forecast(x,h,local_files_only=local_files_only),
                'Chronos T5 small':lambda x,h: chronos_forecast(x,h,local_files_only=local_files_only),
                'Chronos 3 tiny':lambda x,h: chronos3_forecast(x,h,local_files_only=local_files_only),
-               'Moirai 2.0 small':lambda x,h: moirai_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only),
-               'Lag-Llama':lambda x,h: lag_llama_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only)}
+               'Moirai 2.0 small':lambda x,h: moirai_forecast(x,h,start=first_month,local_files_only=local_files_only),
+               'Lag-Llama':lambda x,h: lag_llama_forecast(x,h,start=first_month,local_files_only=local_files_only)}
     selected = list(methods) if model_names is None else model_names
     results = {}
     for name in selected:
@@ -56,6 +54,15 @@ def evaluate(path, model_names=None, *, indicator, start, end, horizon, source, 
         except Exception as exc:
             results[name] = {'status':'failed','error_type':type(exc).__name__,'error':str(exc)[:500]}
         print(name, results[name], flush=True)
+    return results
+
+
+def evaluate(path, model_names=None, *, indicator, start, end, horizon, source, unit, local_files_only=False):
+    rows, values = load_months(path, indicator, start, end)
+    if not isinstance(horizon,int) or not 0<horizon<len(values):
+        raise ValueError('invalid holdout horizon')
+    results = compare(values, horizon, rows[0]['month'], model_names, local_files_only)
+    actual = values[-horizon:]; train = values[:-horizon]
     return {'source_url':source,'indicator':indicator,'unit':unit,'series_note':'Holdout validation; source provenance and scientific validity must be assessed independently.', 'train_months':len(train),'holdout_months':len(actual),'train_period':[rows[0]['month'],rows[-horizon-1]['month']], 'test_period':[rows[-horizon]['month'],rows[-1]['month']], 'minimum_area_coverage_train':min(float(r['area_coverage_fraction']) for r in rows[:-horizon]), 'minimum_area_coverage_test':min(float(r['area_coverage_fraction']) for r in rows[-horizon:]), 'results':results}
 
 if __name__=='__main__':
