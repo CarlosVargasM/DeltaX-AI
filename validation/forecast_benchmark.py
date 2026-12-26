@@ -10,10 +10,9 @@ from models.forecasting.external import timesfm_forecast, chronos_forecast, chro
 from models.forecasting.moirai import moirai_forecast
 from models.forecasting.lag_llama import lag_llama_forecast
 
-SOURCE = 'https://github.com/CarlosVargasM/DeltaX-MRV/blob/2415d194328c5d83bed2d82973fe0ade2808cc4f/data/demo/monthly-history-total.csv'
 
 
-def load_months(path, indicator='NDVI', start='2022-12', end='2025-05'):
+def load_months(path, indicator, start, end):
     with open(path, newline='', encoding='utf-8') as handle:
         rows = sorted((r for r in csv.DictReader(handle) if r['indicator'] == indicator and start <= r['month'] <= end), key=lambda r:r['month'])
     a, b = date.fromisoformat(start+'-01'), date.fromisoformat(end+'-01')
@@ -29,8 +28,8 @@ def load_months(path, indicator='NDVI', start='2022-12', end='2025-05'):
     return rows, values
 
 
-def evaluate(path, model_names=None, horizon=6, local_files_only=False):
-    rows, values = load_months(path)
+def evaluate(path, model_names=None, *, indicator, start, end, horizon, source, unit, local_files_only=False):
+    rows, values = load_months(path, indicator, start, end)
     if not isinstance(horizon,int) or not 0<horizon<len(values):
         raise ValueError('invalid holdout horizon')
     train, actual = values[:-horizon], values[-horizon:]
@@ -57,10 +56,10 @@ def evaluate(path, model_names=None, horizon=6, local_files_only=False):
         except Exception as exc:
             results[name] = {'status':'failed','error_type':type(exc).__name__,'error':str(exc)[:500]}
         print(name, results[name], flush=True)
-    return {'source_url':SOURCE,'indicator':'NDVI','unit':'dimensionless','series_note':'MRV repository demo path; provenance and scientific validity not independently audited. Coverage varies; holdout is exploratory, not certification.', 'train_months':len(train),'holdout_months':len(actual),'train_period':[rows[0]['month'],rows[-horizon-1]['month']], 'test_period':[rows[-horizon]['month'],rows[-1]['month']], 'minimum_area_coverage_train':min(float(r['area_coverage_fraction']) for r in rows[:-horizon]), 'minimum_area_coverage_test':min(float(r['area_coverage_fraction']) for r in rows[-horizon:]), 'results':results}
+    return {'source_url':source,'indicator':indicator,'unit':unit,'series_note':'Holdout validation; source provenance and scientific validity must be assessed independently.', 'train_months':len(train),'holdout_months':len(actual),'train_period':[rows[0]['month'],rows[-horizon-1]['month']], 'test_period':[rows[-horizon]['month'],rows[-1]['month']], 'minimum_area_coverage_train':min(float(r['area_coverage_fraction']) for r in rows[:-horizon]), 'minimum_area_coverage_test':min(float(r['area_coverage_fraction']) for r in rows[-horizon:]), 'results':results}
 
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('csv');p.add_argument('--output',required=True);p.add_argument('--models',nargs='+');p.add_argument('--local-files-only',action='store_true');args=p.parse_args()
-    out=evaluate(args.csv,args.models,local_files_only=args.local_files_only)
+    p=argparse.ArgumentParser();p.add_argument('csv');p.add_argument('--output',required=True);p.add_argument('--models',nargs='+');p.add_argument('--local-files-only',action='store_true');p.add_argument('--indicator',required=True);p.add_argument('--start',required=True);p.add_argument('--end',required=True);p.add_argument('--horizon',required=True,type=int);p.add_argument('--source',required=True);p.add_argument('--unit',required=True);args=p.parse_args()
+    out=evaluate(args.csv,args.models,indicator=args.indicator,start=args.start,end=args.end,horizon=args.horizon,source=args.source,unit=args.unit,local_files_only=args.local_files_only)
     Path(args.output).write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
