@@ -1,0 +1,605 @@
+[
+  {
+    "id": 1,
+    "name": "TimesFM",
+    "kind": "model_candidate",
+    "domain": "forecast",
+    "source": "https://github.com/google-research/timesfm",
+    "native_callable": "models.forecasting.external:timesfm_forecast",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 2,
+    "name": "Chronos",
+    "kind": "model_candidate",
+    "domain": "forecast",
+    "source": "https://github.com/amazon-science/chronos-forecasting",
+    "native_callable": "models.forecasting.external:chronos_forecast",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 3,
+    "name": "Moirai",
+    "kind": "model_candidate",
+    "domain": "forecast",
+    "source": "https://github.com/SalesforceAIResearch/uni2ts",
+    "native_callable": "models.forecasting.moirai:moirai_forecast",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 4,
+    "name": "Lag-Llama",
+    "kind": "model_candidate",
+    "domain": "forecast",
+    "source": "https://github.com/time-series-foundation-models/lag-llama",
+    "native_callable": "models.forecasting.lag_llama:lag_llama_forecast",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 5,
+    "name": "AquaCrop",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.fao.org/aquacrop/en/",
+    "native_callable": "models.agriculture.aquacrop:simulate",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 6,
+    "name": "ASIS",
+    "kind": "platform_or_tool",
+    "domain": "early-warning",
+    "source": "https://www.fao.org/giews/earthobservation/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 7,
+    "name": "RothC",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://github.com/Rothamsted-Models/RothC_Code",
+    "native_callable": "models.carbon.rothc:simulate",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 8,
+    "name": "Prithvi WxC",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://github.com/NASA-IMPACT/Prithvi-WxC",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 9,
+    "name": "AIFS",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 10,
+    "name": "HungerMap LIVE",
+    "kind": "platform_or_tool",
+    "domain": "food-security",
+    "source": "https://hungermap.wfp.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 11,
+    "name": "CAF2021",
+    "kind": "model_candidate",
+    "domain": "coffee",
+    "source": "https://doi.org/10.5281/zenodo.5862195",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 12,
+    "name": "DSSAT",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://dssat.net/",
+    "native_callable": "models.agriculture.dssat:simulate",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 13,
+    "name": "APSIM",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.apsim.info/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 14,
+    "name": "SIMPLE",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://github.com/ataraxno/SIMPLE_crop_model",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 15,
+    "name": "Banana-N",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://github.com/CGIAR-Climate-Data-Hub/ag-cube-cm",
+    "native_callable": "models.agriculture.banana_n:simulate",
+    "status": "existing_adapter_connected_not_revalidated"
+  },
+  {
+    "id": 16,
+    "name": "AgWise",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.cgiar.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 17,
+    "name": "QUEFTS + ML",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.cgiar.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 18,
+    "name": "IMPACT",
+    "kind": "model_candidate",
+    "domain": "economy",
+    "source": "https://www.ifpri.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 19,
+    "name": "Adaptation Framework",
+    "kind": "reference_or_tool",
+    "domain": "climate-adaptation",
+    "source": "https://www.ifad.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 20,
+    "name": "VM0042",
+    "kind": "reference_or_tool",
+    "domain": "carbon",
+    "source": "https://verra.org/methodologies/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 21,
+    "name": "VMD0053",
+    "kind": "reference_or_tool",
+    "domain": "carbon",
+    "source": "https://verra.org/methodologies/vmd0053-model-calibration-validation-and-uncertainty-guidance-for-the-methodology-for-improved-agricultural-land-management-v2-1/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 22,
+    "name": "SOC Guidelines",
+    "kind": "reference_or_tool",
+    "domain": "carbon",
+    "source": "https://globalgoals.goldstandard.org/402-7_soil-organic-carbon-model-requirements-and-guidelines/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 23,
+    "name": "CENTURY",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.nrel.colostate.edu/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 24,
+    "name": "DayCent",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.nrel.colostate.edu/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 25,
+    "name": "DNDC",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.dndc.sr.unh.edu/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 26,
+    "name": "ICBM",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.slu.se/en/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 27,
+    "name": "Yasso",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.syke.fi/en-US",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 28,
+    "name": "NDICEA",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.louisbolk.nl/en",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 29,
+    "name": "MINIP",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 30,
+    "name": "SALUS",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.msu.edu/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 31,
+    "name": "SNAP",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 32,
+    "name": "SNAPGRAZE",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 33,
+    "name": "ORYZA",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://www.irri.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 34,
+    "name": "Rothamsted Landscape Model",
+    "kind": "model_candidate",
+    "domain": "territory",
+    "source": "https://www.rothamsted.ac.uk/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 35,
+    "name": "VSD+",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://www.rivm.nl/en",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 36,
+    "name": "DynACof",
+    "kind": "model_candidate",
+    "domain": "coffee",
+    "source": "https://github.com/VEZY/DynACof",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 37,
+    "name": "WaNuLCAS",
+    "kind": "model_candidate",
+    "domain": "agroforestry",
+    "source": "https://www.cifor-icraf.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 38,
+    "name": "CO2FIX",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://efi.int/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 39,
+    "name": "LISF",
+    "kind": "model_candidate",
+    "domain": "water",
+    "source": "https://github.com/NASA-LIS/LISF",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 40,
+    "name": "CARD",
+    "kind": "reference_or_tool",
+    "domain": "climate-adaptation",
+    "source": "https://www.ifad.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 41,
+    "name": "ISIMIP",
+    "kind": "reference_or_tool",
+    "domain": "climate",
+    "source": "https://www.isimip.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 42,
+    "name": "CLIMADA",
+    "kind": "model_candidate",
+    "domain": "risk",
+    "source": "https://github.com/CLIMADA-project/climada_python",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 43,
+    "name": "Oasis LMF",
+    "kind": "model_candidate",
+    "domain": "insurance",
+    "source": "https://github.com/OasisLMF/OasisLMF",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 44,
+    "name": "UFS",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://github.com/ufs-community/ufs-weather-model",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 45,
+    "name": "UFS Analysis",
+    "kind": "platform_or_tool",
+    "domain": "weather",
+    "source": "https://github.com/ufs-community",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 46,
+    "name": "PhilEO Bench",
+    "kind": "reference_or_tool",
+    "domain": "geospatial-evaluation",
+    "source": "https://github.com/ESA-PhiLab/PhilEO-Bench",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 47,
+    "name": "Aurora",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://github.com/microsoft/aurora",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 48,
+    "name": "ag-cube-cm",
+    "kind": "reference_or_tool",
+    "domain": "agriculture",
+    "source": "https://github.com/CIAT-DAPA",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 49,
+    "name": "aggeodata",
+    "kind": "reference_or_tool",
+    "domain": "agriculture",
+    "source": "https://github.com/CIAT-DAPA",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 50,
+    "name": "GraphCast",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://github.com/google-deepmind/graphcast",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 51,
+    "name": "FourCastNet",
+    "kind": "model_candidate",
+    "domain": "weather",
+    "source": "https://github.com/NVlabs/FourCastNet",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 52,
+    "name": "Prithvi geospatial",
+    "kind": "model_candidate",
+    "domain": "geospatial",
+    "source": "https://github.com/NASA-IMPACT",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 53,
+    "name": "InVEST",
+    "kind": "model_candidate",
+    "domain": "ecosystems",
+    "source": "https://naturalcapitalproject.stanford.edu/software/invest",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 54,
+    "name": "COMET-Farm",
+    "kind": "platform_or_tool",
+    "domain": "carbon",
+    "source": "https://comet-farm.com/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 55,
+    "name": "SoilGrids",
+    "kind": "data_source",
+    "domain": "soil-data",
+    "source": "https://soilgrids.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 56,
+    "name": "VM0047",
+    "kind": "reference_or_tool",
+    "domain": "carbon",
+    "source": "https://verra.org/methodologies/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 57,
+    "name": "d-iap",
+    "kind": "reference_or_tool",
+    "domain": "agriculture",
+    "source": "https://www.fao.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 58,
+    "name": "NECTAR",
+    "kind": "reference_or_tool",
+    "domain": "agriculture",
+    "source": "https://www.fao.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 59,
+    "name": "MonitorEO",
+    "kind": "reference_or_tool",
+    "domain": "geospatial",
+    "source": "https://www.fao.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 60,
+    "name": "MIRAGRODEP",
+    "kind": "model_candidate",
+    "domain": "economy",
+    "source": "https://www.fao.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 61,
+    "name": "EPIC",
+    "kind": "model_candidate",
+    "domain": "agriculture",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 62,
+    "name": "FullCAM",
+    "kind": "model_candidate",
+    "domain": "carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 63,
+    "name": "CBM-CFS3",
+    "kind": "model_candidate",
+    "domain": "forest-carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 64,
+    "name": "3-PG",
+    "kind": "model_candidate",
+    "domain": "forest-carbon",
+    "source": "https://verra.org/",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 65,
+    "name": "TradingAgents",
+    "kind": "agent_framework",
+    "domain": "agents-finance",
+    "source": "https://github.com/TauricResearch/TradingAgents",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 66,
+    "name": "CR2024 coffee growth",
+    "kind": "model_candidate",
+    "domain": "coffee",
+    "source": "https://www.mdpi.com/2077-0472/14/10/1723",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  },
+  {
+    "id": 67,
+    "name": "Embrapa 2025 coffee stages",
+    "kind": "model_candidate",
+    "domain": "coffee",
+    "source": "https://doi.org/10.48432/4HRRJQ",
+    "native_callable": null,
+    "status": "native_implementation_pending"
+  }
+]
