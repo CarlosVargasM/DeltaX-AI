@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 from datetime import date
+from integrations.series_sources import retrieve
 from models.forecasting.baselines import persistence
 from models.forecasting.external import timesfm_forecast, chronos_forecast, chronos3_forecast
 from models.forecasting.moirai import moirai_forecast
@@ -60,11 +61,19 @@ def run(rows, *, territory, source, variable, unit, start, end, models=None,
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('csv')
+    p.add_argument('csv',help='Local CSV or HTTPS URL; use - for configured sources')
     p.add_argument('config',help='JSON keyword arguments for run')
     p.add_argument('--output',required=True)
     a=p.parse_args()
-    with open(a.csv,encoding='utf-8',newline='') as f:
-        rows=list(csv.DictReader(f))
     config=json.loads(Path(a.config).read_text(encoding='utf-8'))
-    Path(a.output).write_text(json.dumps(run(rows,**config),indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    sources=config.pop('sources',[])
+    if a.csv != '-':
+        sources.insert(0,a.csv)
+    columns=[config.get('date_column','month'),config.get('value_column','value'),*(config.get('filters') or {})]
+    def validate(rows):
+        run(rows,**{**config,'source':'validation','models':[]})
+    rows, provenance=retrieve(sources,columns,validator=validate)
+    config['source']=provenance['source']
+    result=run(rows,**config)
+    result['provenance']=provenance
+    Path(a.output).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
