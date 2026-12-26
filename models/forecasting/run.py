@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+from importlib import import_module
 from pathlib import Path
 from datetime import date
 from integrations.series_sources import retrieve
@@ -19,7 +20,7 @@ def month_label(i):
     return f'{i//12:04d}-{i%12+1:02d}'
 
 def run(rows, *, territory, source, variable, unit, start, end, models=None,
-        date_column='month', value_column='value', filters=None, additive=False):
+        date_column='month', value_column='value', filters=None, additive=False, adapters=None):
     filters = filters or {}
     series = sorted((month_index(r[date_column]), float(r[value_column]))
                     for r in rows if all(r.get(k)==v for k,v in filters.items()))
@@ -41,6 +42,12 @@ def run(rows, *, territory, source, variable, unit, start, end, models=None,
         'Moirai 2.0 small': lambda: moirai_forecast(list(values), horizon,start=month_label(keys[0])),
         'Lag-Llama': lambda: lag_llama_forecast(list(values), horizon,start=month_label(keys[0])),
     }
+    def invoke_adapter(spec):
+        module, name = spec['callable'].split(':',1)
+        fn = getattr(import_module(module),name)
+        return fn(list(values),horizon,**spec.get('kwargs',{}))
+    for name,spec in (adapters or {}).items():
+        methods[name] = lambda spec=spec: invoke_adapter(spec)
     results = {}
     for name in models if models is not None else methods:
         try:
