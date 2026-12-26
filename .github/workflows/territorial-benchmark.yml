@@ -1,0 +1,77 @@
+name: Forecast models on the master territories
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/territorial-benchmark.yml', 'validation/territorial_benchmark.py']
+permissions:
+  contents: read
+concurrency:
+  group: territorial-benchmark
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: forecast, torch: 2.9.1, models: '"persistence" "seasonal_naive" "TimesFM 2.5" "Chronos T5 small" "Chronos 3 tiny"'}
+          - {part: moirai, torch: 2.4.1, models: '"Moirai 2.0 small"'}
+          - {part: lag-llama, torch: 2.4.1, models: '"Lag-Llama"'}
+    env:
+      PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/upstream
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==${{ matrix.torch }}+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements/${{ matrix.part }}.txt
+      - name: Pinned Lag-Llama source
+        if: matrix.part == 'lag-llama'
+        run: |
+          commit=$(python -c "from models.forecasting.lag_llama import SOURCE_COMMIT; print(SOURCE_COMMIT)")
+          git init -q upstream
+          git -C upstream fetch -q --depth 1 https://github.com/time-series-foundation-models/lag-llama "$commit"
+          git -C upstream checkout -q FETCH_HEAD
+      - run: |
+          python validation/territorial_benchmark.py --models ${{ matrix.models }} --output ${{ matrix.part }}.json 2>&1 | tee log.txt || { echo "::error::$(tail -1 log.txt | cut -c1-400)"; exit 1; }
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: ${{ matrix.part }}.json
+  publish:
+    needs: run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: parts
+      - run: |
+          python validation/territorial_benchmark.py --join parts/forecast.json parts/moirai.json parts/lag-llama.json --output validation/forecast_territories.json 2>&1 | tee log.txt || { echo "::error::$(tail -1 log.txt | cut -c1-600)"; exit 1; }
+        shell: bash
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add validation/forecast_territories.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update forecast comparison on the master territories"
+          git pull --rebase origin main
+          git push origin HEAD:main
