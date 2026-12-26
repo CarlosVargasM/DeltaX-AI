@@ -1,0 +1,396 @@
+{
+  "scope": "development inference test on national historical crop yields, not a new calibrated local model",
+  "results": [
+    {
+      "country": "El Salvador",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 134.67267155647278,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 132.9977661371231,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 211.0162079334259,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 213.2524847984314,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 1559.8353147506714,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 1527.1832942962646,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 13684.452056884766,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "El Salvador",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 11390.113830566406,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 423.7632155418396,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 426.24565958976746,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 409.44451093673706,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 400.9905755519867,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 1863.1694316864014,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 1854.2406558990479,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 6697.210311889648,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Perú",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 6648.54097366333,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 261.90638542175293,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 224.44404661655426,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 267.41865277290344,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 251.39474868774414,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 945.9261894226074,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 909.6577167510986,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 17877.840042114258,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "República Dominicana",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 18532.100677490234,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 225.62403976917267,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "café",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 225.32814741134644,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 51.29551887512207,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "cacao",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 52.58401855826378,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 2024.7917175292969,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "maíz",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 2066.258430480957,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "Chronos 3 tiny",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 27089.981079101562,
+        "unit": "t"
+      }
+    },
+    {
+      "country": "Panamá",
+      "crop": "banano",
+      "area_ha": 500,
+      "model": "TimesFM 2.5",
+      "status": "executed",
+      "result": {
+        "metric": "Producción pronosticada con referencia nacional · 2027",
+        "value": 26280.868530273438,
+        "unit": "t"
+      }
+    }
+  ],
+  "workflow_run": 52012096968,
+  "artifact_id": 17936926611,
+  "artifact_sha256": "f03299554c0609fc9d18e40de87310395ccb3df1034d8ed59f132ca5e0231906",
+  "head_sha": "4009db52f1450645f670cd505e37d4898e1d1c95",
+  "executed": 32,
+  "total": 32,
+  "source": "DeltaX-FinancialIntelligence/docs/data/faostat-crops"
+}
