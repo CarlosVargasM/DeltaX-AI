@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/territorial-benchmark.yml', 'validation/territorial_benchmark.py']
+    paths: ['.github/workflows/territorial-benchmark.yml', 'validation/territorial_benchmark.py', 'integrations/territorial.py']
 permissions:
   contents: read
 concurrency:

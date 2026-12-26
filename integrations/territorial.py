@@ -4,6 +4,8 @@ Nothing is copied here: each call reads the current publication, so a change in 
 forecasts through the recalculated series. Values are exploratory model stocks, not CO2 fluxes.
 """
 import json
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -14,8 +16,14 @@ UNITS = {'ndvi_mean': '1', 'biomass_t_ha': 't/ha', 'co2_t_ha': 't CO2/ha stored'
 def _read(name, loader=None):
     if loader is not None:
         return json.loads(loader(name))
-    with urlopen(BASE + quote(name), timeout=60) as response:
-        return json.load(response)
+    for wait in (2, 5, 15, None):  # Temporary failures of the publication; any other answer is final.
+        try:
+            with urlopen(BASE + quote(name), timeout=60) as response:
+                return json.load(response)
+        except (HTTPError, URLError, TimeoutError) as error:
+            if wait is None or getattr(error, 'code', 503) not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(wait)
 
 
 def territories(loader=None):

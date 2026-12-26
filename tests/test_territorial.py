@@ -1,5 +1,8 @@
 import json
+import io
 import unittest
+from unittest import mock
+from urllib.error import HTTPError
 
 from integrations.territorial import monthly_series, territories
 from models.forecasting.run import run
@@ -34,6 +37,17 @@ class TerritorialSeriesTests(unittest.TestCase):
             [month('2025-12', .4), month('2026-01', None, 'no_data'), month('2026-02', .5)]))
         with self.assertRaisesRegex(ValueError, 'gaps'):
             forecast(rows, meta)
+
+    def test_temporary_failure_is_retried_and_a_missing_file_is_not(self):
+        def fail(code):
+            return HTTPError('u', code, 'x', None, None)
+        with mock.patch('integrations.territorial.time.sleep'), mock.patch('integrations.territorial.urlopen') as get:
+            get.side_effect = [fail(503), io.BytesIO(b'[{"id": "T-1"}]')]
+            self.assertEqual(territories(), ['T-1'])
+            get.side_effect = fail(404)
+            with self.assertRaises(HTTPError):
+                territories()
+            self.assertEqual(get.call_count, 3)
 
     def test_totals_and_foreign_series_are_rejected(self):
         with self.assertRaises(ValueError):
