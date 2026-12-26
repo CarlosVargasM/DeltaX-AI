@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX AI | Pronósticos y modelos</title><link rel="stylesheet" href="site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script><script type="module" src="site.mjs"></script></head>
+<body><header><img src="https://raw.githubusercontent.com/CarlosVargasM/DeltaX-AgroEconomy/main/docs/logo-oficial.webp" alt="DeltaX"><b>DeltaX AI</b><span>Modelos predictivos</span></header>
+<main>
+<div><h1>Pronósticos por territorio</h1><p class="muted">Los modelos leen la serie mensual que DeltaX-EarthEngine calcula con las geometrías del maestro.</p></div>
+<section><h2>Próximos meses</h2>
+<label>Territorio<select id="territory" disabled><option>Cargando…</option></select></label>
+<div id="chart" class="chart" role="img" aria-label="Serie mensual observada y pronósticos"></div>
+<p id="note" role="status"></p><div class="scroll"><table id="values"></table></div></section>
+<section><h2>Error medido de cada modelo</h2><p class="muted" id="method"></p><div class="scroll"><table id="ranking"></table></div><p id="excluded" class="muted"></p></section>
+<section><h2>Catálogo de modelos</h2><label>Área<select id="domain"><option value="">Todas</option></select></label><label>Estado<select id="state"><option value="">Todos</option><option value="run">Ejecutados</option><option value="none">Solo referencia</option></select></label><p id="count" role="status"></p><div class="scroll"><table id="models"></table></div></section>
+</main></body></html>

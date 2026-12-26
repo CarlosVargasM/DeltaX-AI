@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/territorial-benchmark.yml', 'validation/territorial_benchmark.py', 'integrations/territorial.py']
+    paths: ['.github/workflows/territorial-benchmark.yml', 'validation/territorial_benchmark.py', 'integrations/territorial.py', 'integrations/territorial_forecast.py']
+  schedule:
+    - cron: '40 9 3 * *'
 permissions:
   contents: read
 concurrency:
@@ -42,10 +44,17 @@ jobs:
       - run: |
           python validation/territorial_benchmark.py --models ${{ matrix.models }} --output ${{ matrix.part }}.json 2>&1 | tee log.txt || { echo "::error::$(tail -1 log.txt | cut -c1-400)"; exit 1; }
         shell: bash
+      - name: Forecast of the next months with the compared models
+        if: matrix.part == 'forecast'
+        shell: bash
+        run: |
+          python integrations/territorial_forecast.py --output next.json 2>&1 | tee log.txt || { echo "::error::$(tail -1 log.txt | cut -c1-400)"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
-          path: ${{ matrix.part }}.json
+          path: |
+            ${{ matrix.part }}.json
+            next.json
   publish:
     needs: run
     runs-on: ubuntu-24.04
@@ -70,7 +79,8 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add validation/forecast_territories.json
+          mkdir -p site-data && cp parts/next.json site-data/forecast.json
+          git add validation/forecast_territories.json site-data/forecast.json
           git diff --cached --quiet && exit 0
           git commit -m "Update forecast comparison on the master territories"
           git pull --rebase origin main

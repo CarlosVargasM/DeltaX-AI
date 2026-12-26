@@ -7,7 +7,7 @@ from importlib import import_module
 from pathlib import Path
 from datetime import date
 from integrations.series_sources import retrieve
-from models.forecasting.baselines import persistence
+from models.forecasting.baselines import persistence, seasonal_naive
 from models.forecasting.external import timesfm_forecast, chronos_forecast, chronos3_forecast
 from models.forecasting.moirai import moirai_forecast
 from models.forecasting.lag_llama import lag_llama_forecast
@@ -36,6 +36,7 @@ def run(rows, *, territory, source, variable, unit, start, end, models=None,
     offset = first - keys[-1] - 1
     methods = {
         'persistence': lambda: {'point': persistence(list(values), horizon)},
+        'seasonal_naive': lambda: {'point': seasonal_naive(list(values), horizon)},
         'TimesFM 2.5': lambda: timesfm_forecast(list(values), horizon),
         'Chronos T5 small': lambda: chronos_forecast(list(values), horizon),
         'Chronos 3 tiny': lambda: chronos3_forecast(list(values), horizon),
