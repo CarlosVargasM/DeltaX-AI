@@ -6,10 +6,10 @@ Fecha: 25 de diciembre de 2026 (Chile). Uso de investigación y demostración no
 
 | Motor | Prueba real | Referencia |
 |---|---|---|
-| TimesFM 2.5 | Pronóstico NDVI con holdout MRV | `validation/forecast_results_20261225.json` |
-| Chronos T5 small | Mismo holdout | idem |
-| Chronos 3 tiny | Error inicial de dimensiones reparado; mismo holdout | idem |
-| Moirai 2.0 small | Mismo holdout, ambiente separado; pesos CC BY-NC 4.0 | idem |
+| TimesFM 2.5 | Pronóstico NDVI de 6 meses ocultos en 11 territorios del maestro (33 casos) | `validation/forecast_territories.json` |
+| Chronos T5 small | Mismos casos | idem |
+| Chronos 3 tiny | Error inicial de dimensiones reparado; mismos casos | idem |
+| Moirai 2.0 small | Mismos casos, ambiente separado; pesos CC BY-NC 4.0 | idem |
 | AquaCrop-OSPy 3.1.2 | Seis temporadas de trigo, datos de referencia Túnez | `validation/scientific_results_20261225.json` |
 | RothC_Py | Coincidencia numérica con 70 filas anuales/equilibrio y 828 mensuales oficiales | idem |
 | Banana-N | 5/5 checks upstream y ejecución de 52 semanas vía adaptador (datos sintéticos del ejemplo) | idem |
@@ -22,12 +22,12 @@ No se considera validación agronómica/climática de un territorio. AquaCrop-OS
 Usar entornos virtuales separados. Para TimesFM/Chronos instalar `torch==2.9.1+cpu` desde el índice CPU de PyTorch y `pip install -r requirements/forecast.txt`. Para Moirai instalar `torch==2.4.1+cpu` y `pip install -r requirements/moirai.txt` en otro entorno. No se ejecutan llamadas a APIs de pago.
 
 ```sh
-python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models persistence seasonal_naive 'TimesFM 2.5' 'Chronos T5 small' 'Chronos 3 tiny' --indicator NDVI --start 2022-12 --end 2025-05 --horizon 6 --unit 1 --source URL_DEL_CSV --output forecast.json
+python validation/territorial_benchmark.py --models persistence seasonal_naive 'TimesFM 2.5' 'Chronos T5 small' 'Chronos 3 tiny' --output forecast.json
 # En el entorno Moirai:
-python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models 'Moirai 2.0 small' --indicator NDVI --start 2022-12 --end 2025-05 --horizon 6 --unit 1 --source URL_DEL_CSV --output moirai.json
+python validation/territorial_benchmark.py --models 'Moirai 2.0 small' --output moirai.json
 ```
 
-La fuente exacta del CSV está en el resultado de validación. El benchmark no interpola meses faltantes y solo usa diciembre 2022 a mayo 2025. Los meses de baja cobertura quedan explícitos; no se pretende un ranking general. Se solicita `--local-files-only` para repetir sin descargar pesos, cuando estos ya están disponibles.
+Los datos son las series publicadas de los territorios del maestro; no se rellenan meses y el resultado indica los territorios excluidos y el motivo. Se solicita `--local-files-only` para repetir sin descargar pesos, cuando estos ya están disponibles.
 
 Para modelos científicos, instalar `requirements/science.txt`, obtener la fuente upstream fijada de RothC_Py y de ag-cube-cm, con sus ejemplos. DSSATTools usa su entorno `requirements/dssat.txt`.
 
@@ -53,7 +53,7 @@ La arquitectura actual publicada migró a una CLI TypeScript. `@tauric/tradingag
 
 | Referencia | Resultado |
 |---|---|
-| Lag-Llama | Inferencia real, MAE 0.198170; cobertura del intervalo 80%: 1/6. Cargar checkpoint original restringido `weights_only=True`, con coincidencia estricta de parámetros; archivo convertido incompatible. |
+| Lag-Llama | Inferencia real en los mismos 33 casos: MAE medio 0,166; cobertura del intervalo del 80 %: 65 %. Cargar checkpoint original restringido `weights_only=True`, con coincidencia estricta de parámetros; archivo convertido incompatible. |
 | SIMPLE (SNU) | 139 días del ejemplo tomate, rendimiento igual a referencia. Implementación independiente con ARID=0; no usarla como simulador completo de estrés hídrico. |
 | CAF2021 1.1 / DynACof R 1.5.1 | Adaptador de lectura a resúmenes fijados de CoffeeProbability, cuatro escenarios cada uno. CAF 172 variables; DynACof 162 sin sombra y 249 con sombra. No son resultados observados de toda SV-05. |
 | CR2024 / Embrapa 2025 | Pruebas previas verificadas mediante runs exitosos de CoffeeProbability; Embrapa entrenó 48 modelos RF en tres niveles. Sin reentrenamiento ni calibración local nueva. |
@@ -61,7 +61,7 @@ La arquitectura actual publicada migró a una CLI TypeScript. `@tauric/tradingag
 Para reproducir Lag-Llama: entorno independiente con PyTorch CPU 2.4.1 y `requirements/lag-llama.txt`; checkout de https://github.com/time-series-foundation-models/lag-llama en df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9; añadir checkout a PYTHONPATH. Los pesos originales se descargan por revisión exacta. No ejecutar checkpoints con deserialización sin restricciones.
 
 ```sh
-PYTHONPATH=/ruta/lag-llama python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models Lag-Llama --output lag.json
+PYTHONPATH=/ruta/lag-llama python validation/territorial_benchmark.py --models Lag-Llama --output lag.json
 python -m models.agriculture.simple /ruta/SIMPLE_crop_model --output simple.json
 ```
 
