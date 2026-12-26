@@ -39,3 +39,38 @@ El pronóstico anual usa los modelos nativos ya integrados, con los rendimientos
 La evidencia de los casos con fuentes reales está en `validation/automatic_calculators_20261226.json`; el motor puede emitir una explicación mínima de disponibilidad cuando un producto o año no existe.
 
 Evidencia de inferencia nativa: `validation/automatic_production_forecast_20261226.json` conserva los 32 resultados de Chronos 3 Tiny y TimesFM 2.5 para cuatro productos, cuatro países y 2027. Se recuperó el artefacto de GitHub Actions de la prueba exitosa; no son resultados de validación territorial ni de precisión fuera de muestra.
+
+## Demostración transversal (26-12-2026)
+
+La página [demo.html](../demo.html) ofrece 12 calculadoras con 1–3 entradas
+de actividad o ubicación. No pide modelos, factores, fechas de referencia,
+parámetros ni credenciales. El navegador consulta los maestros compartidos y
+usa el pronóstico 2027 ya ejecutado de Chronos 3 tiny; no lanza workflows ni
+afirma ejecutar inferencia nueva. Los cálculos restantes son directos.
+
+Nuevas operaciones de Python:
+
+| Operación | Entradas | Resultado |
+|---|---|---|
+| cost | ha, cultivo, país/territorio | costo normativo PAB, rango si hay varios sistemas comparables |
+| yield_risk | cultivo, país/territorio | CV poblacional del rendimiento nacional, últimas cinco observaciones, no probabilidad |
+| soil_water | ha, territorio | m³ de capacidad estimada disponible entre 33 y 1500 kPa, suelo de 0–30 cm |
+| weather_vpd | territorio | kPa, estación de referencia más próxima del mismo país con T y Td en el mismo reporte |
+| nitrogen_emissions | ha, kg N/ha aplicado | tCO₂e de N₂O directo asociado a ese N, no huella completa |
+
+La referencia MIDA de FinancialIntelligence procede del artefacto 17855721174,
+sin duplicar datos de origen; usa la línea explícita COSTO TOTAL, no mezcla
+ciclos ni edades, y para plurianuales presenta únicamente el primer año.
+SoilGrids se lee de EarthEngine y representa un punto de referencia, no
+una medición predial ni el agua actualmente almacenada. Se aplica Saxton y
+Rawls (2006), DOI 10.2136/sssaj2005.0117; OM estimada como SOC × 1,724 en
+unidades comparables; no se aplican correcciones por grava ni densidad.
+DPV se calcula con la ecuación de tensión de vapor de FAO-56, NOAA METAR /
+IMHPA WIS2, con identificación y hora de estación. N₂O usa EF1 agregado
+IPCC 2019, vol. 4 c.11 tabla 11.1 y GWP100 AR6 WGIII anexo II tabla 9.
+
+Validación registrada en [impact_demo_20261226.json](../validation/impact_demo_20261226.json):
+79 consultas con fuentes reales, 75 ejecutadas y 4 sin datos de suelo.
+79/79 coincidieron entre Python y el motor JavaScript (incluyendo las 4
+sin referencia). No son validaciones agronómicas de campo. Las pruebas
+unitarias cubren el cálculo y el comportamiento sin sustitución de fuente.

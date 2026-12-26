@@ -1,0 +1,1013 @@
+{
+  "source_method": "Actual shared repository snapshots fetched 2026-12-26; MIDA reference derived from verified acquisition artifact",
+  "rows": [
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "café",
+        "222"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 14.969744849855429,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "cacao",
+        "222"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 1.3333138747342266,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "maíz",
+        "222"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 2.8388775532766695,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "banano",
+        "222"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 13.475450120995546,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "café",
+        "604"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 1.5477989524969082,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "cacao",
+        "604"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 3.389922883235864,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "maíz",
+        "604"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 3.282795364920062,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "banano",
+        "604"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 1.8182983885766515,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "café",
+        "214"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 14.821303981204162,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "cacao",
+        "214"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 14.449707751446878,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "maíz",
+        "214"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 2.9482230198773185,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "banano",
+        "214"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 7.660916548796711,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "café",
+        "591"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 0.13842161324934296,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "cacao",
+        "591"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 2.952023623876335,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "maíz",
+        "591"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 25.95015552741125,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "yield_risk",
+      "inputs": [
+        "banano",
+        "591"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Variabilidad histórica del rendimiento nacional · 2020–2024",
+        "value": 4.750190928362479,
+        "unit": "%"
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "café",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · primer año · 2026-2027",
+        "unit": "PAB",
+        "minimum": 3405910.0,
+        "maximum": 4076355.0
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "maíz",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · ciclo de cultivo · 2026-2027",
+        "unit": "PAB",
+        "minimum": 1024930.0000000001,
+        "maximum": 1282990.0
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "arroz",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · ciclo de cultivo · 2026-2027",
+        "unit": "PAB",
+        "value": 1227330.0
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "plátano",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · primer año · 2026-2027",
+        "unit": "PAB",
+        "minimum": 1785895.0,
+        "maximum": 5030955.0
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "cebolla",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · ciclo de cultivo · 2026-2027",
+        "unit": "PAB",
+        "minimum": 6459900.0,
+        "maximum": 9814005.0
+      }
+    },
+    {
+      "operation": "cost",
+      "inputs": [
+        500,
+        "pitahaya",
+        "PA"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Costo normativo · primer año · 2026",
+        "unit": "PAB",
+        "value": 12080305.0
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 204356.45252842456,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Santa Ana/El Palmar (MSSA) (2026-12-26T16:50:00Z)",
+        "value": 2.074584131879491,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-02"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 208763.68438005052,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-02"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Ilopango Arpt (MSSS) (2026-12-26T17:00:00Z)",
+        "value": 1.543153148117013,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-03"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 206935.07690558443,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-03"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Santa Ana/El Palmar (MSSA) (2026-12-26T16:50:00Z)",
+        "value": 2.074584131879491,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-04"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 221139.85029041793,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-04"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Santa Ana/El Palmar (MSSA) (2026-12-26T16:50:00Z)",
+        "value": 2.074584131879491,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-05"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 222465.28540981133,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-05"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-06"
+      ],
+      "status": "unavailable",
+      "reason": "Suelo sin referencia disponible"
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-06"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-07"
+      ],
+      "status": "unavailable",
+      "reason": "Suelo sin referencia disponible"
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-07"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-08"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 205909.85747477796,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-08"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-09"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 228484.16468161638,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-09"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-10"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 240027.75680324924,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-10"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-11"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 216079.97642857156,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-11"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-12"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 224733.55233140461,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-12"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-13"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 214351.57675461512,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-13"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-14"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 206212.6694683504,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-14"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-15"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 207839.66620353007,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-15"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Santa Ana/El Palmar (MSSA) (2026-12-26T16:50:00Z)",
+        "value": 2.074584131879491,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-16"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 222803.11663812216,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-16"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-17"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 218469.8105819544,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-17"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Ilopango Arpt (MSSS) (2026-12-26T17:00:00Z)",
+        "value": 1.543153148117013,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-18"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 196976.30972557922,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-18"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-19"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 218037.72102155426,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-19"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-20"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 210029.80565662228,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-20"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-21"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 215737.49336732412,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-21"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-22"
+      ],
+      "status": "unavailable",
+      "reason": "Suelo sin referencia disponible"
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-22"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-23"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 221327.3923667935,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-23"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-24"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 201662.5824780663,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-24"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · El Salvador Intl (MSLP) (2026-12-26T17:00:00Z)",
+        "value": 2.8170460443913683,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "SV-25"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 214434.75007404457,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "SV-25"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · San Miguel/Papalon Arpt (MSSM) (2026-12-26T16:50:00Z)",
+        "value": 2.966158592946366,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "PA-BIOMUSEO-01"
+      ],
+      "status": "unavailable",
+      "reason": "Suelo sin referencia disponible"
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "PA-BIOMUSEO-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Panama/Gelabert Intl (MPMG) (2026-12-26T17:00:00Z)",
+        "value": 1.196239977688852,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "PA-ANCON-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 249985.0925075111,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "PA-ANCON-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Panama/Gelabert Intl (MPMG) (2026-12-26T17:00:00Z)",
+        "value": 1.196239977688852,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "soil_water",
+      "inputs": [
+        500,
+        "PA-PNM-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Capacidad estimada de agua disponible del suelo · 0–30 cm, punto de referencia",
+        "value": 216380.8398222592,
+        "unit": "m³"
+      }
+    },
+    {
+      "operation": "weather_vpd",
+      "inputs": [
+        "PA-PNM-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Déficit de presión de vapor · Panama/Gelabert Intl (MPMG) (2026-12-26T17:00:00Z)",
+        "value": 1.196239977688852,
+        "unit": "kPa"
+      }
+    },
+    {
+      "operation": "nitrogen_emissions",
+      "inputs": [
+        500,
+        100
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Emisiones directas estimadas por fertilización nitrogenada",
+        "value": 214.5,
+        "unit": "tCO₂e"
+      }
+    }
+  ],
+  "source_sha256": {
+    "master": "161c7249854962af54a1dd1a70fcf4740453210c67461bdb36923541e5408baa",
+    "soilgrids": "4ff6c69a42f18b1f224b9a6f0532ab4167d1c51eb8c26683731792e0904c880c",
+    "meteorology": "47fde2b134012763988889557fe3855bb7f890344d546a508d1e4078999bf48e",
+    "MIDA": "bd3c52f08f13fcf8154068b62de4ae73627a726e29f4d8a3c0d2f7954f17c9e2",
+    "faostat-222": "8d7cbebab642533d015d499108ae4cb1a0619fb2f170fc26fd50acf79ad56162",
+    "faostat-604": "27720655e24a90860bb578389ec2a793a2242444eeb233784b193e1b3c96b7ac",
+    "faostat-214": "c4da07fb64fe7092f63aa01140df8fd65f0054983100fa6a70bf0e67f716b852",
+    "faostat-591": "6b2ec1e6fe0124fe420732b5704546454cba03025febfddbaa6f61500c911a28"
+  },
+  "parity": {
+    "cases": 79,
+    "matched": 79,
+    "method": "Python versus JavaScript using the same verified source snapshots, including unavailable cases"
+  }
+}

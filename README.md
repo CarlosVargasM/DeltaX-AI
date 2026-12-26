@@ -27,3 +27,10 @@ Página: https://carlosvargasm.github.io/DeltaX-AI/ — pronósticos por territo
 El perfil SoilGrids se consume directamente del archivo numérico compartido en EarthEngine, sin replicarlo en este repositorio. La comprobación de la fuente vigente está en `validation/soilgrids_shared_results_20261226.json`.
 
 La vía automática de demostración `calculators.automatic` usa los archivos FAOSTAT de referencia publicados por FinancialIntelligence (producción/superficie y precios de productor), WFP, el maestro MRV y los indicadores de EarthEngine. Permite solicitar, por ejemplo, superficie + cultivo + país y obtener producción, ingresos de referencia o pronóstico con el motor configurado internamente.
+
+### Calculadoras de demostración
+
+La interfaz [Calculadoras inteligentes](demo.html) integra producción, pronóstico,
+variabilidad, ingresos, costos, vegetación, biomasa, suelo, clima y emisiones.
+Las entradas son datos sencillos; las fuentes se resuelven internamente.
+Ver [contratos y alcances](docs/quick-calculators.md).

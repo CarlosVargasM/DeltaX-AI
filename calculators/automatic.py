@@ -9,6 +9,12 @@ from integrations.agricultural import SharedSources,number
 
 def evaluate(operation,*args,sources=None,history_years=5,model='Chronos 3 tiny',target_year=None,forecast_adapter=None):
     s=sources or SharedSources()
+    from integrations.impact import costs,soil_water,yield_risk,nitrogen_emissions,weather_vpd
+    if operation=='weather_vpd':return weather_vpd(s,*args)
+    if operation=='cost':return costs(s,*args)
+    if operation=='soil_water':return soil_water(s,*args)
+    if operation=='yield_risk':return yield_risk(s,*args,history_years=history_years)
+    if operation=='nitrogen_emissions':return nitrogen_emissions(*args)
     if operation in ('production','production_bands','producer_revenue','production_forecast'):
         area,crop,location=args
         area=number(area)
@@ -84,7 +90,7 @@ def calculate(operation,*args,**kwargs):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description='DeltaX calculadoras automáticas')
-    p.add_argument('operation',choices=['production','production_bands','producer_revenue','production_forecast','market_price','market_value','soil','vegetation','biomass','published_forecast'])
+    p.add_argument('operation',choices=['production','production_bands','producer_revenue','production_forecast','market_price','market_value','soil','vegetation','biomass','published_forecast','cost','soil_water','yield_risk','nitrogen_emissions','weather_vpd'])
     p.add_argument('inputs',nargs='+')
     a=p.parse_args()
     print(json.dumps(calculate(a.operation,*a.inputs),ensure_ascii=False,allow_nan=False))
