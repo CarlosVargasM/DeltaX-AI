@@ -39,9 +39,9 @@ class InputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/'series.csv'
             f.write_text('indicator,month,status,area_weighted_mean\nNDVI,2023-01,complete,0.3\nNDVI,2023-01,complete,0.4\n')
-            with self.assertRaises(ValueError):load_months(f,start='2023-01',end='2023-02')
-            f.write_text('indicator,month,status,area_weighted_mean\nNDVI,2023-01,complete,0.3\nNDVI,2023-02,complete,0.4\n')
-            self.assertEqual(load_months(f,start='2023-01',end='2023-02')[1],[.3,.4])
+            with self.assertRaises(ValueError):load_months(f,'NDVI',start='2023-01',end='2023-02')
+            f.write_text('indicator,month,status,area_weighted_mean\nNDVI,2023-01,complete,0.3\nNDVI,2023-02,complete,0.4\nEVI,2023-01,complete,0.9\n')
+            self.assertEqual(load_months(f,'NDVI',start='2023-01',end='2023-02')[1],[.3,.4])
 
 class AgentTests(unittest.TestCase):
     def test_orchestration_failures(self):

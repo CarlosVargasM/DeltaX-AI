@@ -8,6 +8,10 @@ Motor transversal independiente de inteligencia artificial, modelos predictivos,
 - [Validaciones](validation/README.md): resultados reproducibles y límites de interpretación.
 - [Integraciones y pendientes](docs/external-integrations.md).
 
+## Datos territoriales
+
+`integrations/territorial.py` lee las series mensuales que DeltaX-EarthEngine publica para cada territorio del maestro de DeltaX-MRV y las entrega a `models/forecasting/run.py`. No guarda copias; omite el mes en curso y rechaza series con huecos.
+
 ## Ejecución
 
 `python -m unittest discover -s tests -v` ejecuta pruebas de contratos y regresión sin servicios externos. Las inferencias requieren sus dependencias separadas; consultar `requirements/` y los comandos documentados. No se duplican bases numéricas ni pesos. No se configura ningún servicio pagado automáticamente.

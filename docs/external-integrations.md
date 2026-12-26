@@ -22,9 +22,9 @@ No se considera validación agronómica/climática de un territorio. AquaCrop-OS
 Usar entornos virtuales separados. Para TimesFM/Chronos instalar `torch==2.9.1+cpu` desde el índice CPU de PyTorch y `pip install -r requirements/forecast.txt`. Para Moirai instalar `torch==2.4.1+cpu` y `pip install -r requirements/moirai.txt` en otro entorno. No se ejecutan llamadas a APIs de pago.
 
 ```sh
-python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models persistence seasonal_naive 'TimesFM 2.5' 'Chronos T5 small' 'Chronos 3 tiny' --output forecast.json
+python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models persistence seasonal_naive 'TimesFM 2.5' 'Chronos T5 small' 'Chronos 3 tiny' --indicator NDVI --start 2022-12 --end 2025-05 --horizon 6 --unit 1 --source URL_DEL_CSV --output forecast.json
 # En el entorno Moirai:
-python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models 'Moirai 2.0 small' --output moirai.json
+python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models 'Moirai 2.0 small' --indicator NDVI --start 2022-12 --end 2025-05 --horizon 6 --unit 1 --source URL_DEL_CSV --output moirai.json
 ```
 
 La fuente exacta del CSV está en el resultado de validación. El benchmark no interpola meses faltantes y solo usa diciembre 2022 a mayo 2025. Los meses de baja cobertura quedan explícitos; no se pretende un ranking general. Se solicita `--local-files-only` para repetir sin descargar pesos, cuando estos ya están disponibles.

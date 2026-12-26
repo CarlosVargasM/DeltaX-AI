@@ -14,7 +14,7 @@ def retrieve(sources, required_columns=(), validator=None):
             uri = source['uri'] if isinstance(source, dict) else source
             scheme = urlparse(uri).scheme
             if scheme == 'https':
-                with urlopen(uri) as response:
+                with urlopen(uri, timeout=60) as response:
                     if urlparse(response.geturl()).scheme != 'https':
                         raise ValueError('Insecure redirect')
                     raw = response.read()
