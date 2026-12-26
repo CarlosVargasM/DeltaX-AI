@@ -1,0 +1,21 @@
+{
+  "status": "reference_executed",
+  "source": "https://github.com/ataraxno/SIMPLE_crop_model/tree/0a3eb21e73cd43d85a2dcc671ec57a5a15ba0598",
+  "license": "Apache-2.0",
+  "days": 139,
+  "yield": 2810.2580885752222,
+  "reference_yield": 2810.2580885752222,
+  "final_biomass": 4132.732483198856,
+  "max_abs_errors": {
+    "cum_temp": 0.0,
+    "biomass": 2.842170943040401e-14,
+    "solar": 2.7755575615628914e-17,
+    "yield": 0.0
+  },
+  "limitations": [
+    "Independent implementation, not original model validation",
+    "ARID hardcoded to zero: water stress absent",
+    "fCO2 undefined at CO2 <350 or exactly 700",
+    "Reference units not inferred"
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "status": "prior_successful_runs_verified_in_github_no_model_rerun",
+  "config_source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/b6f8b86379f35b8c99c2b4caf1bcdf390700cb5e/config/growth_models.json",
+  "runs": {
+    "50494215181": {
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "fcf1deedd1896f21183fe9d8024c4e5781e30906",
+      "url": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/actions/runs/50494215181",
+      "name": "SV05 paired native shade and full-sun scenarios",
+      "started": "2026-12-19T13:39:52Z"
+    },
+    "50071606962": {
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f3db415f29a11bc4f4f77fb1917790478ed5807d",
+      "url": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/actions/runs/50071606962",
+      "name": "Coffee original scientific reference verification",
+      "started": "2026-12-17T14:07:22Z"
+    },
+    "49825903190": {
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "9ddc1ab675699067d85460784d069f08de529691",
+      "url": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/actions/runs/49825903190",
+      "name": "Coffee growth model functional verification",
+      "started": "2026-12-16T14:56:13Z"
+    },
+    "49883871392": {
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2f706baca6b90edb650ad8a3b2b2426a57cb5de5",
+      "url": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/actions/runs/49883871392",
+      "name": "CAF2021 native reference execution",
+      "started": "2026-12-16T19:24:04Z"
+    },
+    "50072661454": {
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "40717ea583fb18911bf8ddfb6c12a59cc1e1887f",
+      "url": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/actions/runs/50072661454",
+      "name": "Embrapa native reference training",
+      "started": "2026-12-17T14:12:31Z"
+    }
+  },
+  "models": {
+    "CAF2021": {
+      "configuration": {
+        "id": "caf2021",
+        "priority": 2,
+        "source": "https://doi.org/10.5281/zenodo.5862195",
+        "purpose": "Crecimiento y sombra",
+        "status": "native_reference_execution_passed",
+        "version": "1.1",
+        "reference_checksum": "md5:38e84463cbab549308e1f4ac64888c68",
+        "test_run": 49883871392,
+        "reference_results": {
+          "cases": 3,
+          "days_per_case": 6357,
+          "variables": 172,
+          "finite_values": 3280212
+        },
+        "license": "Unconfirmed; source archive has no LICENSE file; do not redistribute upstream code",
+        "paired_scenario_run": 50494215181,
+        "paired_scenario_status": "success_native_execution_and_independent_daily_csv_verification",
+        "paired_scenario_path": "data/sv05-caf2021-paired-simulation.json",
+        "paired_scenario_artifact_id": 17312521300
+      },
+      "paired_summary_verified": {
+        "model": "CAF2021",
+        "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/b6f8b86379f35b8c99c2b4caf1bcdf390700cb5e/data/sv05-caf2021-paired-simulation.json",
+        "execution_run": 50494215181,
+        "artifact_id": 17312521300,
+        "artifact_sha256": "23ae83dee3b5721a6c44b2a87985be4f5381d6e2c35fba87d7e9dfeadae59b6a",
+        "scenarios": 4,
+        "days_per_scenario": 485,
+        "variables_by_scenario": {
+          "shade": 172,
+          "full_sun": 172
+        },
+        "scope": "Regional reference weather and soil, shade and full sun model scenarios; no named full-sun pilot or observed/cooperative-wide estimates",
+        "period": [
+          "2025-01-01",
+          "2026-04-30"
+        ]
+      }
+    },
+    "DynACof": {
+      "configuration": {
+        "id": "dynacof",
+        "priority": 4,
+        "source": "https://github.com/VEZY/DynACof",
+        "purpose": "Simulación de crecimiento, biomasa, agua y sombra",
+        "status": "native_reference_execution_passed",
+        "path": "models/run_dynacof.R",
+        "license": "GPL-3.0",
+        "version": "1.5.1",
+        "source_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
+        "test_run": 50071606962,
+        "reference_results": {
+          "days": 731,
+          "columns": 162,
+          "verified_variables": [
+            "GPP",
+            "NPP",
+            "LAI",
+            "W_tot"
+          ],
+          "artifact_id": 17124966575
+        },
+        "paired_scenario_run": 50494215181,
+        "paired_scenario_status": "success_native_execution_and_independent_daily_csv_verification",
+        "paired_scenario_path": "data/sv05-dynacof-paired-simulation.json",
+        "paired_scenario_artifact_id": 17312600518
+      },
+      "paired_summary_verified": {
+        "model": "DynACof",
+        "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/b6f8b86379f35b8c99c2b4caf1bcdf390700cb5e/data/sv05-dynacof-paired-simulation.json",
+        "execution_run": 50494215181,
+        "artifact_id": 17312600518,
+        "artifact_sha256": "15f57ccb25905451394af95ad6ad45cc1a184ad51e6ff71fc7a17e55185189c6",
+        "scenarios": 4,
+        "days_per_scenario": 485,
+        "variables_by_scenario": {
+          "shade": 249,
+          "full_sun": 162
+        },
+        "scope": "Regional reference weather and soil, shade and full sun model scenarios; no named full-sun pilot or observed/cooperative-wide estimates",
+        "period": [
+          "2025-01-01",
+          "2026-04-30"
+        ]
+      }
+    },
+    "CR2024 coffee growth": {
+      "configuration": {
+        "id": "logistic_cr_2024",
+        "priority": 1,
+        "source": "https://www.mdpi.com/2077-0472/14/10/1723",
+        "purpose": "Edad estimada a partir de altura y diámetro basal",
+        "status": "published_equations_implemented_tests_passed",
+        "path": "growth_logistic.py",
+        "test_run": 49825903190,
+        "license": "CC BY 4.0 (published article)",
+        "paired_reference": "data/sv05-logistic-sun-comparison.json"
+      }
+    },
+    "Embrapa 2025 coffee stages": {
+      "configuration": {
+        "id": "embrapa_2025",
+        "priority": 3,
+        "source": "https://doi.org/10.48432/4HRRJQ",
+        "purpose": "Etapas, poda y renovación",
+        "status": "native_annual_rf_reference_training_passed_three_levels",
+        "path": "growth_stages.py",
+        "source_run": 50071696104,
+        "source_artifact_id": 17124498539,
+        "reference_inputs": {
+          "scripts": 17,
+          "tables": 4,
+          "checksums": "verified MD5"
+        },
+        "reference_training": {
+          "run_id": 50072661454,
+          "levels": 3,
+          "models_verified": 48,
+          "evidence_path": "data/embrapa-native-reference-summary.json"
+        },
+        "license": "Embrapa (CC BY-NC 4.0)",
+        "license_note": "No authorization for commercial use inferred; do not redistribute licensed original scripts, tables or fitted weights or use them commercially without appropriate rights.",
+        "local_status": "not_calibrated; level 4 exact selected feature file absent from original published catalogue; NC license"
+      }
+    }
+  }
+}

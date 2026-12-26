@@ -7,3 +7,7 @@ The JSON files store actual outputs/metrics, not placeholder results. No raw ter
 - `tradingagents_results_20261225.json`: installed current CLI and checked version/help; verified old Python interface in source. Mocked command-contract unit test is not provider inference.
 
 Reproduce using the pinned source/checkpoints and the dedicated environment files. Obtain source inputs from the listed upstream commits; do not create new territorial data copies in DeltaX-AI. Run benchmark variants separately where their dependencies conflict (Moirai and TimesFM/Chronos).
+
+- `simple_results_20261225.json`: 139 samples of SNU's independent SIMPLE tomato reference; numerical agreement, not a validation of the original complete model (water stress is disabled).
+- `coffee_linked_results_20261225.json`: reused verified previous native runs for CAF2021, DynACof, CR2024 and Embrapa 2025. The adapter checked both pinned paired-scenario summaries (4 scenarios each; 485 days each; CAF 172 variables, DynACof 162 full sun/249 shade). Run metadata and declared artifact digests were checked, but the original large artifacts were not re-downloaded or reexecuted. Not whole-cooperative estimates.
+- Lag-Llama uses the same holdout as the previous forecast results; 100 samples, context 32 (padding needed for 24 observations), original weights-only checkpoint. No general ranking is inferred.

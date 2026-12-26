@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source": "DeltaX Informe Modelos Predictivos 2026-12-25; original 47 + 17 complementary names + TradingAgents",
+  "source": "DeltaX Informe Modelos Predictivos 2026-12-25; original 47 + 17 complementary names + TradingAgents + 2 existing DeltaX CoffeeProbability models",
   "scope": "Non-commercial research and demonstration; El Salvador, Peru, Dominican Republic, Panama.",
   "interpretation": "Institution names are report attribution hints, not claims of endorsement or institutional validation. Code license metadata does not establish weights/data license or an integration.",
   "entries": [
@@ -119,8 +119,8 @@
       "domain": "forecast",
       "source_url": "https://github.com/time-series-foundation-models/lag-llama",
       "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "integration_status": "adapter_executed",
+      "validation_status": "heldout_mrv_series_executed",
       "upstream": {
         "repo": "time-series-foundation-models/lag-llama",
         "code_license": "Apache-2.0",
@@ -128,6 +128,14 @@
         "default_branch": "main",
         "archived": false,
         "source_access": "verified"
+      },
+      "adapter": "models/forecasting/lag_llama.py",
+      "evidence": "validation/forecast_results_20261225.json",
+      "checkpoint": {
+        "id": "time-series-foundation-models/Lag-Llama",
+        "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+        "license": "Apache-2.0",
+        "format": "restricted weights-only original checkpoint"
       }
     },
     {
@@ -256,17 +264,26 @@
       "group": "original",
       "institution_hint": "CGIAR",
       "domain": "coffee",
-      "source_url": "https://github.com/CIAT-DAPA",
-      "source_status": "upstream_readme_reference_code_not_located",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "source_url": "https://doi.org/10.5281/zenodo.5862195",
+      "source_status": "native_reference_and_prior_run_verified",
+      "integration_status": "cross_repository_results_adapter_executed",
+      "validation_status": "prior_native_reference_and_paired_scenarios_verified",
       "cgiar_reference": {
         "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
         "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
         "license": "MIT",
         "note": "Listed in README, but no dedicated implementation found in inspected recursive tree."
       },
-      "integration_note": "Locate original implementation or supported package before running."
+      "integration_note": "Prior verified native runs reused; no rerun or data duplication.",
+      "adapter": "integrations/coffee.py",
+      "evidence": "validation/coffee_linked_results_20261225.json",
+      "linked_project": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "upstream": {
+        "source": "https://doi.org/10.5281/zenodo.5862195",
+        "code_license": "Unconfirmed; source archive has no LICENSE file; do not redistribute upstream code",
+        "version": "1.1",
+        "commit": "e752e2024c420cb1f4518fcfc29010fa65670afd"
+      }
     },
     {
       "id": 12,
@@ -323,17 +340,24 @@
       "group": "original",
       "institution_hint": "Agricultural research / CGIAR",
       "domain": "agriculture",
-      "source_url": "https://github.com/CIAT-DAPA",
-      "source_status": "upstream_readme_reference_code_not_located",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "source_url": "https://github.com/ataraxno/SIMPLE_crop_model",
+      "source_status": "independent_implementation_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "reference_example_executed",
       "cgiar_reference": {
         "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
         "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
         "license": "MIT",
         "note": "Listed in README, but no dedicated implementation found in inspected recursive tree."
       },
-      "integration_note": "Locate original implementation or supported package before running."
+      "integration_note": "Independent SNU implementation; water stress absent; not full original model.",
+      "adapter": "models/agriculture/simple.py",
+      "evidence": "validation/simple_results_20261225.json",
+      "upstream": {
+        "repo": "ataraxno/SIMPLE_crop_model",
+        "commit": "0a3eb21e73cd43d85a2dcc671ec57a5a15ba0598",
+        "code_license": "Apache-2.0"
+      }
     },
     {
       "id": 15,
@@ -630,18 +654,20 @@
       "group": "original",
       "institution_hint": "Agroforestry research",
       "domain": "coffee",
-      "source_url": "https://github.com/VEZY/DynACof.jl",
-      "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "source_url": "https://github.com/VEZY/DynACof",
+      "source_status": "native_reference_and_prior_run_verified",
+      "integration_status": "cross_repository_results_adapter_executed",
+      "validation_status": "prior_native_reference_and_paired_scenarios_verified",
       "upstream": {
-        "repo": "VEZY/DynACof.jl",
-        "code_license": "NOASSERTION",
-        "commit": "2ec579420c8e940e1f788b57a33664373c0548ee",
-        "default_branch": "master",
-        "archived": false,
-        "source_access": "verified"
-      }
+        "source": "https://github.com/VEZY/DynACof",
+        "code_license": "GPL-3.0",
+        "version": "1.5.1",
+        "commit": "dbe67964825edffda1b42b4de2f05d38f37eedbe"
+      },
+      "adapter": "integrations/coffee.py",
+      "evidence": "validation/coffee_linked_results_20261225.json",
+      "linked_project": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "integration_note": "Prior verified native runs reused; no rerun or data duplication."
     },
     {
       "id": 37,
@@ -1113,13 +1139,50 @@
         "version": "1.0.4",
         "integrity": "sha512-Q+lHrzcIAGWzqXLjEmnXbprY+msJzDRKyfHw3KtZSGHfFDAB4KWq8BUvOBJW053lVXaKa7oK6wKMvlrQ2n5kww=="
       }
+    },
+    {
+      "id": 66,
+      "name": "CR2024 coffee growth",
+      "kind": "model_candidate",
+      "group": "existing_deltax",
+      "institution_hint": "Published Costa Rica coffee research",
+      "domain": "coffee",
+      "source_url": "https://www.mdpi.com/2077-0472/14/10/1723",
+      "source_status": "published_reference_and_prior_run_verified",
+      "integration_status": "linked_existing_project",
+      "validation_status": "prior_reference_run_verified",
+      "linked_project": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "evidence": "validation/coffee_linked_results_20261225.json",
+      "upstream": {
+        "source": "https://www.mdpi.com/2077-0472/14/10/1723",
+        "license": "CC BY 4.0 (published article)"
+      }
+    },
+    {
+      "id": 67,
+      "name": "Embrapa 2025 coffee stages",
+      "kind": "model_candidate",
+      "group": "existing_deltax",
+      "institution_hint": "Embrapa",
+      "domain": "coffee",
+      "source_url": "https://doi.org/10.48432/4HRRJQ",
+      "source_status": "published_reference_and_prior_run_verified",
+      "integration_status": "linked_existing_project",
+      "validation_status": "prior_reference_run_verified",
+      "linked_project": "CarlosVargasM/DeltaX-CoffeeProbability",
+      "evidence": "validation/coffee_linked_results_20261225.json",
+      "upstream": {
+        "source": "https://doi.org/10.48432/4HRRJQ",
+        "license": "Embrapa (CC BY-NC 4.0)"
+      }
     }
   ],
   "last_validation_date": "2026-12-25",
   "counts": {
-    "entries": 65,
+    "entries": 67,
     "original": 47,
     "complementary": 17,
-    "subsequent": 1
+    "subsequent": 1,
+    "existing_deltax": 2
   }
 }

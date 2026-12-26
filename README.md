@@ -4,7 +4,7 @@ Motor transversal independiente de inteligencia artificial, modelos predictivos,
 
 ## Catálogo y evidencia
 
-- [Catálogo de 65 referencias](registry/models.json): 47 principales, 17 complementarias y TradingAgents. Diferencia modelos, fuentes, herramientas y metodologías; no supone aprobación institucional ni ejecución automática.
+- [Catálogo de 67 referencias](registry/models.json): 47 principales, 17 complementarias, TradingAgents y 2 modelos preexistentes de CoffeeProbability. Diferencia modelos, fuentes, herramientas y metodologías; no supone aprobación institucional ni ejecución automática.
 - [Validaciones](validation/README.md): resultados reproducibles y límites de interpretación.
 - [Integraciones y pendientes](docs/external-integrations.md).
 

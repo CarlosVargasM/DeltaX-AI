@@ -1,0 +1,11 @@
+# Separate Python 3.12 environment; install torch==2.4.1+cpu first.
+# Put pinned upstream lag-llama source checkout on PYTHONPATH.
+gluonts==0.14.4
+lightning==2.6.6
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+huggingface-hub==2.8.0
+einops==0.7.0
+matplotlib==3.10.8
+socksio==1.0.0

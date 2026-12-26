@@ -8,6 +8,7 @@ from importlib.metadata import version
 from models.forecasting.baselines import persistence, metrics
 from models.forecasting.external import timesfm_forecast, chronos_forecast, chronos3_forecast
 from models.forecasting.moirai import moirai_forecast
+from models.forecasting.lag_llama import lag_llama_forecast
 
 SOURCE = 'https://github.com/CarlosVargasM/DeltaX-MRV/blob/2415d194328c5d83bed2d82973fe0ade2808cc4f/data/demo/monthly-history-total.csv'
 
@@ -38,7 +39,8 @@ def evaluate(path, model_names=None, horizon=6, local_files_only=False):
                'TimesFM 2.5':lambda x,h: timesfm_forecast(x,h,local_files_only=local_files_only),
                'Chronos T5 small':lambda x,h: chronos_forecast(x,h,local_files_only=local_files_only),
                'Chronos 3 tiny':lambda x,h: chronos3_forecast(x,h,local_files_only=local_files_only),
-               'Moirai 2.0 small':lambda x,h: moirai_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only)}
+               'Moirai 2.0 small':lambda x,h: moirai_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only),
+               'Lag-Llama':lambda x,h: lag_llama_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only)}
     selected = list(methods) if model_names is None else model_names
     results = {}
     for name in selected:

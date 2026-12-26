@@ -17,11 +17,12 @@ ROOT=Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_inventory(self):
         entries=json.loads((ROOT/'registry/models.json').read_text())['entries']
-        self.assertEqual(len(entries),65)
-        self.assertEqual(len({e['id'] for e in entries}),65)
-        self.assertEqual(len({e['name'] for e in entries}),65)
+        self.assertEqual(len(entries),67)
+        self.assertEqual(len({e['id'] for e in entries}),67)
+        self.assertEqual(len({e['name'] for e in entries}),67)
         self.assertEqual(sum(e['group']=='original' for e in entries),47)
         self.assertEqual(sum(e['group']=='complementary' for e in entries),17)
+        self.assertEqual(sum(e['group']=='existing_deltax' for e in entries),2)
         self.assertTrue(all(e['source_url'].startswith('https://') for e in entries))
     def test_status_evidence(self):
         entries=json.loads((ROOT/'registry/models.json').read_text())['entries']

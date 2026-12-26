@@ -89,10 +89,30 @@
       "model_id": "Salesforce/moirai-2.0-R-small",
       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
       "interval_80_coverage": 0.3333333333333333
+    },
+    "Lag-Llama": {
+      "status": "executed",
+      "mae": 0.19817047601957616,
+      "rmse": 0.20929928020801464,
+      "bias": 0.1654606856699302,
+      "levels": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "model_id": "time-series-foundation-models/Lag-Llama",
+      "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+      "context_length": 32,
+      "samples": 100,
+      "seed": 0,
+      "weight_format": "restricted_weights_only_checkpoint",
+      "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+      "interval_80_coverage": 0.16666666666666666
     }
   },
   "repair_log": {
-    "Chronos 3 tiny": "Initial one-dimensional tensor rejected; adjusted to batch/variates/history shape; retested independently."
+    "Chronos 3 tiny": "Initial one-dimensional tensor rejected; adjusted to batch/variates/history shape; retested independently.",
+    "Lag-Llama": "Converted safetensors had incompatible parameter names; original pinned checkpoint loaded with weights_only=True and strict state_dict; no unrestricted pickle load."
   },
   "point_note": "TimesFM upstream point; Chronos and Moirai median. MAE/RMSE evaluated on same held-out months; single short series is not a general ranking.",
   "environments": {
@@ -109,6 +129,12 @@
       "numpy": "1.26.4",
       "pandas": "2.1.4",
       "scipy": "1.11.4"
+    },
+    "lag_llama": {
+      "python": "3.12.16",
+      "torch": "2.4.1+cpu",
+      "gluonts": "0.14.4",
+      "lightning": "2.6.6"
     }
   }
 }

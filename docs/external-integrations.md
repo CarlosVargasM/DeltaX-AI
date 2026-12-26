@@ -44,7 +44,25 @@ La arquitectura actual publicada migró a una CLI TypeScript. `@tauric/tradingag
 
 ## Siguiente ejecución
 
-1. Localizar implementaciones CAF2021 y SIMPLE (documentadas por ag-cube-cm pero sin módulos específicos en el árbol inspeccionado), FAO v7.3, y Lag-Llama. Validar accesibilidad/versión/licencia antes de invocar.
+1. Localizar y validar FAO AquaCrop v7.3 (el enlace publicado del binario Linux devolvió 404); buscar implementación SIMPLE completa con balance hídrico.
 2. Completar las verificaciones de FIDA, FAO, WFP, NASA, ECMWF, NOAA y otros: código, datos, pesos y ejemplos. Para plataformas y metodologías implementar interfaces de datos/validación, no simular una IA inexistente. AIFS tiene un motor relacionado de inferencia (Anemoi) verificado; faltan pesos/configuración concretos.
 3. Llevar los motores de agricultura y carbono a datos numéricos reales del maestro DeltaX; obtener clima, suelo y manejo con unidades y procedencia; calibrar en territorios autorizados y evaluar fuera de muestra. Reusar SoilGrids de EarthEngine, no duplicar.
 4. Integrar comunicación con repositorios DeltaX, agentes especializados y pruebas de regresión/robustez. No usar GitHub Actions para consultas de usuarios.
+
+## Continuación del 25 de diciembre de 2026
+
+| Referencia | Resultado |
+|---|---|
+| Lag-Llama | Inferencia real, MAE 0.198170; cobertura del intervalo 80%: 1/6. Cargar checkpoint original restringido `weights_only=True`, con coincidencia estricta de parámetros; archivo convertido incompatible. |
+| SIMPLE (SNU) | 139 días del ejemplo tomate, rendimiento igual a referencia. Implementación independiente con ARID=0; no usarla como simulador completo de estrés hídrico. |
+| CAF2021 1.1 / DynACof R 1.5.1 | Adaptador de lectura a resúmenes fijados de CoffeeProbability, cuatro escenarios cada uno. CAF 172 variables; DynACof 162 sin sombra y 249 con sombra. No son resultados observados de toda SV-05. |
+| CR2024 / Embrapa 2025 | Pruebas previas verificadas mediante runs exitosos de CoffeeProbability; Embrapa entrenó 48 modelos RF en tres niveles. Sin reentrenamiento ni calibración local nueva. |
+
+Para reproducir Lag-Llama: entorno independiente con PyTorch CPU 2.4.1 y `requirements/lag-llama.txt`; checkout de https://github.com/time-series-foundation-models/lag-llama en df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9; añadir checkout a PYTHONPATH. Los pesos originales se descargan por revisión exacta. No ejecutar checkpoints con deserialización sin restricciones.
+
+```sh
+PYTHONPATH=/ruta/lag-llama python -m validation.forecast_benchmark /ruta/monthly-history-total.csv --models Lag-Llama --output lag.json
+python -m models.agriculture.simple /ruta/SIMPLE_crop_model --output simple.json
+```
+
+SIMPLE checkout: https://github.com/ataraxno/SIMPLE_crop_model en 0a3eb21e73cd43d85a2dcc671ec57a5a15ba0598, NumPy/Pandas del entorno científico. Para café, `integrations.coffee.read_pair('CAF2021')` o `read_pair('DynACof')` retorna los datos de su repositorio maestro; si es privado, pasar un lector autorizado de archivos (no requiere token personal). Los permisos de CAF2021 no están confirmados; se enlaza evidencia sin redistribuir su código. Embrapa CC BY-NC 4.0; respetar atribución y restricciones del origen.
