@@ -10,18 +10,26 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -v
-      - name: Forecast with a published territorial series
+      - name: Tests
         run: |
-          python - <<'PY'
+          python -m unittest discover -s tests -v 2>&1 | tee log.txt || { echo "::error::$(grep -E '^(ERROR|FAIL|[A-Za-z]*Error)' log.txt | head -5 | tr '\n' ' ')"; exit 1; }
+      - name: Read the published territorial series
+        run: |
+          cat > "$RUNNER_TEMP/read.py" <<'PY'
           from integrations.territorial import monthly_series, territories
           ids = territories()
           rows = [monthly_series(i, 'ndvi_mean')[0] for i in ids]
           assert ids and all(rows)
           print(len(ids), 'territories read')
           PY
+          python "$RUNNER_TEMP/read.py" 2>&1 | tee log.txt || { echo "::error::$(tail -1 log.txt)"; exit 1; }
