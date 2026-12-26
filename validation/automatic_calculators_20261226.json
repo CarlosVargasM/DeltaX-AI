@@ -1,0 +1,884 @@
+{
+  "status": "executed_on_actual_published_shared_sources",
+  "summary": {
+    "executed": 58,
+    "unavailable": 2
+  },
+  "source_files": [
+    "DeltaX-FinancialIntelligence/docs/data/faostat-crops",
+    "DeltaX-FinancialIntelligence/docs/data/faostat-producer-prices",
+    "DeltaX-FinancialIntelligence/docs/data/wfp",
+    "DeltaX-MRV/engine/DeltaX-Master-Cooperatives.json",
+    "DeltaX-EarthEngine/site/territorial-stock/index.json",
+    "DeltaX-EarthEngine/data/soilgrids/territories.json",
+    "DeltaX-AI/site-data/forecast.json"
+  ],
+  "results": [
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "café",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 121.39757269968977,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "café",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 121.39757269968977,
+        "average": 142.59785203009133,
+        "maximum": 180.43978588237323,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "café",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2022",
+        "value": 615299.6698588927,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "cacao",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 211.46285714285716,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "cacao",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 207.99661399548532,
+        "average": 212.43429600667443,
+        "maximum": 216.74189814814812,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "cacao",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2022",
+        "value": 722658.5720046082,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "maíz",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 1542.0882035163538,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "maíz",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 1474.6999146229052,
+        "average": 1517.4975097794352,
+        "maximum": 1588.5316352838881,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "maíz",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2022",
+        "value": 842428.9875294323,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "banano",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 11908.384798099763,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "banano",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 7766.261829652997,
+        "average": 10311.705322337828,
+        "maximum": 11908.384798099763,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "banano",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2016",
+        "value": 1188285.6193353476,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "market_price",
+      "inputs": [
+        "maíz",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Precio mayorista de referencia · Maize (white) · 2026-11-15",
+        "value": 0.5495652173913044,
+        "unit": "USD/kg"
+      }
+    },
+    {
+      "operation": "market_value",
+      "inputs": [
+        500,
+        "maíz",
+        "El Salvador"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Valor mayorista de referencia · Maize (white) · 2026-11-15",
+        "value": 274.7826086956522,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "café",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 425.3763045889301,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "café",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 409.92263590362563,
+        "average": 422.68034578415285,
+        "maximum": 427.9303793925428,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "café",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 1228656.918174666,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "cacao",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 414.69103701437746,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "cacao",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 414.69103701437746,
+        "average": 434.0509610444638,
+        "maximum": 450.80298925101664,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "cacao",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 2635154.1947078616,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "maíz",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 1827.8958472009315,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "maíz",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 1663.037961893433,
+        "average": 1765.319853545198,
+        "maximum": 1827.8958472009315,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "maíz",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 1408759.329437758,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "banano",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 6668.043503004917,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "banano",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 6616.669828040156,
+        "average": 6784.268862433274,
+        "maximum": 6934.789053917978,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "banano",
+        "Perú"
+      ],
+      "status": "unavailable",
+      "reason": "No hay producción y precio del mismo año"
+    },
+    {
+      "operation": "market_price",
+      "inputs": [
+        "maíz",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Precio mayorista de referencia · Maize (yellow) · 2022-06-15",
+        "value": 1.8,
+        "unit": "PEN/kg"
+      }
+    },
+    {
+      "operation": "market_value",
+      "inputs": [
+        500,
+        "maíz",
+        "Perú"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Valor mayorista de referencia · Maize (yellow) · 2022-06-15",
+        "value": 900.0,
+        "unit": "PEN"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "café",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 275.01217945878915,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "café",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 174.15002264492753,
+        "average": 239.54719812608147,
+        "maximum": 275.01217945878915,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "café",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 1203233.2875680942,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "cacao",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 276.8564380287933,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "cacao",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 194.4966917624629,
+        "average": 242.25787210471415,
+        "maximum": 288.1791200107927,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "cacao",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 1525645.0874014685,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "maíz",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 958.2648377902591,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "maíz",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 896.9016629245018,
+        "average": 927.430862728651,
+        "maximum": 959.8251657809341,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "maíz",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 513725.7795393579,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "banano",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 18219.47170890374,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "banano",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 18219.47170890374,
+        "average": 19956.761649979355,
+        "maximum": 21922.753981231337,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "banano",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2024",
+        "value": 6451514.9321228145,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "market_price",
+      "inputs": [
+        "maíz",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Precio mayorista de referencia · Maize · 2025-02-15",
+        "value": 17.0,
+        "unit": "DOP/kg"
+      }
+    },
+    {
+      "operation": "market_value",
+      "inputs": [
+        500,
+        "maíz",
+        "República Dominicana"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Valor mayorista de referencia · Maize · 2025-02-15",
+        "value": 8500.0,
+        "unit": "DOP"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "café",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 225.62745518177275,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "café",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 225.43381656589207,
+        "average": 225.76526903100523,
+        "maximum": 226.28176214103144,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "café",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2023",
+        "value": 999087.61634824,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "cacao",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 51.106427818756586,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "cacao",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 51.106427818756586,
+        "average": 53.175153193438845,
+        "maximum": 55.79399141630902,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "cacao",
+        "Panamá"
+      ],
+      "status": "unavailable",
+      "reason": "No hay producción y precio del mismo año"
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "maíz",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 2003.6963577353047,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "maíz",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 1180.277148335367,
+        "average": 1732.584845221766,
+        "maximum": 2201.581582518366,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "maíz",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2023",
+        "value": 1248737.0736044173,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "production",
+      "inputs": [
+        500,
+        "banano",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Producción estimada con referencia nacional · 2024",
+        "value": 27871.322070452912,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "production_bands",
+      "inputs": [
+        500,
+        "banano",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Banda histórica de producción · 2020–2024",
+        "minimum": 25413.711593080297,
+        "average": 27079.519319688705,
+        "maximum": 29091.676967449526,
+        "unit": "t"
+      }
+    },
+    {
+      "operation": "producer_revenue",
+      "inputs": [
+        500,
+        "banano",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Ingreso bruto estimado con referencia nacional · 2023",
+        "value": 4825104.474142941,
+        "unit": "USD"
+      }
+    },
+    {
+      "operation": "market_price",
+      "inputs": [
+        "maíz",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Precio mayorista de referencia · Maize · 2022-06-15",
+        "value": 0.5393478260869565,
+        "unit": "PAB/kg"
+      }
+    },
+    {
+      "operation": "market_value",
+      "inputs": [
+        500,
+        "maíz",
+        "Panamá"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Valor mayorista de referencia · Maize · 2022-06-15",
+        "value": 269.67391304347825,
+        "unit": "PAB"
+      }
+    },
+    {
+      "operation": "soil",
+      "inputs": [
+        "San Carlos Dos",
+        "soc"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "soc del suelo (0–5 cm, punto de referencia)",
+        "value": 63.3,
+        "unit": "g/kg"
+      }
+    },
+    {
+      "operation": "vegetation",
+      "inputs": [
+        "San Carlos Dos"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Índice de vegetación · 2026-11",
+        "value": 0.69046,
+        "unit": "1"
+      }
+    },
+    {
+      "operation": "biomass",
+      "inputs": [
+        "San Carlos Dos"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Biomasa almacenada estimada · 2026-11",
+        "value": 39.2364,
+        "unit": "t/ha"
+      }
+    },
+    {
+      "operation": "published_forecast",
+      "inputs": [
+        "San Carlos Dos",
+        "2027-01"
+      ],
+      "status": "executed",
+      "result": {
+        "metric": "Pronóstico de vegetación NDVI · 2027-01",
+        "value": 0.35346072912216187,
+        "unit": "1"
+      }
+    }
+  ],
+  "archive_source_sha256": {
+    "faostat-index.json": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+    "producer-index.json": "ab3a7eff5a4f0786c3bc87b12c8445061c3066c71366f276741c02570759f75b"
+  },
+  "source_file_hashes": {
+    "master.json": "161c7249854962af54a1dd1a70fcf4740453210c67461bdb36923541e5408baa",
+    "stock-index.json": "5eafc8402cb53b849b384154c24666998918749fef513b77bab14a6befd68eca",
+    "soilgrids.json": "4ff6c69a42f18b1f224b9a6f0532ab4167d1c51eb8c26683731792e0904c880c",
+    "faostat-index.json": "16e4c7219457bc2e4748d0f412990cab6250096b7e3e58963c8549237bce495c",
+    "producer-index.json": "243d3dfbcd4f8119105d639ebcbdc073463c51d9f25f9b0d83e7a15588cb26bb",
+    "wfp-index.json": "e165d483d93a0806512005318ec4133555779d3dbe9cd20e3260be20d99f7946"
+  }
+}
