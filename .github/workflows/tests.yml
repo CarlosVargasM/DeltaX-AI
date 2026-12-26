@@ -23,6 +23,7 @@ jobs:
       - name: Tests
         run: |
           python -m unittest discover -s tests -v 2>&1 | tee log.txt || { echo "::error::$(grep -E '^(ERROR|FAIL|[A-Za-z]*Error)' log.txt | head -5 | tr '\n' ' ')"; exit 1; }
+      - run: node --test tests/site.test.mjs
       - name: Read the published territorial series
         run: |
           cat > "$RUNNER_TEMP/read.py" <<'PY'

@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from datetime import date
 from importlib.metadata import version
-from models.forecasting.baselines import persistence, metrics
+from models.forecasting.baselines import persistence, seasonal_naive, metrics
 from models.forecasting.external import timesfm_forecast, chronos_forecast, chronos3_forecast
 from models.forecasting.moirai import moirai_forecast
 from models.forecasting.lag_llama import lag_llama_forecast
@@ -32,7 +32,7 @@ def compare(values, horizon, first_month, model_names=None, local_files_only=Fal
     """Score each model on the last months, which it never sees."""
     train, actual = values[:-horizon], values[-horizon:]
     methods = {'persistence': lambda x,h: {'point':persistence(x,h)},
-               'seasonal_naive': lambda x,h: {'point':[x[-12+i%12] for i in range(h)]},
+               'seasonal_naive': lambda x,h: {'point':seasonal_naive(x,h)},
                'TimesFM 2.5':lambda x,h: timesfm_forecast(x,h,local_files_only=local_files_only),
                'Chronos T5 small':lambda x,h: chronos_forecast(x,h,local_files_only=local_files_only),
                'Chronos 3 tiny':lambda x,h: chronos3_forecast(x,h,local_files_only=local_files_only),
