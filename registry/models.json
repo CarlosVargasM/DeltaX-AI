@@ -24,7 +24,7 @@
         "source_access": "verified"
       },
       "adapter": "models/forecasting/external.py",
-      "evidence": "validation/forecast_results_20261225.json",
+      "evidence": "validation/forecast_territories.json",
       "variants": [
         {
           "variant": "2.5",
@@ -61,7 +61,7 @@
         "source_access": "verified"
       },
       "adapter": "models/forecasting/external.py",
-      "evidence": "validation/forecast_results_20261225.json",
+      "evidence": "validation/forecast_territories.json",
       "variants": [
         {
           "variant": "T5 small",
@@ -99,7 +99,7 @@
         "source_access": "verified"
       },
       "adapter": "models/forecasting/moirai.py",
-      "evidence": "validation/forecast_results_20261225.json",
+      "evidence": "validation/forecast_territories.json",
       "variants": [
         {
           "variant": "2.0 small",
@@ -130,7 +130,7 @@
         "source_access": "verified"
       },
       "adapter": "models/forecasting/lag_llama.py",
-      "evidence": "validation/forecast_results_20261225.json",
+      "evidence": "validation/forecast_territories.json",
       "checkpoint": {
         "id": "time-series-foundation-models/Lag-Llama",
         "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
