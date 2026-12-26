@@ -491,8 +491,8 @@
     "kind": "data_source",
     "domain": "soil-data",
     "source": "https://soilgrids.org/",
-    "native_callable": null,
-    "status": "native_implementation_pending"
+    "native_callable": "integrations.soilgrids:profile",
+    "status": "shared_source_connected_verified"
   },
   {
     "id": 56,

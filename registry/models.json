@@ -992,11 +992,13 @@
       "institution_hint": "ISRIC",
       "domain": "soil-data",
       "source_url": "https://soilgrids.org/",
-      "source_status": "reference_pending_detailed_verification",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "source_status": "shared_earthengine_archive_verified",
+      "integration_status": "shared_numeric_source_connected",
+      "validation_status": "shared_archive_profiles_read_verified",
       "execution_note": "Shared numeric data source, not a forecasting model; no duplicate database.",
-      "shared_source_hint": "https://github.com/CarlosVargasM/DeltaX-EarthEngine/tree/main/data/soilgrids"
+      "shared_source_hint": "https://github.com/CarlosVargasM/DeltaX-EarthEngine/tree/main/data/soilgrids",
+      "adapter": "integrations/soilgrids.py",
+      "evidence": "validation/soilgrids_shared_results_20261226.json"
     },
     {
       "id": 56,
@@ -1177,7 +1179,7 @@
       }
     }
   ],
-  "last_validation_date": "2026-12-25",
+  "last_validation_date": "2026-12-26",
   "counts": {
     "entries": 67,
     "original": 47,

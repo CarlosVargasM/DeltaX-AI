@@ -19,3 +19,9 @@ Página: https://carlosvargasm.github.io/DeltaX-AI/ — pronósticos por territo
 ## Ejecución
 
 `python -m unittest discover -s tests -v` ejecuta pruebas de contratos y regresión sin servicios externos. Las inferencias requieren sus dependencias separadas; consultar `requirements/` y los comandos documentados. No se duplican bases numéricas ni pesos. No se configura ningún servicio pagado automáticamente.
+
+## Calculadoras de demostración
+
+[Uso simple](docs/quick-calculators.md): dos datos numéricos por cálculo, o territorio e indicador para consultar SoilGrids. El resultado visible contiene únicamente indicador, valor y unidad. Las diez operaciones rápidas son cálculos independientes (no se presentan como nuevas IA); los modelos nativos conservan sus adaptadores propios. Los parámetros adicionales de una consulta basada en cultivo/ubicación se resuelven internamente mediante un proveedor de datos configurable, no por supuestos silenciosos.
+
+El perfil SoilGrids se consume directamente del archivo numérico compartido en EarthEngine, sin replicarlo en este repositorio. La comprobación de la fuente vigente está en `validation/soilgrids_shared_results_20261226.json`.

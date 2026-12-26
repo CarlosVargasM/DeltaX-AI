@@ -1,0 +1,19 @@
+{
+  "status": "shared_source_read_verified",
+  "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/data/soilgrids/territories.json",
+  "source_sha256": "4ff6c69a42f18b1f224b9a6f0532ab4167d1c51eb8c26683731792e0904c880c",
+  "retrieved_at": "2026-12-25T21:47:58+00:00",
+  "territories": 28,
+  "statuses": {
+    "available": 24,
+    "no_soilgrids_value_at_point": 4
+  },
+  "unavailable": [
+    "SV-06",
+    "SV-07",
+    "SV-22",
+    "PA-BIOMUSEO-01"
+  ],
+  "profiles_checked": 28,
+  "note": "Read of exact upstream archive retrieved from GitHub; no copied territorial profile values, no new ISRIC request."
+}
