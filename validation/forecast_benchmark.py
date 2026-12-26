@@ -1,0 +1,64 @@
+"""Reproducible held-out benchmark; no duplication of upstream MRV series."""
+import csv
+import json
+import math
+from pathlib import Path
+from datetime import date
+from importlib.metadata import version
+from models.forecasting.baselines import persistence, metrics
+from models.forecasting.external import timesfm_forecast, chronos_forecast, chronos3_forecast
+from models.forecasting.moirai import moirai_forecast
+
+SOURCE = 'https://github.com/CarlosVargasM/DeltaX-MRV/blob/2415d194328c5d83bed2d82973fe0ade2808cc4f/data/demo/monthly-history-total.csv'
+
+
+def load_months(path, indicator='NDVI', start='2022-12', end='2025-05'):
+    with open(path, newline='', encoding='utf-8') as handle:
+        rows = sorted((r for r in csv.DictReader(handle) if r['indicator'] == indicator and start <= r['month'] <= end), key=lambda r:r['month'])
+    a, b = date.fromisoformat(start+'-01'), date.fromisoformat(end+'-01')
+    expected = (b.year-a.year)*12+b.month-a.month+1
+    keys = [date.fromisoformat(r['month']+'-01') for r in rows]
+    if len(rows) != expected or len(set(keys)) != expected or not keys or keys[0] != a or keys[-1] != b:
+        raise ValueError('monthly series is not complete or contains duplicates')
+    if any(r['status'] != 'complete' or not r['area_weighted_mean'] for r in rows):
+        raise ValueError('incomplete observations; no synthetic imputation performed')
+    values = [float(r['area_weighted_mean']) for r in rows]
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError('nonfinite observations')
+    return rows, values
+
+
+def evaluate(path, model_names=None, horizon=6, local_files_only=False):
+    rows, values = load_months(path)
+    if not isinstance(horizon,int) or not 0<horizon<len(values):
+        raise ValueError('invalid holdout horizon')
+    train, actual = values[:-horizon], values[-horizon:]
+    methods = {'persistence': lambda x,h: {'point':persistence(x,h)},
+               'seasonal_naive': lambda x,h: {'point':[x[-12+i%12] for i in range(h)]},
+               'TimesFM 2.5':lambda x,h: timesfm_forecast(x,h,local_files_only=local_files_only),
+               'Chronos T5 small':lambda x,h: chronos_forecast(x,h,local_files_only=local_files_only),
+               'Chronos 3 tiny':lambda x,h: chronos3_forecast(x,h,local_files_only=local_files_only),
+               'Moirai 2.0 small':lambda x,h: moirai_forecast(x,h,start=rows[0]['month'],local_files_only=local_files_only)}
+    selected = list(methods) if model_names is None else model_names
+    results = {}
+    for name in selected:
+        try:
+            forecast = methods[name](train,horizon)
+            point = forecast['point']
+            if len(point)!=horizon or not all(math.isfinite(v) for v in point): raise ValueError('invalid output')
+            results[name] = {'status':'executed', **metrics(actual,point), **{k:v for k,v in forecast.items() if k not in {'point','quantiles'}}}
+            if 'quantiles' in forecast:
+                q=forecast['quantiles']; levels=forecast['levels']
+                if len(q)!=horizon or any(len(row)!=len(levels) or not all(math.isfinite(v) for v in row) or any(a>b for a,b in zip(row,row[1:])) for row in q): raise ValueError('invalid quantile output')
+                low,high=levels.index(0.1),levels.index(0.9)
+                results[name]['interval_80_coverage']=sum(row[low]<=v<=row[high] for row,v in zip(q,actual))/horizon
+        except Exception as exc:
+            results[name] = {'status':'failed','error_type':type(exc).__name__,'error':str(exc)[:500]}
+        print(name, results[name], flush=True)
+    return {'source_url':SOURCE,'indicator':'NDVI','unit':'dimensionless','series_note':'MRV repository demo path; provenance and scientific validity not independently audited. Coverage varies; holdout is exploratory, not certification.', 'train_months':len(train),'holdout_months':len(actual),'train_period':[rows[0]['month'],rows[-horizon-1]['month']], 'test_period':[rows[-horizon]['month'],rows[-1]['month']], 'minimum_area_coverage_train':min(float(r['area_coverage_fraction']) for r in rows[:-horizon]), 'minimum_area_coverage_test':min(float(r['area_coverage_fraction']) for r in rows[-horizon:]), 'results':results}
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('csv');p.add_argument('--output',required=True);p.add_argument('--models',nargs='+');p.add_argument('--local-files-only',action='store_true');args=p.parse_args()
+    out=evaluate(args.csv,args.models,local_files_only=args.local_files_only)
+    Path(args.output).write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')

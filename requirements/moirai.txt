@@ -1,0 +1,7 @@
+# Separate environment; install torch==2.4.1+cpu from the PyTorch CPU index.
+uni2ts==2.0.0
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+huggingface-hub==2.8.0
+socksio==1.0.0

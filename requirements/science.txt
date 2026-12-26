@@ -1,0 +1,8 @@
+# Independent AquaCrop implementation, Python RothC and Banana-N core.
+aquacrop==3.1.2
+numpy==2.3.5
+pandas>=2.2.3
+scipy>=1.12
+xarray==2026.12.0
+pydantic>=2
+PyYAML>=6

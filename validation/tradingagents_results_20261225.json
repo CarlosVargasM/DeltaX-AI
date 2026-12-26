@@ -1,0 +1,11 @@
+{
+  "package": "@tauric/tradingagents",
+  "version": "1.0.4",
+  "installation": "npm install --ignore-scripts --no-audit --no-fund",
+  "cli_version": "1.0.4",
+  "cli_help": "Verified --prompt, --json, --model and --limit flags",
+  "legacy_graph": "v0.7.1 source signature verified; package not available on PyPI",
+  "adapter_contract": "test using mocked subprocess only",
+  "provider_inference": "not_run: no authorized configured provider and data-service usage in this turn",
+  "paid_calls": 0
+}

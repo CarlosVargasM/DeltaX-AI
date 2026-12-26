@@ -1,288 +1,1125 @@
 {
-  "source": "DeltaX Informe Modelos Predictivos 2026-12-25",
-  "status": "research_candidates",
+  "schema_version": 2,
+  "source": "DeltaX Informe Modelos Predictivos 2026-12-25; original 47 + 17 complementary names + TradingAgents",
+  "scope": "Non-commercial research and demonstration; El Salvador, Peru, Dominican Republic, Panama.",
+  "interpretation": "Institution names are report attribution hints, not claims of endorsement or institutional validation. Code license metadata does not establish weights/data license or an integration.",
   "entries": [
     {
       "id": 1,
       "name": "TimesFM",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Google Research",
+      "domain": "forecast",
+      "source_url": "https://github.com/google-research/timesfm",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "heldout_mrv_series_executed",
+      "upstream": {
+        "repo": "google-research/timesfm",
+        "code_license": "Apache-2.0",
+        "commit": "ea457bd17a31c7df4d392ceef30bcb170ae1272a",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "adapter": "models/forecasting/external.py",
+      "evidence": "validation/forecast_results_20261225.json",
+      "variants": [
+        {
+          "variant": "2.5",
+          "checkpoint": "google/timesfm-2.5-200m-pytorch",
+          "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+          "weights_license": "apache-2.0",
+          "status": "executed"
+        },
+        {
+          "variant": "3.0",
+          "checkpoint": "google/timesfm-3.0-pytorch",
+          "weights_license": "separate non-commercial, non-production license described in upstream README",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 2,
       "name": "Chronos",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Amazon Science",
+      "domain": "forecast",
+      "source_url": "https://github.com/amazon-science/chronos-forecasting",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "heldout_mrv_series_executed",
+      "upstream": {
+        "repo": "amazon-science/chronos-forecasting",
+        "code_license": "Apache-2.0",
+        "commit": "21338bbc48a944d85c7b36bb2a106775d4001716",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "adapter": "models/forecasting/external.py",
+      "evidence": "validation/forecast_results_20261225.json",
+      "variants": [
+        {
+          "variant": "T5 small",
+          "checkpoint": "amazon/chronos-t5-small",
+          "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+          "weights_license": "apache-2.0",
+          "status": "executed"
+        },
+        {
+          "variant": "3 tiny",
+          "checkpoint": "amazon/chronos-3-tiny",
+          "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+          "weights_license": "apache-2.0",
+          "status": "executed"
+        }
+      ]
     },
     {
       "id": 3,
       "name": "Moirai",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Salesforce Research",
+      "domain": "forecast",
+      "source_url": "https://github.com/SalesforceAIResearch/uni2ts",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "heldout_mrv_series_executed",
+      "upstream": {
+        "repo": "SalesforceAIResearch/uni2ts",
+        "code_license": "Apache-2.0",
+        "commit": "cfd46d4510ed8896f263116f32928eede05b0a75",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "adapter": "models/forecasting/moirai.py",
+      "evidence": "validation/forecast_results_20261225.json",
+      "variants": [
+        {
+          "variant": "2.0 small",
+          "checkpoint": "Salesforce/moirai-2.0-R-small",
+          "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+          "weights_license": "cc-by-nc-4.0",
+          "status": "executed"
+        }
+      ]
     },
     {
       "id": 4,
       "name": "Lag-Llama",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Academic research",
+      "domain": "forecast",
+      "source_url": "https://github.com/time-series-foundation-models/lag-llama",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "time-series-foundation-models/lag-llama",
+        "code_license": "Apache-2.0",
+        "commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 5,
       "name": "AquaCrop",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "FAO",
+      "domain": "agriculture",
+      "source_url": "https://www.fao.org/aquacrop/en/",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "ospy_adapter_executed_official_fao_pending",
+      "validation_status": "independent_implementation_reference_fixture_executed",
+      "upstream": {
+        "repo": "aquacropos/aquacrop",
+        "code_license": "Apache-2.0",
+        "commit": "a1a616f97c8ea6911a9f13bdad838775a5b5841c",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "official_source": "https://github.com/un-fao/fao-AquaCrop",
+      "official_version": "7.3",
+      "official_source_status": "official_Fao_v7.3_public_project_page_confirmed_api_unavailable",
+      "implementation_note": "Verified upstream metadata is independent AquaCrop-OSPy, not official FAO v7.3.",
+      "adapter": "models/agriculture/aquacrop.py",
+      "evidence": "validation/scientific_results_20261225.json"
     },
     {
       "id": 6,
       "name": "ASIS",
-      "status": "pending_verification",
-      "kind": "platform_or_tool"
+      "kind": "platform_or_tool",
+      "group": "original",
+      "institution_hint": "FAO",
+      "domain": "early-warning",
+      "source_url": "https://www.fao.org/giews/earthobservation/",
+      "source_status": "public_organization_page_confirmed_exact_engine_pending",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "public_project": "https://github.com/FAO-ASIS"
     },
     {
       "id": 7,
       "name": "RothC",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Rothamsted Research",
+      "domain": "carbon",
+      "source_url": "https://github.com/Rothamsted-Models/RothC_Code",
+      "source_status": "official_python_and_fortran_repositories_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "upstream_reference_outputs_matched",
+      "upstream": {
+        "repo": "Rothamsted-Models/RothC_Code",
+        "code_license": "Apache-2.0",
+        "commit": "03c7b3f51f5ea2704cb31e82fcd7d00507f079ee",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "python_upstream": {
+        "repo": "Rothamsted-Models/RothC_Py",
+        "commit": "bd90ce3cf616d5316042b73a3b1f09c5b6e3b361",
+        "code_license": "Apache-2.0"
+      },
+      "adapter": "models/carbon/rothc.py",
+      "evidence": "validation/scientific_results_20261225.json"
     },
     {
       "id": 8,
       "name": "Prithvi WxC",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "NASA / IBM",
+      "domain": "weather",
+      "source_url": "https://github.com/NASA-IMPACT/Prithvi-WxC",
+      "source_status": "public_project_page_confirmed_commit_pending",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "NASA-IMPACT/Prithvi-WxC",
+        "code_license": null,
+        "commit": null,
+        "default_branch": null,
+        "archived": null,
+        "source_access": "unavailable_via_connector"
+      }
     },
     {
       "id": 9,
       "name": "AIFS",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "ECMWF",
+      "domain": "weather",
+      "source_url": "https://www.ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data",
+      "source_status": "related_implementation_verified_exact_model_pending",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "ecmwf/anemoi-inference",
+        "code_license": "Apache-2.0",
+        "commit": "aaaebdbfb69fd39f4ed3d1810d97bdfb7946fd62",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "integration_note": "Anemoi inference framework is verified; exact AIFS weights/input configuration still pending."
     },
     {
       "id": 10,
       "name": "HungerMap LIVE",
-      "status": "pending_verification",
-      "kind": "platform_or_tool"
+      "kind": "platform_or_tool",
+      "group": "original",
+      "institution_hint": "WFP",
+      "domain": "food-security",
+      "source_url": "https://hungermap.wfp.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 11,
       "name": "CAF2021",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "CGIAR",
+      "domain": "coffee",
+      "source_url": "https://github.com/CIAT-DAPA",
+      "source_status": "upstream_readme_reference_code_not_located",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "cgiar_reference": {
+        "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
+        "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+        "license": "MIT",
+        "note": "Listed in README, but no dedicated implementation found in inspected recursive tree."
+      },
+      "integration_note": "Locate original implementation or supported package before running."
     },
     {
       "id": 12,
       "name": "DSSAT",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "DSSAT Consortium",
+      "domain": "agriculture",
+      "source_url": "https://dssat.net/",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "synthetic_fixture_executed",
+      "upstream": {
+        "repo": "DSSAT/dssat-csm-os",
+        "code_license": "BSD-3-Clause",
+        "commit": "3c874ca1921577c19bf708a58e1668924e7fd5fd",
+        "default_branch": "develop",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "cgiar_reference": {
+        "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
+        "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+        "license": "MIT",
+        "note": "Documented and source present in project."
+      },
+      "adapter": "models/agriculture/dssat.py",
+      "evidence": "validation/scientific_results_20261225.json"
     },
     {
       "id": 13,
       "name": "APSIM",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "APSIM Initiative",
+      "domain": "agriculture",
+      "source_url": "https://www.apsim.info/",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "APSIMInitiative/ApsimX",
+        "code_license": "NOASSERTION",
+        "commit": "cdc0e430b173c1421a071d729129294367ef3cf4",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 14,
       "name": "SIMPLE",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Agricultural research / CGIAR",
+      "domain": "agriculture",
+      "source_url": "https://github.com/CIAT-DAPA",
+      "source_status": "upstream_readme_reference_code_not_located",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "cgiar_reference": {
+        "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
+        "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+        "license": "MIT",
+        "note": "Listed in README, but no dedicated implementation found in inspected recursive tree."
+      },
+      "integration_note": "Locate original implementation or supported package before running."
     },
     {
       "id": 15,
       "name": "Banana-N",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "CGIAR",
+      "domain": "agriculture",
+      "source_url": "https://github.com/CGIAR-Climate-Data-Hub/ag-cube-cm",
+      "source_status": "upstream_source_and_commit_verified",
+      "integration_status": "adapter_executed",
+      "validation_status": "upstream_synthetic_fixture_passed",
+      "cgiar_reference": {
+        "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
+        "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+        "license": "MIT",
+        "note": "Documented and source present in project."
+      },
+      "adapter": "models/agriculture/banana_n.py",
+      "evidence": "validation/scientific_results_20261225.json"
     },
     {
       "id": 16,
       "name": "AgWise",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "CGIAR",
+      "domain": "agriculture",
+      "source_url": "https://www.cgiar.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 17,
       "name": "QUEFTS + ML",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Agricultural research / CGIAR",
+      "domain": "agriculture",
+      "source_url": "https://www.cgiar.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 18,
       "name": "IMPACT",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "IFPRI",
+      "domain": "economy",
+      "source_url": "https://www.ifpri.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 19,
       "name": "Adaptation Framework",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "IFAD",
+      "domain": "climate-adaptation",
+      "source_url": "https://www.ifad.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 20,
       "name": "VM0042",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "Verra",
+      "domain": "carbon",
+      "source_url": "https://verra.org/methodologies/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 21,
       "name": "VMD0053",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "Verra",
+      "domain": "carbon",
+      "source_url": "https://verra.org/methodologies/vmd0053-model-calibration-validation-and-uncertainty-guidance-for-the-methodology-for-improved-agricultural-land-management-v2-1/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 22,
       "name": "SOC Guidelines",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "Gold Standard",
+      "domain": "carbon",
+      "source_url": "https://globalgoals.goldstandard.org/402-7_soil-organic-carbon-model-requirements-and-guidelines/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 23,
       "name": "CENTURY",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Colorado State University",
+      "domain": "carbon",
+      "source_url": "https://www.nrel.colostate.edu/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 24,
       "name": "DayCent",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Colorado State University",
+      "domain": "carbon",
+      "source_url": "https://www.nrel.colostate.edu/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 25,
       "name": "DNDC",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Biogeochemical research",
+      "domain": "carbon",
+      "source_url": "https://www.dndc.sr.unh.edu/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 26,
       "name": "ICBM",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Swedish research",
+      "domain": "carbon",
+      "source_url": "https://www.slu.se/en/",
+      "source_status": "related_implementation_verified_exact_model_pending",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "LukeEcomod/SoilCarbon",
+        "code_license": null,
+        "commit": "e65a8cce4f96ea62ffb82a9e19cc4514a1e18f03",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 27,
       "name": "Yasso",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Finnish Environment Institute",
+      "domain": "carbon",
+      "source_url": "https://www.syke.fi/en-US",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "YASSOmodel/Yasso20",
+        "code_license": "GPL-3.0",
+        "commit": "1eba563260f82d9f5d3a1c658f5db15f6859e9e9",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 28,
       "name": "NDICEA",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Louis Bolk Institute",
+      "domain": "agriculture",
+      "source_url": "https://www.louisbolk.nl/en",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 29,
       "name": "MINIP",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Soil research",
+      "domain": "carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 30,
       "name": "SALUS",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Michigan State University",
+      "domain": "agriculture",
+      "source_url": "https://www.msu.edu/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 31,
       "name": "SNAP",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Soil research",
+      "domain": "carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 32,
       "name": "SNAPGRAZE",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Grazing research",
+      "domain": "carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 33,
       "name": "ORYZA",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "IRRI",
+      "domain": "agriculture",
+      "source_url": "https://www.irri.org/",
+      "source_status": "related_implementation_verified_exact_model_pending",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "USDA-ARS-ACSL/RICESIM-ORYZA",
+        "code_license": null,
+        "commit": "81ef4347f13f919c6cc535aca0c6c54590341b48",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 34,
       "name": "Rothamsted Landscape Model",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Rothamsted",
+      "domain": "territory",
+      "source_url": "https://www.rothamsted.ac.uk/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 35,
       "name": "VSD+",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Environmental research",
+      "domain": "carbon",
+      "source_url": "https://www.rivm.nl/en",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 36,
       "name": "DynACof",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Agroforestry research",
+      "domain": "coffee",
+      "source_url": "https://github.com/VEZY/DynACof.jl",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "VEZY/DynACof.jl",
+        "code_license": "NOASSERTION",
+        "commit": "2ec579420c8e940e1f788b57a33664373c0548ee",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 37,
       "name": "WaNuLCAS",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "ICRAF",
+      "domain": "agroforestry",
+      "source_url": "https://www.cifor-icraf.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 38,
       "name": "CO2FIX",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Forestry research / EFI",
+      "domain": "carbon",
+      "source_url": "https://efi.int/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 39,
       "name": "LISF",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "NASA Goddard",
+      "domain": "water",
+      "source_url": "https://github.com/NASA-LIS/LISF",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "NASA-LIS/LISF",
+        "code_license": "Apache-2.0",
+        "commit": "1d710b3d63be84cb9ed5278cd99f0073a5c4e775",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 40,
       "name": "CARD",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "IFAD",
+      "domain": "climate-adaptation",
+      "source_url": "https://www.ifad.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 41,
       "name": "ISIMIP",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "Scientific consortium",
+      "domain": "climate",
+      "source_url": "https://www.isimip.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 42,
       "name": "CLIMADA",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "ETH Zürich",
+      "domain": "risk",
+      "source_url": "https://github.com/CLIMADA-project/climada_python",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "CLIMADA-project/climada_python",
+        "code_license": "GPL-3.0",
+        "commit": "cc0b21516a156384f718e328c59b60138dc1775c",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 43,
       "name": "Oasis LMF",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Oasis community",
+      "domain": "insurance",
+      "source_url": "https://github.com/OasisLMF/OasisLMF",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "OasisLMF/OasisLMF",
+        "code_license": "BSD-3-Clause",
+        "commit": "5de99c01803190509172327b78b0b168753ddf25",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 44,
       "name": "UFS",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "NOAA / UFS community",
+      "domain": "weather",
+      "source_url": "https://github.com/ufs-community/ufs-weather-model",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "ufs-community/ufs-weather-model",
+        "code_license": "NOASSERTION",
+        "commit": "be44ad4dfa7b3692a33ac3b349d5df9db7996c49",
+        "default_branch": "develop",
+        "archived": false,
+        "source_access": "verified"
+      }
     },
     {
       "id": 45,
       "name": "UFS Analysis",
-      "status": "pending_verification",
-      "kind": "platform_or_tool"
+      "kind": "platform_or_tool",
+      "group": "original",
+      "institution_hint": "NOAA / UFS community",
+      "domain": "weather",
+      "source_url": "https://github.com/ufs-community",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
     },
     {
       "id": 46,
       "name": "PhilEO Bench",
-      "status": "pending_verification",
-      "kind": "reference_or_tool"
+      "kind": "reference_or_tool",
+      "group": "original",
+      "institution_hint": "ESA research",
+      "domain": "geospatial-evaluation",
+      "source_url": "https://github.com/ESA-PhiLab/PhilEO-Bench",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "ESA-PhiLab/PhilEO-Bench",
+        "code_license": "NOASSERTION",
+        "commit": "79e98bcefdaccf379b9279c694dda0e4aa0e21dd",
+        "default_branch": "main",
+        "archived": true,
+        "source_access": "verified"
+      },
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
     },
     {
       "id": 47,
       "name": "Aurora",
-      "status": "pending_verification",
-      "kind": "model_candidate"
+      "kind": "model_candidate",
+      "group": "original",
+      "institution_hint": "Microsoft Research",
+      "domain": "weather",
+      "source_url": "https://github.com/microsoft/aurora",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "microsoft/aurora",
+        "code_license": "NOASSERTION",
+        "commit": "52c7c1ef001a20a9bd128ed232173014de0cc583",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
+    },
+    {
+      "id": 48,
+      "name": "ag-cube-cm",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "CGIAR candidate",
+      "domain": "agriculture",
+      "source_url": "https://github.com/CIAT-DAPA",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "CGIAR-Climate-Data-Hub/ag-cube-cm",
+        "code_license": "MIT",
+        "commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
+    },
+    {
+      "id": 49,
+      "name": "aggeodata",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "CGIAR candidate",
+      "domain": "agriculture",
+      "source_url": "https://github.com/CIAT-DAPA",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "CGIAR-Climate-Data-Hub/aggeodata",
+        "code_license": "MIT",
+        "commit": "22c797d085110c4136f9e7620872a20795cac799",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
+    },
+    {
+      "id": 50,
+      "name": "GraphCast",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Google DeepMind",
+      "domain": "weather",
+      "source_url": "https://github.com/google-deepmind/graphcast",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "google-deepmind/graphcast",
+        "code_license": null,
+        "commit": null,
+        "default_branch": null,
+        "archived": null,
+        "source_access": "unavailable_via_connector"
+      }
+    },
+    {
+      "id": 51,
+      "name": "FourCastNet",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "NVIDIA",
+      "domain": "weather",
+      "source_url": "https://github.com/NVlabs/FourCastNet",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "NVlabs/FourCastNet",
+        "code_license": "NOASSERTION",
+        "commit": "93360c1720a9f97aabf970689f21c9fad8737788",
+        "default_branch": "master",
+        "archived": false,
+        "source_access": "verified"
+      }
+    },
+    {
+      "id": 52,
+      "name": "Prithvi geospatial",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "NASA / IBM",
+      "domain": "geospatial",
+      "source_url": "https://github.com/NASA-IMPACT",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "NASA-IMPACT/hls-foundation-os",
+        "code_license": null,
+        "commit": null,
+        "default_branch": null,
+        "archived": null,
+        "source_access": "unavailable_via_connector"
+      }
+    },
+    {
+      "id": 53,
+      "name": "InVEST",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Natural Capital Project",
+      "domain": "ecosystems",
+      "source_url": "https://naturalcapitalproject.stanford.edu/software/invest",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "upstream": {
+        "repo": "natcap/invest",
+        "code_license": "Apache-2.0",
+        "commit": "947259c03e13c14238523463e503283ac331a829",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      }
+    },
+    {
+      "id": 54,
+      "name": "COMET-Farm",
+      "kind": "platform_or_tool",
+      "group": "complementary",
+      "institution_hint": "USDA / Colorado State University",
+      "domain": "carbon",
+      "source_url": "https://comet-farm.com/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 55,
+      "name": "SoilGrids",
+      "kind": "data_source",
+      "group": "complementary",
+      "institution_hint": "ISRIC",
+      "domain": "soil-data",
+      "source_url": "https://soilgrids.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Shared numeric data source, not a forecasting model; no duplicate database.",
+      "shared_source_hint": "https://github.com/CarlosVargasM/DeltaX-EarthEngine/tree/main/data/soilgrids"
+    },
+    {
+      "id": 56,
+      "name": "VM0047",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "Verra",
+      "domain": "carbon",
+      "source_url": "https://verra.org/methodologies/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run",
+      "execution_note": "Not interchangeable with an inference engine; integrate applicable methodology/data/evaluation interface after verification."
+    },
+    {
+      "id": 57,
+      "name": "d-iap",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "FAO candidate",
+      "domain": "agriculture",
+      "source_url": "https://www.fao.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 58,
+      "name": "NECTAR",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "FAO candidate",
+      "domain": "agriculture",
+      "source_url": "https://www.fao.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 59,
+      "name": "MonitorEO",
+      "kind": "reference_or_tool",
+      "group": "complementary",
+      "institution_hint": "FAO candidate",
+      "domain": "geospatial",
+      "source_url": "https://www.fao.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 60,
+      "name": "MIRAGRODEP",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "FAO candidate; affiliation needs verification",
+      "domain": "economy",
+      "source_url": "https://www.fao.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 61,
+      "name": "EPIC",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Candidate from report",
+      "domain": "agriculture",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 62,
+      "name": "FullCAM",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Candidate from report",
+      "domain": "carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 63,
+      "name": "CBM-CFS3",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Candidate from report",
+      "domain": "forest-carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 64,
+      "name": "3-PG",
+      "kind": "model_candidate",
+      "group": "complementary",
+      "institution_hint": "Candidate from report",
+      "domain": "forest-carbon",
+      "source_url": "https://verra.org/",
+      "source_status": "reference_pending_detailed_verification",
+      "integration_status": "not_integrated",
+      "validation_status": "not_run"
+    },
+    {
+      "id": 65,
+      "name": "TradingAgents",
+      "kind": "agent_framework",
+      "group": "subsequent",
+      "institution_hint": "Tauric Research",
+      "domain": "agents-finance",
+      "source_url": "https://github.com/TauricResearch/TradingAgents",
+      "source_status": "repository_metadata_and_commit_verified",
+      "integration_status": "current_cli_adapter_and_pinned_legacy_interface",
+      "validation_status": "cli_version_help_and_mock_contract_passed_provider_inference_pending",
+      "upstream": {
+        "repo": "TauricResearch/TradingAgents",
+        "code_license": "Apache-2.0",
+        "commit": "d25ed9596a620534371509bad36966af32d732e0",
+        "default_branch": "main",
+        "archived": false,
+        "source_access": "verified"
+      },
+      "adapter": "agents/tradingagents_adapter.py",
+      "legacy_python": {
+        "tag": "v0.7.1",
+        "commit": "c4544913a14ed3df5f1ed7b9e8483270ce20682a",
+        "status": "source_signature_verified_not_executed"
+      },
+      "current_main_interface": "TypeScript CLI, not the legacy Python graph",
+      "evidence": "validation/tradingagents_results_20261225.json",
+      "current_cli": {
+        "package": "@tauric/tradingagents",
+        "version": "1.0.4",
+        "integrity": "sha512-Q+lHrzcIAGWzqXLjEmnXbprY+msJzDRKyfHw3KtZSGHfFDAB4KWq8BUvOBJW053lVXaKa7oK6wKMvlrQ2n5kww=="
+      }
     }
-  ]
+  ],
+  "last_validation_date": "2026-12-25",
+  "counts": {
+    "entries": 65,
+    "original": 47,
+    "complementary": 17,
+    "subsequent": 1
+  }
 }

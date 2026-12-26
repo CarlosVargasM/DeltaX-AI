@@ -1,2 +1,13 @@
 # DeltaX-AI
-Centralized AI platform integrating predictive models, multi-agent systems, scientific intelligence, forecasting, research and validation engines for climate, agriculture, carbon, territorial, economic and financial analysis. Modular, interoperable and reusable across DeltaX and other projects.
+
+Motor transversal independiente de inteligencia artificial, modelos predictivos, simulación científica y agentes para investigación no comercial de DeltaX en El Salvador, Perú, República Dominicana y Panamá.
+
+## Catálogo y evidencia
+
+- [Catálogo de 65 referencias](registry/models.json): 47 principales, 17 complementarias y TradingAgents. Diferencia modelos, fuentes, herramientas y metodologías; no supone aprobación institucional ni ejecución automática.
+- [Validaciones](validation/README.md): resultados reproducibles y límites de interpretación.
+- [Integraciones y pendientes](docs/external-integrations.md).
+
+## Ejecución
+
+`python -m unittest discover -s tests -v` ejecuta pruebas de contratos y regresión sin servicios externos. Las inferencias requieren sus dependencias separadas; consultar `requirements/` y los comandos documentados. No se duplican bases numéricas ni pesos. No se configura ningún servicio pagado automáticamente.

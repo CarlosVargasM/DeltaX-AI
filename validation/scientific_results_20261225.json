@@ -1,0 +1,75 @@
+{
+  "AquaCrop-OSPy": {
+    "implementation": "AquaCrop-OSPy",
+    "version": "3.1.2",
+    "fixture": "tunis_climate.txt",
+    "location": "Tunisia reference fixture (not a DeltaX pilot)",
+    "crop": "Wheat",
+    "seasons": 6,
+    "dry_yield_t_ha": [
+      8.94165837632892,
+      8.312149262653195,
+      9.136377755098856,
+      8.817964804875013,
+      8.690620297035677,
+      8.936414399197995
+    ],
+    "status": "executed"
+  },
+  "RothC_Py": {
+    "source": "https://github.com/Rothamsted-Models/RothC_Py/tree/bd90ce3cf616d5316042b73a3b1f09c5b6e3b361",
+    "source_sha256": "17258d228a233b7cd515724e53da0e9319a60a457f3e0c444ab448421a7a75f9",
+    "input_sha256": "970430c588bf76677049e6f0688783ebd09f194cd6db66e785ea70f2076523df",
+    "fixture": "upstream example; not DeltaX territory",
+    "status": "executed",
+    "outputs": {
+      "year": {
+        "rows": 70,
+        "max_abs_delta": 4.21906953818052e-12,
+        "max_abs_diff_soc_t_C_ha": 4.050093593832571e-13,
+        "matches": true,
+        "final_soc_t_C_ha": 38.19152379985418
+      },
+      "month": {
+        "rows": 828,
+        "max_abs_delta": 4.440892098500626e-12,
+        "max_abs_diff_soc_t_C_ha": 4.050093593832571e-13,
+        "matches": true,
+        "final_soc_t_C_ha": 38.19152379985418
+      }
+    }
+  },
+  "Banana-N": {
+    "status": "executed",
+    "source": "https://github.com/CGIAR-Climate-Data-Hub/ag-cube-cm/tree/5b6f0cb212cba5e3e584f321331991fe23a20566",
+    "fixture": "Upstream seeded synthetic test (not territorial data).",
+    "upstream_smoke_tests_passed": 5,
+    "upstream_smoke_tests_total": 5,
+    "adapter_result": {
+      "outputs": {
+        "Avg_SMN_kg_ha": 0.0,
+        "Avg_Biomass_g_mat": 9816.035482451069,
+        "Avg_Fruit_g_mat": 0.638370440607859,
+        "Yield_kg_ha": 0.8298815727902167
+      },
+      "weeks": 52,
+      "planting_date": "2000-01-01",
+      "upstream_commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+      "density_note": "Pinned upstream reads plantingDensity fallback 1300 plants/ha; verify density before territorial use."
+    },
+    "qualification": "Upstream diagnostic about planting_date and fertilizer_schedule is stale: the inspected source reads snake_case. plantingDensity is still a fallback. Yield is not agronomically validated."
+  },
+  "DSSAT": {
+    "status": "executed",
+    "implementation": "DSSATTools packaged DSSAT executable",
+    "version": "2.1.6",
+    "fixture": "Synthetic daily weather and default silty loam soil; no territorial yield claim.",
+    "crop": "maize",
+    "tables": {
+      "PlantGro": 109,
+      "Weather": 110,
+      "SoilWat": 111,
+      "SoilOrg": 111
+    }
+  }
+}
