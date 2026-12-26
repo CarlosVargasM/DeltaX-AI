@@ -1,0 +1,3550 @@
+{
+ "generated_at": "2026-12-26T15:38:51+00:00",
+ "summary": {
+  "Chronos 3 tiny": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.06795019505231069,
+   "mean_bias": 0.011799148312674626,
+   "better_than_seasonal_naive": 16,
+   "interval_80_coverage": 0.8939393939393939
+  },
+  "Chronos T5 small": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.07482146833236772,
+   "mean_bias": 0.007040646115890656,
+   "better_than_seasonal_naive": 19,
+   "interval_80_coverage": 0.5909090909090909
+  },
+  "Lag-Llama": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.16553211340099874,
+   "mean_bias": 0.012383252909641073,
+   "better_than_seasonal_naive": 2,
+   "interval_80_coverage": 0.6464646464646464
+  },
+  "Moirai 2.0 small": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.13576259129360468,
+   "mean_bias": -0.003277977833892361,
+   "better_than_seasonal_naive": 1,
+   "interval_80_coverage": 0.8333333333333334
+  },
+  "TimesFM 2.5": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.07016079730949017,
+   "mean_bias": 0.02369470043972285,
+   "better_than_seasonal_naive": 19,
+   "interval_80_coverage": 0.8636363636363636
+  },
+  "persistence": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.19935237373737374,
+   "mean_bias": -0.022714393939393947,
+   "better_than_seasonal_naive": 3
+  },
+  "seasonal_naive": {
+   "executed": 33,
+   "cases": 33,
+   "mean_mae": 0.07052823232323233,
+   "mean_bias": 0.019402272727272726,
+   "better_than_seasonal_naive": 0
+  }
+ },
+ "variable": "ndvi_mean",
+ "unit": "1",
+ "horizon_months": 6,
+ "folds": 3,
+ "min_train_months": 24,
+ "territories": {
+  "SV-01": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-01.json",
+   "geometry_sha256": "83b45aed9dd2ea58437da58055592bb840409a291ac7104c107ab9a8ab476d80",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 26.615,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.1573766666666667,
+       "rmse": 0.17265560624163545,
+       "bias": -0.1573766666666667
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.02817166666666665,
+       "rmse": 0.0345486181585699,
+       "bias": 0.01607166666666665
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.061862390858332304,
+       "rmse": 0.06871946629029542,
+       "bias": -0.005066913061141968,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.047950527690251654,
+       "rmse": 0.05333654137095211,
+       "bias": 0.022126116660435995,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.05796418748537698,
+       "rmse": 0.06608012914125791,
+       "bias": 0.01168920428276062,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.06813567044576008,
+       "rmse": 0.072205176431831,
+       "bias": -0.017199806067148844,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.15366625953992208,
+       "rmse": 0.1652822201498276,
+       "bias": -0.15366625953992208,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 26.615,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.22890166666666667,
+       "rmse": 0.23987430989999742,
+       "bias": 0.22890166666666667
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.04326500000000002,
+       "rmse": 0.05059629614243848,
+       "bias": 0.037631666666666674
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.04385143695672352,
+       "rmse": 0.0514911760569854,
+       "bias": 0.030285270167986544,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.05102260296185812,
+       "rmse": 0.08129296197778407,
+       "bias": -0.05102260296185812,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.04929870697498321,
+       "rmse": 0.05710121701621238,
+       "bias": -0.003800182388623563,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.15421684200922647,
+       "rmse": 0.1638934127158233,
+       "bias": 0.15421684200922647,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1344345776081085,
+       "rmse": 0.14316166041830483,
+       "bias": 0.11657747244199117,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 26.615,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.11756833333333329,
+       "rmse": 0.12865989604379444,
+       "bias": -0.11756833333333329
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.09118166666666666,
+       "rmse": 0.1290629308386675,
+       "bias": -0.06097166666666667
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.05306736818949381,
+       "rmse": 0.06338826407339755,
+       "bias": 0.0068987001164754385,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.03251420427958172,
+       "rmse": 0.05381477184076685,
+       "bias": 0.02073722970326743,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.09234698302904766,
+       "rmse": 0.10701534665953207,
+       "bias": 0.0847252497259776,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.15612177161534627,
+       "rmse": 0.16453938604332355,
+       "bias": -0.15612177161534627,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.08781935741106671,
+       "rmse": 0.1088061953660763,
+       "bias": 0.0768569399102529,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-02": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-02.json",
+   "geometry_sha256": "f825f8412b9c64d6c5d7f98326e88ad595c13909b85152318e8a39c3bc94f62e",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 69.553,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.048334999999999996,
+       "rmse": 0.07557808798410642,
+       "bias": 0.04212499999999999
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.04467000000000001,
+       "rmse": 0.06097106089503992,
+       "bias": 0.044633333333333323
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.07699394988695779,
+       "rmse": 0.09579475068791145,
+       "bias": 0.07699394988695779,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.050634980618158985,
+       "rmse": 0.06874367464312031,
+       "bias": 0.036814538316726673,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.06326948372205098,
+       "rmse": 0.08130869049032341,
+       "bias": 0.06326948372205098,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.07604806839307149,
+       "rmse": 0.08770769119716525,
+       "bias": 0.06529782978375752,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.17368049192110693,
+       "rmse": 0.21552790023024804,
+       "bias": 0.17368049192110693,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 69.553,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.19458499999999998,
+       "rmse": 0.2045604798504996,
+       "bias": 0.1607683333333333
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.033074999999999986,
+       "rmse": 0.04572076388250746,
+       "bias": 0.0010083333333333333
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.04440821363608041,
+       "rmse": 0.06654306375516351,
+       "bias": -0.007082674616177888,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.04411702269395193,
+       "rmse": 0.09360225928829695,
+       "bias": -0.04233614972591401,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03365293693701426,
+       "rmse": 0.06977539587520491,
+       "bias": -0.023101184480985016,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.13090043419679007,
+       "rmse": 0.13466037711962017,
+       "bias": 0.09240681557496389,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1563454633363088,
+       "rmse": 0.16184970277004002,
+       "bias": 0.09747009603818257,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.0
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 70.896,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.10045833333333332,
+       "rmse": 0.10966447791635475,
+       "bias": -0.09870833333333329
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05825500000000002,
+       "rmse": 0.07373909241372585,
+       "bias": -0.03505499999999998
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.044913966172536214,
+       "rmse": 0.053189808107414666,
+       "bias": 0.04229695919036865,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.03339658407847087,
+       "rmse": 0.037662141841232316,
+       "bias": -0.027101821473439536,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03532624738693239,
+       "rmse": 0.04327426778912929,
+       "bias": 0.02128785175959269,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.09172014074643453,
+       "rmse": 0.09696893222367703,
+       "bias": -0.09172014074643453,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.09978385093688964,
+       "rmse": 0.1168391513445272,
+       "bias": 0.09978385093688964,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-03": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-03.json",
+   "geometry_sha256": "29aba11bbfdcd9be2449adfee10c679c45eb6f405b05b0c81d8ceea30a6592c0",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 14.563,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.25539500000000004,
+       "rmse": 0.26035181136941093,
+       "bias": -0.25539500000000004
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.03213666666666667,
+       "rmse": 0.040297702167741534,
+       "bias": 0.011340000000000017
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.05313128318150837,
+       "rmse": 0.06566870881212765,
+       "bias": -0.033213915742238365,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.062494533786773665,
+       "rmse": 0.08494179532639516,
+       "bias": -0.005048317031860354,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.3333333333333333
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.052921484766006464,
+       "rmse": 0.07306880680291516,
+       "bias": -0.041794014291763305,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.07369014382680256,
+       "rmse": 0.09022083469242376,
+       "bias": -0.06947271259307862,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.20730323326269784,
+       "rmse": 0.21064616788269402,
+       "bias": -0.20730323326269784,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 14.563,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.22354666666666667,
+       "rmse": 0.24278427049543386,
+       "bias": 0.22354666666666667
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05438833333333331,
+       "rmse": 0.0669482923605972,
+       "bias": 0.05438833333333331
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.061348631855646756,
+       "rmse": 0.06462533746517274,
+       "bias": 0.061348631855646756,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.03989614214102428,
+       "rmse": 0.0478549933768022,
+       "bias": 0.02184565849781035,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03670627363204954,
+       "rmse": 0.0437013625662048,
+       "bias": 0.03670627363204954,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.15741763003349304,
+       "rmse": 0.17602570851709742,
+       "bias": 0.15741763003349304,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1110330967871348,
+       "rmse": 0.1337303396959088,
+       "bias": 0.1110330967871348,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 14.563,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.13431500000000005,
+       "rmse": 0.15124216844738336,
+       "bias": -0.13431500000000005
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05306666666666667,
+       "rmse": 0.06401266723599844,
+       "bias": -0.023583333333333362
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.040185099941889436,
+       "rmse": 0.0449114864847214,
+       "bias": 0.01398767025947569,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.05314262699762978,
+       "rmse": 0.06156346941996638,
+       "bias": 0.05314262699762978,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.04567061708132423,
+       "rmse": 0.06303660986801986,
+       "bias": 0.043701440013249694,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.15633028753916425,
+       "rmse": 0.17115482309495939,
+       "bias": -0.15633028753916425,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.5
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.045359887860616045,
+       "rmse": 0.0652982300442997,
+       "bias": -0.008731941464742043,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-04": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-04.json",
+   "geometry_sha256": "dbd240ccab93111b13006ee8cd52d9bd7682fa70d77ff9f0e294916181629fa7",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 10.981,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.19739833333333334,
+       "rmse": 0.21245642082554247,
+       "bias": -0.19739833333333334
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.04558833333333332,
+       "rmse": 0.06561057244580837,
+       "bias": -0.0023983333333333356
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.07038048881848653,
+       "rmse": 0.08301954922905892,
+       "bias": 0.004332812013626082,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.07076644876162212,
+       "rmse": 0.08078248958196747,
+       "bias": 0.009876183055241886,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.16666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.07049098589579265,
+       "rmse": 0.08328724571924033,
+       "bias": -0.005230643965403255,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.07826539852778118,
+       "rmse": 0.0870317178555129,
+       "bias": -0.03368707360585532,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1150344695822398,
+       "rmse": 0.12772537938713507,
+       "bias": -0.1150344695822398,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 10.981,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.22423500000000005,
+       "rmse": 0.23740748636749717,
+       "bias": 0.22423500000000005
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.04564500000000001,
+       "rmse": 0.0588766205721762,
+       "bias": 0.04564500000000001
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.034114662623405456,
+       "rmse": 0.04118600101903316,
+       "bias": 0.014075047907829282,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.023829563275973003,
+       "rmse": 0.037675065902818626,
+       "bias": -0.005137049021720889,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.026350338077545166,
+       "rmse": 0.03356072013467359,
+       "bias": 0.003330520925521848,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.10886392209688822,
+       "rmse": 0.11882005137378586,
+       "bias": 0.10886392209688822,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.11855658771197002,
+       "rmse": 0.12448478947197518,
+       "bias": 0.09760951214790343,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 10.981,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.16492,
+       "rmse": 0.18908934810471656,
+       "bias": -0.16492
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.061276666666666674,
+       "rmse": 0.08158828898806494,
+       "bias": -0.026356666666666684
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.06105488084157309,
+       "rmse": 0.06947582050140574,
+       "bias": 0.038615606988271066,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.04969678861300151,
+       "rmse": 0.051413113359326586,
+       "bias": 0.014016780023574815,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.057782446765899664,
+       "rmse": 0.07753436007630318,
+       "bias": 0.04757595336914061,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.14420662048975627,
+       "rmse": 0.16886360349187707,
+       "bias": -0.14420662048975627,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.0835952357228597,
+       "rmse": 0.10140822009034245,
+       "bias": -0.054047482446034766,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-05": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+   "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 8.66,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.25749833333333333,
+       "rmse": 0.2868115853947791,
+       "bias": -0.25749833333333333
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.12561,
+       "rmse": 0.1599379454663589,
+       "bias": 0.10279333333333333
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.1252897615559896,
+       "rmse": 0.1390700569430452,
+       "bias": -0.010761179669698076,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.13421981766382854,
+       "rmse": 0.1682470809738544,
+       "bias": 0.04214946613311768,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.3333333333333333
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.12843457042694092,
+       "rmse": 0.14315273210049373,
+       "bias": -0.02997728004455566,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.14403012076536814,
+       "rmse": 0.1589407594327645,
+       "bias": -0.07938050542672474,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.21423317241668702,
+       "rmse": 0.24723229389698476,
+       "bias": -0.20213856115341186,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 8.66,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.2788766666666666,
+       "rmse": 0.2832418220060966,
+       "bias": 0.2788766666666666
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.08232166666666667,
+       "rmse": 0.1051899718762836,
+       "bias": 0.08232166666666667
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.08138252813339233,
+       "rmse": 0.09396017603286916,
+       "bias": 0.08138252813339233,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.03535312929471334,
+       "rmse": 0.05409023192084175,
+       "bias": 0.03535312929471334,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.05445821601867676,
+       "rmse": 0.07453468254482887,
+       "bias": 0.05445821601867676,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.18825874247868857,
+       "rmse": 0.19155036914142623,
+       "bias": 0.18825874247868857,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.17934398371696472,
+       "rmse": 0.18394182424942684,
+       "bias": 0.17934398371696472,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.16666666666666666
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 8.66,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.14732166666666666,
+       "rmse": 0.15594381023304513,
+       "bias": -0.14732166666666666
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05801333333333334,
+       "rmse": 0.07770417063023922,
+       "bias": -0.016679999999999973
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.049530961529413865,
+       "rmse": 0.05798084589058366,
+       "bias": 0.02089336956977846,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.04928921389261883,
+       "rmse": 0.058245807466250306,
+       "bias": 0.007014914805094419,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.04404549575487774,
+       "rmse": 0.0608550877223803,
+       "bias": 0.010176017338434873,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.13727182700792948,
+       "rmse": 0.14411770734035928,
+       "bias": -0.13727182700792948,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.08690187370936076,
+       "rmse": 0.10935118243342375,
+       "bias": -0.07248675380706786,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-15": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-15.json",
+   "geometry_sha256": "55b451659b527d2e53bbefd61e0a27c3004a4913cc9cc65a9b9840093f46c008",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 25.281,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.24521500000000004,
+       "rmse": 0.24897962055156242,
+       "bias": -0.24521500000000004
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05046999999999998,
+       "rmse": 0.055158907107858215,
+       "bias": 0.03731666666666663
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.03314934435526531,
+       "rmse": 0.04175858109324458,
+       "bias": 0.015402026290893545,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.041415445988972975,
+       "rmse": 0.04832120340360194,
+       "bias": 0.023901370480855295,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.030417395264307662,
+       "rmse": 0.03830765590921925,
+       "bias": 0.006756620918909699,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.03324152293841045,
+       "rmse": 0.03518210525298849,
+       "bias": -0.005420528535842906,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.15608593094825746,
+       "rmse": 0.15973856512794463,
+       "bias": -0.15608593094825746,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 37.558,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.2975883333333333,
+       "rmse": 0.31160276916291996,
+       "bias": 0.2975883333333333
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.06041166666666665,
+       "rmse": 0.0629044938776237,
+       "bias": 0.06041166666666665
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.05999397944450378,
+       "rmse": 0.061820292873880946,
+       "bias": 0.05999397944450378,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.029209546357790623,
+       "rmse": 0.030584830515161927,
+       "bias": 0.029209546357790623,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.04521952282428741,
+       "rmse": 0.04698547038722317,
+       "bias": 0.04521952282428741,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.19559947362581886,
+       "rmse": 0.20478401950277086,
+       "bias": 0.19559947362581886,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.5
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.15911324531873067,
+       "rmse": 0.17518693567532997,
+       "bias": 0.15911324531873067,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 37.558,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.1985316666666667,
+       "rmse": 0.21190774875717344,
+       "bias": -0.1985316666666667
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.03116333333333332,
+       "rmse": 0.04259860091599253,
+       "bias": -0.022389999999999983
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.031582866118749,
+       "rmse": 0.04137665666750352,
+       "bias": 0.030712873430252103,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.0301186290772756,
+       "rmse": 0.043645192811640025,
+       "bias": 0.02306158412615461,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.032966925706863416,
+       "rmse": 0.03917764740384616,
+       "bias": 0.023062756350835194,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.15270672173182168,
+       "rmse": 0.16678077842112435,
+       "bias": -0.15270672173182168,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.09661534677505491,
+       "rmse": 0.10339882029551853,
+       "bias": -0.08299446037292478,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-17": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-17.json",
+   "geometry_sha256": "962fb67ad0c4cdd8d0090fa41eb9d1a9a2fdb99528be23c0fc3a17489f12ad6a",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 59.485,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.15736000000000003,
+       "rmse": 0.16821981740171602,
+       "bias": -0.15736000000000003
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.03601666666666666,
+       "rmse": 0.04722021565671495,
+       "bias": -0.025679999999999998
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.05069290195147199,
+       "rmse": 0.062499581365988384,
+       "bias": -0.043558682037989294,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.04753265375137331,
+       "rmse": 0.055245195090624984,
+       "bias": -0.020421976877848302,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.06129714443524681,
+       "rmse": 0.06995955145113157,
+       "bias": -0.04625928901990254,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.04803896540641787,
+       "rmse": 0.061658261312727614,
+       "bias": -0.03570473694165547,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.14553695423762003,
+       "rmse": 0.1565472206812025,
+       "bias": -0.14553695423762003,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.8333333333333334
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 59.485,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.2320183333333333,
+       "rmse": 0.25002180141606317,
+       "bias": 0.2320183333333333
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.04179333333333333,
+       "rmse": 0.04763510960065764,
+       "bias": 0.04179333333333333
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.02425338840484619,
+       "rmse": 0.03123839632573256,
+       "bias": 0.020102510197957363,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.03681844006379445,
+       "rmse": 0.04371322660264083,
+       "bias": 0.005214914027849839,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03259669756889343,
+       "rmse": 0.035737519790448063,
+       "bias": 0.014811356210708624,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.17530231609344482,
+       "rmse": 0.19062132982283517,
+       "bias": 0.17530231609344482,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.5
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.17108698701858518,
+       "rmse": 0.18561941201605886,
+       "bias": 0.1548262728691101,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.16666666666666666
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 59.485,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.12546999999999997,
+       "rmse": 0.1347255825743574,
+       "bias": -0.12546999999999997
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.05908666666666664,
+       "rmse": 0.08157032712124344,
+       "bias": -0.031709999999999995
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.0575331097984314,
+       "rmse": 0.06678274757982344,
+       "bias": 0.016338923950195317,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.05359120628674826,
+       "rmse": 0.058666044023689544,
+       "bias": -0.002089550714492794,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.16666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.05934621355374655,
+       "rmse": 0.0647296037246301,
+       "bias": -0.002162665745417273,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.5
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.11764080387433369,
+       "rmse": 0.1269367892361715,
+       "bias": -0.11764080387433369,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.07124831814130146,
+       "rmse": 0.08071667966444021,
+       "bias": -0.05196500879605611,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-18": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-18.json",
+   "geometry_sha256": "b02d05721e26ba5054fc8dae00b1b1f7ef23c54b20668abf599aad54e77a5e37",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 5.809,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.20712999999999995,
+       "rmse": 0.23362540864954448,
+       "bias": -0.20712999999999995
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.11239166666666667,
+       "rmse": 0.1393921697346495,
+       "bias": 0.08316833333333333
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.11554465598106384,
+       "rmse": 0.13307625212053095,
+       "bias": -0.02114573369026183,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.11699380999883015,
+       "rmse": 0.15808679933067205,
+       "bias": 0.03123869250615439,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.3333333333333333
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.11511839336395263,
+       "rmse": 0.13803027033790832,
+       "bias": -0.011033875242869048,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.13200802554448446,
+       "rmse": 0.1526341169920281,
+       "bias": -0.09662006546656289,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1860869621213277,
+       "rmse": 0.2095287111024232,
+       "bias": -0.16423364728291828,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 5.809,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.22511833333333328,
+       "rmse": 0.23295998994820258,
+       "bias": 0.22511833333333328
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.07647333333333331,
+       "rmse": 0.11303733571995873,
+       "bias": 0.07107333333333331
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.0607954090309143,
+       "rmse": 0.07633146511504779,
+       "bias": 0.0607954090309143,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.026465841903686515,
+       "rmse": 0.04093512450479256,
+       "bias": 0.024014465557734167,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03898880757331847,
+       "rmse": 0.06076571123569351,
+       "bias": 0.03830262278238932,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.17341539516766866,
+       "rmse": 0.17868332428941255,
+       "bias": 0.17341539516766866,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.14881751194318135,
+       "rmse": 0.16132101587168982,
+       "bias": 0.14881751194318135,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 5.809,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.06287500000000003,
+       "rmse": 0.06940719355129316,
+       "bias": -0.04309833333333337
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.06952166666666666,
+       "rmse": 0.10534614903577,
+       "bias": -0.03882166666666664
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.041382559235890716,
+       "rmse": 0.048114357226425986,
+       "bias": 0.024760079326629658,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.037593346818288166,
+       "rmse": 0.04408826621888108,
+       "bias": -0.013431278921763082,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.03881688989321391,
+       "rmse": 0.053118864233229465,
+       "bias": 0.005655648253758768,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.10142779157320657,
+       "rmse": 0.11330114793217808,
+       "bias": -0.10142779157320657,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.1656099676513672,
+       "rmse": 0.17818240232540267,
+       "bias": 0.1656099676513672,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-20": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-20.json",
+   "geometry_sha256": "d2268125038afc526af572a9dc7e8fb2d060754cc1538163e56798f8fc6d1d84",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 18.724,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.17706333333333335,
+       "rmse": 0.2005416336657636,
+       "bias": -0.15873666666666666
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.11169166666666668,
+       "rmse": 0.1625669223735259,
+       "bias": 0.07887500000000001
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.11883177989006044,
+       "rmse": 0.1495666070968046,
+       "bias": 0.03632542344093325,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.11556526654243471,
+       "rmse": 0.15042140055950726,
+       "bias": 0.02077137283643089,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.3333333333333333
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.11558464049975077,
+       "rmse": 0.1382601430308948,
+       "bias": -0.0004146809164682815,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.1459504974301656,
+       "rmse": 0.16911328389072441,
+       "bias": -0.10886389163970944,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.20695728186925252,
+       "rmse": 0.23597136967198393,
+       "bias": -0.2000310038312276,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 18.724,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.22131666666666672,
+       "rmse": 0.23971617279607987,
+       "bias": 0.22131666666666672
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.09044833333333331,
+       "rmse": 0.12118700886096113,
+       "bias": 0.01108833333333332
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.06339460126876832,
+       "rmse": 0.07593373579912116,
+       "bias": 0.04940041372299194,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.06116356998125714,
+       "rmse": 0.08130351343508208,
+       "bias": -0.01823025475819906,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.04581923085212708,
+       "rmse": 0.06441397377846116,
+       "bias": 0.010706161152521765,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.19215539563814799,
+       "rmse": 0.20893615913324165,
+       "bias": 0.19215539563814799,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.5
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.14968403646469117,
+       "rmse": 0.17600199034785888,
+       "bias": 0.14968403646469117,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 18.724,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.03616166666666665,
+       "rmse": 0.04116071569672548,
+       "bias": -0.016461666666666635
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.06231166666666662,
+       "rmse": 0.06609814810819836,
+       "bias": -0.03627499999999998
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.027291092179616266,
+       "rmse": 0.03417098983721183,
+       "bias": 0.00938735783259074,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.029062633129755655,
+       "rmse": 0.0332767933755358,
+       "bias": -0.019845650790532427,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.029083076667785607,
+       "rmse": 0.034666264963382515,
+       "bias": -0.018630659777323404,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.10350323339144389,
+       "rmse": 0.1095477610435344,
+       "bias": -0.10350323339144389,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.4704933402951559,
+       "rmse": 0.5092141423293517,
+       "bias": 0.4704933402951559,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-23": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-23.json",
+   "geometry_sha256": "8f4550f9bf35720853c7ab6fcf0d85c898c768635874a73c0280b4e9654b2a92",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 41,
+     "minimum_coverage_pct": 9.325,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.21259666666666666,
+       "rmse": 0.25553523983983106,
+       "bias": -0.19688666666666665
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.14246999999999999,
+       "rmse": 0.18298590637897044,
+       "bias": 0.11625333333333332
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.15708103607813517,
+       "rmse": 0.18405742674354073,
+       "bias": 0.0638640585009257,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.17736726831118266,
+       "rmse": 0.22205978390951736,
+       "bias": 0.11452769860267638,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.3333333333333333
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.16611217290878297,
+       "rmse": 0.2021997321100464,
+       "bias": 0.08229880158742268,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.16297260887145995,
+       "rmse": 0.1839668295639094,
+       "bias": -0.03177481269200643,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.20044645137310027,
+       "rmse": 0.23229471288818662,
+       "bias": -0.14433428521315259,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 35,
+     "minimum_coverage_pct": 47.41,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.2589633333333334,
+       "rmse": 0.2672645804566454,
+       "bias": 0.2589633333333334
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.10281333333333333,
+       "rmse": 0.1491014834489136,
+       "bias": 0.04522333333333334
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.06738251499493918,
+       "rmse": 0.08763945019408885,
+       "bias": 0.011697840649286908,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.04799482502619426,
+       "rmse": 0.0831815847361257,
+       "bias": -0.03544976119359334,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.06137843706289928,
+       "rmse": 0.08939191086763201,
+       "bias": -0.003916554690996804,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.16148725346565249,
+       "rmse": 0.1707356241286133,
+       "bias": 0.16148725346565249,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.13427808081944784,
+       "rmse": 0.14961096268606563,
+       "bias": 0.13427808081944784,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 29,
+     "minimum_coverage_pct": 47.41,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.06511333333333331,
+       "rmse": 0.07232475463721486,
+       "bias": -0.008570000000000041
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.09050333333333332,
+       "rmse": 0.11127550973447241,
+       "bias": -0.013553333333333325
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.08483590234120686,
+       "rmse": 0.09349100805773285,
+       "bias": 0.05565368056615194,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.06315440484682718,
+       "rmse": 0.07161589012930998,
+       "bias": 0.010545650326410935,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.09485336335817973,
+       "rmse": 0.10919046383552679,
+       "bias": 0.08160412232398988,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.10038698792139689,
+       "rmse": 0.12696357684244905,
+       "bias": -0.10038698792139689,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 1.0
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.12082232313156127,
+       "rmse": 0.15024598318436877,
+       "bias": 0.10541072408676148,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 1.0
+      }
+     }
+    }
+   ]
+  },
+  "SV-24": {
+   "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-24.json",
+   "geometry_sha256": "a48c0e89b76646c50a16d156b419612b697b09f7a99d9649dca04348b92b9321",
+   "folds": [
+    {
+     "test_period": [
+      "2026-06",
+      "2026-11"
+     ],
+     "train_months": 36,
+     "minimum_coverage_pct": 11.835,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.2971083333333333,
+       "rmse": 0.30435901615800154,
+       "bias": -0.2971083333333333
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.10600666666666668,
+       "rmse": 0.1314062281628995,
+       "bias": 0.02095666666666668
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.07691114806175232,
+       "rmse": 0.08676858327615013,
+       "bias": 0.001875629828770949,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.09060837013562521,
+       "rmse": 0.10493619781518788,
+       "bias": -0.01841289718310039,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.07740958196957907,
+       "rmse": 0.09390451469788201,
+       "bias": 0.01747448325792948,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.11307152294158936,
+       "rmse": 0.12027414056454971,
+       "bias": -0.05420996665318808,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.2827916634019216,
+       "rmse": 0.2979929756450663,
+       "bias": -0.2827916634019216,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.3333333333333333
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-12",
+      "2026-05"
+     ],
+     "train_months": 30,
+     "minimum_coverage_pct": 11.835,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.43515166666666666,
+       "rmse": 0.4820510773247997,
+       "bias": 0.43515166666666666
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.11153833333333334,
+       "rmse": 0.12859043439022463,
+       "bias": 0.003724999999999992
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.19524599679787955,
+       "rmse": 0.20320794698807496,
+       "bias": 0.15271314606189726,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 1.0
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.32161624300956726,
+       "rmse": 0.36561978924824584,
+       "bias": 0.30981946115811665,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.16666666666666666
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.13104951449712118,
+       "rmse": 0.1359362507821923,
+       "bias": 0.09046007320404052,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 1.0
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.2787905242888133,
+       "rmse": 0.30071575941174666,
+       "bias": 0.2480442536385854,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.6666666666666666
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.3248899188486735,
+       "rmse": 0.36837158968489137,
+       "bias": 0.31434425835927327,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.16666666666666666
+      }
+     }
+    },
+    {
+     "test_period": [
+      "2025-06",
+      "2025-11"
+     ],
+     "train_months": 24,
+     "minimum_coverage_pct": 11.835,
+     "results": {
+      "persistence": {
+       "status": "executed",
+       "mae": 0.39311500000000005,
+       "rmse": 0.4091681466707789,
+       "bias": -0.39311500000000005
+      },
+      "seasonal_naive": {
+       "status": "executed",
+       "mae": 0.115655,
+       "rmse": 0.14565493944021715,
+       "bias": 0.00803166666666666
+      },
+      "TimesFM 2.5": {
+       "status": "executed",
+       "mae": 0.14788840109825135,
+       "rmse": 0.15549365355675965,
+       "bias": -0.09737968503634137,
+       "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+       ],
+       "model_id": "google/timesfm-2.5-200m-pytorch",
+       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+       "interval_80_coverage": 0.5
+      },
+      "Chronos T5 small": {
+       "status": "executed",
+       "mae": 0.3645127669890722,
+       "rmse": 0.38116222770155117,
+       "bias": -0.3645127669890722,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-t5-small",
+       "revision": "9f3b5a35068afff053d560264a07c79f8f777a53",
+       "interval_80_coverage": 0.0
+      },
+      "Chronos 3 tiny": {
+       "status": "executed",
+       "mae": 0.2175794547716777,
+       "rmse": 0.2434582785227117,
+       "bias": -0.2175794547716777,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "amazon/chronos-3-tiny",
+       "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Moirai 2.0 small": {
+       "status": "executed",
+       "mae": 0.22698885261217758,
+       "rmse": 0.245948436079852,
+       "bias": -0.22698885261217758,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "Salesforce/moirai-2.0-R-small",
+       "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389",
+       "interval_80_coverage": 0.8333333333333334
+      },
+      "Lag-Llama": {
+       "status": "executed",
+       "mae": 0.30490388034979504,
+       "rmse": 0.3269837208019824,
+       "bias": -0.30490388034979504,
+       "levels": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "model_id": "time-series-foundation-models/Lag-Llama",
+       "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+       "context_length": 32,
+       "samples": 100,
+       "seed": 0,
+       "weight_format": "restricted_weights_only_checkpoint",
+       "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9",
+       "interval_80_coverage": 0.5
+      }
+     }
+    }
+   ]
+  }
+ },
+ "excluded": {
+  "PA-ANCON-01": "3 consecutive months; 30 required",
+  "PA-BIOMUSEO-01": "6 consecutive months; 30 required",
+  "PA-PNM-01": "2 consecutive months; 30 required",
+  "SV-06": "29 consecutive months; 30 required",
+  "SV-07": "29 consecutive months; 30 required",
+  "SV-08": "29 consecutive months; 30 required",
+  "SV-09": "29 consecutive months; 30 required",
+  "SV-10": "29 consecutive months; 30 required",
+  "SV-11": "29 consecutive months; 30 required",
+  "SV-12": "29 consecutive months; 30 required",
+  "SV-13": "29 consecutive months; 30 required",
+  "SV-14": "29 consecutive months; 30 required",
+  "SV-16": "29 consecutive months; 30 required",
+  "SV-19": "29 consecutive months; 30 required",
+  "SV-21": "29 consecutive months; 30 required",
+  "SV-22": "29 consecutive months; 30 required",
+  "SV-25": "29 consecutive months; 30 required"
+ }
+}
