@@ -58,3 +58,7 @@ La variante combinada con ML se mantiene diferenciada.
 Motores adicionales ejecutados: CBM-CFS3 (libcbm), CLIMADA y Oasis LMF
 (AAL nativo). Véase el alcance y los resultados de sus pruebas originales
 en [calculadoras científicas](docs/scientific-calculators.md).
+
+3-PG2Py: [motor forestal publicado, dos sitios de referencia
+reproducidos](validation/threepg_20261227.json) y calculadora de variación anual
+de volumen en pie; usa entradas territoriales nativas.
