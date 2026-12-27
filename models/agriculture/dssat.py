@@ -26,6 +26,8 @@ def smoke_example():
     if 'PlantGro' not in outputs or outputs['PlantGro'].empty:
         raise ValueError('PlantGro output is missing')
     result={'status':'executed','implementation':'DSSATTools packaged DSSAT executable','version':version('DSSATTools'), 'fixture':'Synthetic daily weather and default silty loam soil; no territorial yield claim.', 'crop':'maize','tables':{k:len(v) for k,v in outputs.items()}}
-    if 'HWAD' in outputs['PlantGro']:
-        result['final_HWAD']=float(outputs['PlantGro']['HWAD'].iloc[-1]);result['HWAD_note']='model output for synthetic fixture, not observed yield'
+    if 'GWAD' in outputs['PlantGro']:
+        result['final_GWAD_kg_ha']=float(outputs['PlantGro']['GWAD'].iloc[-1])
+        result['GWAD_note']='simulated maize grain dry weight, not observed yield'
     return result
+
