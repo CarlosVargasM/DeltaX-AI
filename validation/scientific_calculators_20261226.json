@@ -909,5 +909,302 @@
     "Territorial process-model provider is an interface, not connected to actual management and weather inputs yet.",
     "Coffee simulations use regional reference weather and soil with model scenario parameters. The 500 ha is a hypothetical scale, not a mapped parcel or observed farm.",
     "GPP, NPP and net system stock change are distinct metrics."
-  ]
+  ],
+  "cr2024_growth": {
+    "source": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/blob/main/growth_logistic.py",
+    "model_study": "10.3390/agriculture14101723",
+    "source_comparison": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/blob/main/data/sv05-logistic-sun-comparison.json",
+    "scope": "Comasagua published regional comparison measurements; not SV-05 field observations or confirmed age",
+    "cases": [
+      {
+        "case": "San Antonio",
+        "cultivation": "shade",
+        "plant_part": "plant",
+        "height_m": 2.16,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 122.17911568273931,
+          "maximum": 195.07291344882486,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          122.17911568273931,
+          195.07291344882486
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "San Antonio",
+        "cultivation": "shade",
+        "plant_part": "shoot",
+        "height_m": 1.28,
+        "diameter_cm": 2.21,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 27.204768449660904,
+          "maximum": 72.92439565685751,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          27.204768449660904,
+          72.92439565685751
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "San Antonio",
+        "cultivation": "full_sun",
+        "plant_part": "plant",
+        "height_m": 2.16,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": null,
+          "maximum": null,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          null,
+          null
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "San Antonio",
+        "cultivation": "full_sun",
+        "plant_part": "shoot",
+        "height_m": 1.28,
+        "diameter_cm": 2.21,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 50.45819696133083,
+          "maximum": 161.403684362514,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          50.45819696133083,
+          161.403684362514
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Germania",
+        "cultivation": "shade",
+        "plant_part": "plant",
+        "height_m": 1.63,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 83.01502270609498,
+          "maximum": 113.96123881724768,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          83.01502270609498,
+          113.96123881724768
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Germania",
+        "cultivation": "shade",
+        "plant_part": "shoot",
+        "height_m": 1.32,
+        "diameter_cm": 2.87,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 39.88188790132115,
+          "maximum": 77.50736395526224,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          39.88188790132115,
+          77.50736395526224
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Germania",
+        "cultivation": "full_sun",
+        "plant_part": "plant",
+        "height_m": 1.63,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 146.79567150475134,
+          "maximum": 156.67156055352189,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          146.79567150475134,
+          156.67156055352189
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Germania",
+        "cultivation": "full_sun",
+        "plant_part": "shoot",
+        "height_m": 1.32,
+        "diameter_cm": 2.87,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 79.21984636653346,
+          "maximum": 169.63426846894282,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          79.21984636653346,
+          169.63426846894282
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Las Nubes",
+        "cultivation": "shade",
+        "plant_part": "plant",
+        "height_m": 2.25,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 129.84616928478545,
+          "maximum": 215.90871500212637,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          129.84616928478545,
+          215.90871500212637
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Las Nubes",
+        "cultivation": "shade",
+        "plant_part": "shoot",
+        "height_m": 1.21,
+        "diameter_cm": 1.89,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 24.052194346754504,
+          "maximum": 64.89357280470304,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          24.052194346754504,
+          64.89357280470304
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Las Nubes",
+        "cultivation": "full_sun",
+        "plant_part": "plant",
+        "height_m": 2.25,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": null,
+          "maximum": null,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          null,
+          null
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "Las Nubes",
+        "cultivation": "full_sun",
+        "plant_part": "shoot",
+        "height_m": 1.21,
+        "diameter_cm": 1.89,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 34.90892259514723,
+          "maximum": 146.97648054775505,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          34.90892259514723,
+          146.97648054775505
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "El Faro",
+        "cultivation": "shade",
+        "plant_part": "plant",
+        "height_m": 2.57,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 163.04373737301353,
+          "maximum": 206.2389152576621,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          163.04373737301353,
+          206.2389152576621
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "El Faro",
+        "cultivation": "shade",
+        "plant_part": "shoot",
+        "height_m": 1.21,
+        "diameter_cm": 1.91,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 24.81573220762202,
+          "maximum": 64.89357280470304,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          24.81573220762202,
+          64.89357280470304
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "El Faro",
+        "cultivation": "full_sun",
+        "plant_part": "plant",
+        "height_m": 2.57,
+        "diameter_cm": null,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": null,
+          "maximum": null,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          null,
+          null
+        ],
+        "exact_match": true
+      },
+      {
+        "case": "El Faro",
+        "cultivation": "full_sun",
+        "plant_part": "shoot",
+        "height_m": 1.21,
+        "diameter_cm": 1.91,
+        "result": {
+          "metric": "Edad equivalente por tamaño (escenarios del estudio)",
+          "minimum": 35.92548971034503,
+          "maximum": 146.97648054775505,
+          "unit": "semanas"
+        },
+        "expected_range": [
+          35.92548971034503,
+          146.97648054775505
+        ],
+        "exact_match": true
+      }
+    ],
+    "matched": 16
+  }
 }
