@@ -18,6 +18,7 @@ FORECAST_MODELS = ('TimesFM 2.5', 'Chronos T5 small', 'Chronos 3 tiny',
 PROCESS_MODELS = ('AquaCrop-OSPy', 'RothC_Py', 'Banana-N', 'DSSAT', 'SIMPLE')
 CARBON_MODELS = ('ICBM', 'InVEST', 'Yasso')
 NUTRIENT_MODELS = ('QUEFTS',)
+NATIVE_EXPANSION = ('CBM-CFS3','CLIMADA','Oasis LMF')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -220,6 +221,16 @@ def calculate(model, *inputs, mode='production', **kwargs):
 
 
 def evaluate(model, *inputs, mode='production', **kwargs):
+    if model in NATIVE_EXPANSION:
+        from importlib import import_module
+        module=import_module({'CBM-CFS3':'calculators.cbm',
+                              'CLIMADA':'calculators.climate_impact',
+                              'Oasis LMF':'calculators.oasis'}[model])
+        if mode == 'reference' and not inputs and not kwargs:
+            return module.reference()
+        if mode == 'territorial':
+            return module.evaluate(*inputs,**kwargs)
+        raise ValueError('Use reference or territorial mode for this model')
     if model in NUTRIENT_MODELS:
         from calculators import quefts
         if mode == 'reference' and not inputs:
@@ -260,7 +271,7 @@ def evaluate(model, *inputs, mode='production', **kwargs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS+CARBON_MODELS+NUTRIENT_MODELS)
+    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS+CARBON_MODELS+NUTRIENT_MODELS+NATIVE_EXPANSION)
     parser.add_argument('mode', choices=('production','territorial','reference'))
     parser.add_argument('inputs', nargs='*')
     parser.add_argument('--year', type=int)
@@ -272,7 +283,7 @@ def main():
     if args.mode == 'reference':
         if args.model in FORECAST_MODELS:
             options['local_files_only'] = args.local_files_only
-        elif args.model not in CARBON_MODELS:
+        elif args.model not in CARBON_MODELS+NATIVE_EXPANSION:
             options['upstream'] = args.source_dir
     else:
         if args.model not in FORECAST_MODELS:
