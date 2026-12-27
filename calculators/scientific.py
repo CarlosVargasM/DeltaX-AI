@@ -17,6 +17,7 @@ FORECAST_MODELS = ('TimesFM 2.5', 'Chronos T5 small', 'Chronos 3 tiny',
                    'Moirai 2.0 small', 'Lag-Llama')
 PROCESS_MODELS = ('AquaCrop-OSPy', 'RothC_Py', 'Banana-N', 'DSSAT', 'SIMPLE')
 CARBON_MODELS = ('ICBM', 'InVEST', 'Yasso')
+NUTRIENT_MODELS = ('QUEFTS',)
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -219,6 +220,13 @@ def calculate(model, *inputs, mode='production', **kwargs):
 
 
 def evaluate(model, *inputs, mode='production', **kwargs):
+    if model in NUTRIENT_MODELS:
+        from calculators import quefts
+        if mode == 'reference' and not inputs:
+            return quefts.reference(kwargs['upstream'])
+        if mode == 'territorial':
+            return quefts.evaluate(*inputs,**kwargs)
+        raise ValueError('Use reference or territorial mode for QUEFTS')
     if model in CARBON_MODELS:
         if model == 'Yasso':
             from calculators import yasso
@@ -252,7 +260,7 @@ def evaluate(model, *inputs, mode='production', **kwargs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS+CARBON_MODELS)
+    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS+CARBON_MODELS+NUTRIENT_MODELS)
     parser.add_argument('mode', choices=('production','territorial','reference'))
     parser.add_argument('inputs', nargs='*')
     parser.add_argument('--year', type=int)
