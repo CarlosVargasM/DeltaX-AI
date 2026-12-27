@@ -16,6 +16,7 @@ from types import SimpleNamespace
 FORECAST_MODELS = ('TimesFM 2.5', 'Chronos T5 small', 'Chronos 3 tiny',
                    'Moirai 2.0 small', 'Lag-Llama')
 PROCESS_MODELS = ('AquaCrop-OSPy', 'RothC_Py', 'Banana-N', 'DSSAT', 'SIMPLE')
+CARBON_MODELS = ('ICBM', 'InVEST', 'Yasso')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -218,6 +219,20 @@ def calculate(model, *inputs, mode='production', **kwargs):
 
 
 def evaluate(model, *inputs, mode='production', **kwargs):
+    if model in CARBON_MODELS:
+        if model == 'Yasso':
+            from calculators import yasso
+            if mode == 'reference' and not inputs and not kwargs:
+                return yasso.reference()
+            if mode == 'territorial':
+                return yasso.evaluate(*inputs, **kwargs)
+        else:
+            from calculators import carbon_models
+            if mode == 'reference' and not inputs and not kwargs:
+                return carbon_models.reference(model)
+            if mode == 'territorial':
+                return carbon_models.evaluate(model,*inputs,**kwargs)
+        raise ValueError('Use reference or territorial mode for this carbon model')
     if mode == 'reference':
         if model in FORECAST_MODELS:
             return forecast_reference(model, *inputs, **kwargs)
@@ -237,7 +252,7 @@ def evaluate(model, *inputs, mode='production', **kwargs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS)
+    parser.add_argument('model', choices=FORECAST_MODELS+PROCESS_MODELS+CARBON_MODELS)
     parser.add_argument('mode', choices=('production','territorial','reference'))
     parser.add_argument('inputs', nargs='*')
     parser.add_argument('--year', type=int)
@@ -249,7 +264,7 @@ def main():
     if args.mode == 'reference':
         if args.model in FORECAST_MODELS:
             options['local_files_only'] = args.local_files_only
-        else:
+        elif args.model not in CARBON_MODELS:
             options['upstream'] = args.source_dir
     else:
         if args.model not in FORECAST_MODELS:
@@ -265,3 +280,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
