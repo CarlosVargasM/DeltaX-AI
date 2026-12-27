@@ -1,0 +1,74 @@
+# Calculadoras de los modelos científicos
+
+La calculadora llama al modelo nativo fijado en el catálogo. Mantener separados
+el ejemplo original, la inferencia con datos compartidos y la agregación rápida
+de resultados nativos previos. No usar factores ficticios, copias de maestros
+ni sustituciones de modelos. El resultado público contiene indicador, valor (o
+rango de escenarios) y unidad; la trazabilidad queda en la evidencia interna.
+
+## Modelos ejecutados
+
+* TimesFM 2.5, Chronos T5 small, Chronos 3 tiny, Moirai 2.0 small y Lag-Llama:
+  cinco variantes (cuatro familias del catálogo). Ejecutan una predicción nueva
+  de producción con la serie anual FAOSTAT compartida o de indicadores de
+  EarthEngine con la serie mensual del territorio seleccionado.
+* AquaCrop-OSPy, RothC_Py, Banana-N, DSSAT y SIMPLE: calculadoras con ejecución
+  del ejemplo de referencia, y adaptadores de ejecución territorial que reciben
+  sus entradas nativas de un proveedor interno. La conexión territorial de esos
+  cinco modelos requiere aún preparar entradas reales de manejo/clima/suelo
+  compatibles. No se presenta como completada.
+* DynACof y CAF2021: cálculo rápido de una anualidad completa utilizando los CSV
+  diarios de la ejecución R nativa existente, comprobando hashes. No se ejecuta
+  de nuevo R para una consulta rápida. Los resultados distinguen GPP, NPP y
+  variación de carbono del sistema, nunca emisiones evitadas o créditos.
+
+## Ejecución
+
+Instalar las dependencias de cada modelo en los entornos ya documentados en
+[external-integrations.md](external-integrations.md). No se mezclan los
+entornos de inferencia.
+
+```sh
+python -m calculators.scientific "TimesFM 2.5" production 500 café "El Salvador" --year 2027
+python -m calculators.scientific "Chronos 3 tiny" territorial SV-05 ndvi_mean 2027-01
+python -m calculators.scientific "Moirai 2.0 small" reference SV-05
+python -m calculators.scientific RothC_Py reference --source-dir /ruta/RothC_Py
+python -m calculators.scientific AquaCrop-OSPy reference
+python -m calculators.scientific Banana-N reference --source-dir /ruta/ag-cube-cm
+python -m calculators.scientific DSSAT reference
+python -m calculators.scientific SIMPLE reference --source-dir /ruta/SIMPLE_crop_model
+```
+
+La API Python `evaluate` proporciona resultado y trazabilidad; `calculate`
+devuelve solo el resultado. Los proveedores se configuran internamente, nunca
+se piden al usuario final. Para los modelos de procesos, el proveedor prepara
+las entradas precisas de cada motor, indicando sus fuentes, parámetros y
+alcance. No se deduce manejo agronómico de un nombre de país.
+
+Para café, el proveedor entrega el manifiesto de la zona y el artefacto de su
+ejecución nativa, sin guardar copias en AI. Para la consulta rápida de una
+superficie arbitraria se conserva el rango de escenarios disponibles, sin
+inventar proporciones entre ellos. El modelo original DynACof documenta GPP y
+NPP en g C/m²/día; se suman los días del año y se convierte a toneladas de CO₂.
+CAF2021 usa las unidades del archivo nativo: C_f, CT_f y Csoil_f en kg C/m².
+Se compara 1 de enero a 1 de enero siguiente y se convierte su diferencia a
+toneladas de CO₂. Son indicadores diferentes; NPP no es secuestro permanente
+y una diferencia de stock del sistema no es un inventario de GEI certificado.
+
+```python
+from calculators.coffee_scientific import calculate
+# El servicio resuelve por modelo y territorio el manifiesto y ZIP de origen.
+result = calculate("CAF2021", 500, "SV-05", provider=artifact_provider, year=2025)
+```
+
+Los números de 2025 se calcularon a partir de las cuatro simulaciones
+regionales, no del antiguo piloto de 10 ha ni de mediciones de una parcela de
+500 ha. El rango no es un intervalo de confianza.
+
+## Evidencia de esta ejecución
+
+[Resultados numéricos y evidencia](../validation/scientific_calculators_20261226.json).
+Los otros candidatos del catálogo y metodologías conservan su estado actual:
+no se les declara calculadora implementada por existir una referencia. Las
+pruebas de equivalencia y de transferencia territorial son resultados separados,
+sujetos a revisión del responsable del proyecto.
