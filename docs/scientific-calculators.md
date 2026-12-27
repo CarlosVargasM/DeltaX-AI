@@ -14,9 +14,9 @@ rango de escenarios) y unidad; la trazabilidad queda en la evidencia interna.
   EarthEngine con la serie mensual del territorio seleccionado.
 * AquaCrop-OSPy, RothC_Py, Banana-N, DSSAT y SIMPLE: calculadoras con ejecución
   del ejemplo de referencia, y adaptadores de ejecución territorial que reciben
-  sus entradas nativas de un proveedor interno. La conexión territorial de esos
-  cinco modelos requiere aún preparar entradas reales de manejo/clima/suelo
-  compatibles. No se presenta como completada.
+  sus entradas nativas de un proveedor interno. La conexión de DSSAT ejecuta dos escenarios con clima regional y SoilGrids.
+  Los otros cuatro modelos requieren aún preparar las entradas territoriales
+  apropiadas. No se presenta como completada.
 * DynACof y CAF2021: cálculo rápido de una anualidad completa utilizando los CSV
   diarios de la ejecución R nativa existente, comprobando hashes. No se ejecuta
   de nuevo R para una consulta rápida. Los resultados distinguen GPP, NPP y
@@ -81,3 +81,19 @@ en el entorno del servicio. Conserva sólo los escenarios que están dentro de
 las 24–218 semanas del estudio original. Reejecutó los 16 casos de comparación
 publicados de Comasagua, con igualdad numérica exacta, sin confundir edad
 equivalente por tamaño con edad cronológica ni medición de SV-05.
+
+
+### DSSAT con datos numéricos de la zona
+
+`integrations.scientific_inputs.dssat_provider` consume el archivo nativo de
+clima regional utilizado por CoffeeProbability y el perfil de SoilGrids
+compartido por EarthEngine. Se ejecutaron dos escenarios de maíz en 500 ha
+hipotéticas con clima 2025, seis capas de suelo y propiedades hidráulicas
+estimadas por Rosetta3 0.3.2. Se resolvió la incompatibilidad entre la API
+Rosetta instalada y DSSATTools 2.1.6 usando propiedades explícitas calculadas
+con Rosetta3 y van Genuchten (la presión se convierte de kPa a cm de agua).
+El modelo DSSAT ejecuta su núcleo original. La fecha de siembra (1 de mayo de
+2025), cultivar 990002 y elevación de referencia son parámetros del escenario,
+no observaciones de manejo agrícola. Salieron 3355,5 y 4412,0 t de materia seca
+de grano para las dos celdas meteorológicas. No es medición ni predicción
+calibrada del cultivo efectivamente presente en SV-05.
