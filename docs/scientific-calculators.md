@@ -209,3 +209,26 @@ El proveedor interno debe construir el archivo XLS nativo con parámetros
 forestales, meteorología, suelo y sitio regionales, y suministrar la fracción
 de área de cada sitio representativo. La salida es la variación de volumen
 en pie en m³/año, no captura neta de CO₂. Esta variante no es 3-PGmix.
+
+### MINIPb (carbono orgánico)
+
+Ecuación monocomponente publicada por Yang y Janssen
+([DOI](https://doi.org/10.1046/j.1365-2389.2000.00319.x)); parámetros y
+resultados del [informe Alterra 1726](https://edepot.wur.nl/15401),
+sección 4.2.2, tabla 6 y recuadro 2. Se implementa la ecuación del carbono
+restante, la acumulación por aporte continuo, el equilibrio y la agregación
+de cohortes para una variación anual en t C/año, bajo condiciones constantes
+y parámetros regionales verificados. No se pretende implementar aún las
+extensiones de nitrógeno/fósforo.
+
+```bash
+python -m calculators.scientific MINIP reference
+```
+
+Se reprodujeron seis valores redondeados de C_E y C(1), para paja, abono
+verde y estiércol. Para el aporte publicado de 2.000 kg C/ha/año de paja, el
+primer año calculado es 895,6903 kg C/ha. El recuadro 2 reporta 15.331 kg C/ha,
+aunque sus términos impresos suman 15.395 kg C/ha (diferencia +64). Con
+precisión completa desde los parámetros impresos se obtienen 15.405,1552
+kg C/ha. No se ajustaron parámetros para forzar una coincidencia.
+Evidencia: `validation/minip_20261227.json`.
