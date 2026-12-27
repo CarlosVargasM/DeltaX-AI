@@ -1,0 +1,332 @@
+{
+  "ICBM": {
+    "result": {
+      "metric": "Carbono joven y antiguo en equilibrio, ejemplo +N +paja",
+      "value": 6.244679752066116,
+      "unit": "kg C/m²"
+    },
+    "evidence": {
+      "source": "https://www.oandren.com/ICBM/1-35.pdf",
+      "paper": "Andrén & Kätterer (1997), Table 1 and p.1230",
+      "checks": {
+        "young": {
+          "expected": 0.356,
+          "actual": 0.35624999999999996,
+          "tolerance": 0.0005,
+          "passed": true
+        },
+        "old": {
+          "expected": 5.89,
+          "actual": 5.8884297520661155,
+          "tolerance": 0.005,
+          "passed": true
+        }
+      },
+      "runs": [
+        {
+          "scenario": "bare_fallow",
+          "inputs": [
+            0.3,
+            3.96,
+            0,
+            0.13,
+            1.32
+          ],
+          "final_pools_kg_C_m2": [
+            2.0175383418473575e-10,
+            3.4089306233253005
+          ],
+          "final_total_kg_C_m2": 3.4089306235270542
+        },
+        {
+          "scenario": "plus_N_plus_straw",
+          "inputs": [
+            0.3,
+            4.11,
+            0.285,
+            0.125,
+            1
+          ],
+          "final_pools_kg_C_m2": [
+            0.3562499936698964,
+            4.306403198673341
+          ],
+          "final_total_kg_C_m2": 4.662653192343238
+        },
+        {
+          "scenario": "minus_N_plus_straw",
+          "inputs": [
+            0.3,
+            4.05,
+            0.248,
+            0.125,
+            1.22
+          ],
+          "final_pools_kg_C_m2": [
+            0.254098360808635,
+            4.075570423627448
+          ],
+          "final_total_kg_C_m2": 4.329668784436083
+        },
+        {
+          "scenario": "minus_N_minus_straw",
+          "inputs": [
+            0.3,
+            3.99,
+            0.057,
+            0.125,
+            1.17
+          ],
+          "final_pools_kg_C_m2": [
+            0.060897437669957484,
+            3.622310612851878
+          ],
+          "final_total_kg_C_m2": 3.683208050521835
+        },
+        {
+          "scenario": "plus_N_minus_straw",
+          "inputs": [
+            0.3,
+            4.02,
+            0.091,
+            0.125,
+            1.07
+          ],
+          "final_pools_kg_C_m2": [
+            0.10630841832691204,
+            3.7666366343139037
+          ],
+          "final_total_kg_C_m2": 3.872945052640816
+        },
+        {
+          "scenario": "manure",
+          "inputs": [
+            0.3,
+            3.99,
+            0.272,
+            0.25,
+            1.1
+          ],
+          "final_pools_kg_C_m2": [
+            0.30909090888435947,
+            4.764129170515258
+          ],
+          "final_total_kg_C_m2": 5.073220079399618
+        },
+        {
+          "scenario": "sludge",
+          "inputs": [
+            0.3,
+            4.14,
+            0.296,
+            0.34,
+            0.97
+          ],
+          "final_pools_kg_C_m2": [
+            0.38144328415736906,
+            5.555876155140293
+          ],
+          "final_total_kg_C_m2": 5.937319439297662
+        },
+        {
+          "scenario": "steady_state",
+          "inputs": [
+            0.25,
+            4.16,
+            0.2,
+            0.125,
+            1
+          ],
+          "final_pools_kg_C_m2": [
+            0.25,
+            4.156835323175471
+          ],
+          "final_total_kg_C_m2": 4.406835323175471
+        }
+      ],
+      "scope": "Published equilibrium numeric check, 8 original parameter scenarios rerun; not digitized measured field series"
+    }
+  },
+  "InVEST": {
+    "result": {
+      "metric": "Variación de stock, prueba oficial",
+      "value": -0.58,
+      "unit": "t C"
+    },
+    "evidence": {
+      "source": "https://github.com/natcap/invest/blob/947259c03e13c14238523463e503283ac331a829/tests/test_carbon.py",
+      "checks": {
+        "baseline_t_C": {
+          "expected": 0.86,
+          "actual": 0.86,
+          "passed": true
+        },
+        "alternate_t_C": {
+          "expected": 0.28,
+          "actual": 0.28,
+          "passed": true
+        },
+        "change_t_C": {
+          "expected": -0.58,
+          "actual": -0.58,
+          "passed": true
+        }
+      },
+      "pools": {
+        "area_ha": 0.01,
+        "baseline_t_C": 0.86,
+        "baseline_pools_t_C": {
+          "c_above": 0.15,
+          "c_below": 0.1,
+          "c_soil": 0.6,
+          "c_dead": 0.01
+        },
+        "alternate_t_C": 0.28,
+        "alternate_pools_t_C": {
+          "c_above": 0.05,
+          "c_below": 0.03,
+          "c_soil": 0.2,
+          "c_dead": 0.0
+        },
+        "change_t_C": -0.58
+      },
+      "scope": "Official carbon regression inputs, exact numerical area aggregate; not native GIS or valuation run"
+    }
+  },
+  "Yasso": {
+    "result": {
+      "metric": "Carbono restante en la prueba original Yasso",
+      "value": 27.687752804631216,
+      "unit": "unidad de masa C del ejemplo"
+    },
+    "evidence": {
+      "source": {
+        "upstream_equations": "https://github.com/YASSOmodel/Yasso20/blob/1eba563260f82d9f5d3a1c658f5db15f6859e9e9/model/yassofortran.f90",
+        "historical_parameters": "https://github.com/YASSOmodel/Ryassofortran/blob/ac124458eb8ee705683afbacb9d8933fd029cbc1/data/sample_parameters.rda",
+        "historical_parameters_blob": "7fb1f145e0b2fe0e14358e8f05b39fe26802b104",
+        "sample_data": "https://github.com/YASSOmodel/Ryassofortran/blob/ea303a3975fa4fcb24daddf0652c01a662a77301/data/sample_data_run.rda",
+        "sample_data_blob": "f95cf387e2360a7464e8112ca701afc784908bb1",
+        "current_parameters": "https://github.com/YASSOmodel/Ryassofortran/blob/ea303a3975fa4fcb24daddf0652c01a662a77301/data/sample_parameters.rda",
+        "current_parameters_blob": "bac4cd2b10d917a9a4f7c11bc267dec5ca125a97",
+        "expected": "https://github.com/YASSOmodel/Ryassofortran/blob/ea303a3975fa4fcb24daddf0652c01a662a77301/tests/testthat/test-run_yasso.R",
+        "expected_blob": "06ce1b613c681bddafcdc87151c327f4e5109c22"
+      },
+      "historical_rows": [
+        [
+          40.5,
+          30.5,
+          20.3,
+          10.3,
+          0.0
+        ],
+        [
+          35.21775363796032,
+          3.708086662098551,
+          13.39357728226495,
+          20.00086360902997,
+          0.4930269144405546
+        ],
+        [
+          17.537528922037893,
+          1.8296825096619953,
+          5.921721867271104,
+          25.655231382943892,
+          0.9544753146475298
+        ],
+        [
+          8.17949877248388,
+          0.8400451645098606,
+          1.941162968514424,
+          25.074086461225733,
+          1.2870805999189407
+        ],
+        [
+          4.605747337427336,
+          0.4663355086420389,
+          0.619738877088541,
+          20.482092582969567,
+          1.5138384985037345
+        ]
+      ],
+      "expected_rows": [
+        [
+          40.5,
+          30.5,
+          20.3,
+          10.3,
+          0.0
+        ],
+        [
+          35.2177536379588,
+          3.7080866621023,
+          13.393577282265,
+          20.0008636090304,
+          0.493026914441875
+        ],
+        [
+          17.5375289220381,
+          1.82968250966202,
+          5.92172186727114,
+          25.6552313829448,
+          0.954475314649129
+        ],
+        [
+          8.17949877248404,
+          0.840045164509876,
+          1.94116296851444,
+          25.0740864612265,
+          1.28708059992064
+        ],
+        [
+          4.6057473374274,
+          0.466335508642046,
+          0.619738877088547,
+          20.4820925829699,
+          1.51383849850536
+        ]
+      ],
+      "max_abs_error": 3.749001109554229e-12,
+      "historical_pass": true,
+      "current_rows": [
+        [
+          40.5,
+          30.5,
+          20.3,
+          10.3,
+          0.0
+        ],
+        [
+          33.47046115529177,
+          3.7703913950806625,
+          14.569070474019474,
+          20.64641455393538,
+          0.6275891227144408
+        ],
+        [
+          16.681098192865335,
+          1.8647781160371952,
+          7.479577703042113,
+          22.63073428354567,
+          1.2458832826901687
+        ],
+        [
+          8.981367867113761,
+          0.9644229230489509,
+          2.7831540984477767,
+          18.197357780566975,
+          1.7252762360963083
+        ],
+        [
+          5.123064264284489,
+          0.5274799637324008,
+          0.7481453663565419,
+          11.862914763134459,
+          2.0702178584635127
+        ]
+      ],
+      "current_parameter_max_abs_error": 8.619177819835443,
+      "current_matches_historical_expected": false,
+      "scope": "Historical parameters reproduce upstream regression; newer parameter file changes outputs; no local calibration."
+    }
+  }
+}
