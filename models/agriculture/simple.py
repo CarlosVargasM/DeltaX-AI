@@ -30,3 +30,16 @@ if __name__=='__main__':
     import argparse,json
     p=argparse.ArgumentParser();p.add_argument('source_dir');p.add_argument('--output',required=True);a=p.parse_args()
     Path(a.output).write_text(json.dumps(compare_reference(a.source_dir),indent=2)+'\n')
+
+
+
+def simulate(source_dir, crop_parameters, soil_parameters, weather):
+    """Execute the pinned upstream Crop.run with model-native arrays."""
+    import numpy as np
+    root = Path(source_dir)
+    spec = importlib.util.spec_from_file_location('upstream_simple_crop', root/'SIMPLE/crop.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    y, tt, biomass, days, solar = mod.Crop(np.asarray(crop_parameters), np.asarray(soil_parameters)).run(
+        np.asarray(weather))
+    return {'yield':float(y), 'days':len(days), 'final_biomass':float(biomass[-1])}
