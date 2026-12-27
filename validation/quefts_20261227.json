@@ -1,0 +1,47 @@
+{
+  "result": {
+    "metric": "Rendimiento de órgano cosechado en ejemplo original",
+    "value": 3756.949291846318,
+    "unit": "kg/ha"
+  },
+  "evidence": {
+    "source_revision": "171321e4b39dab63d69a8d949c327d01c54677e3",
+    "source_blobs": {
+      "quefts.cpp": "8faeb2ea34a96abee28ba8d66c51f7d817f11652",
+      "quefts.h": "d25c6df9b3279d510add1963301e0823ee6e2de7",
+      "qUtil.h": "c3910811399fd76c004b0c08ecb9367ccbaafedc"
+    },
+    "source_parameters": "https://github.com/cropmodels/Rquefts/blob/171321e4b39dab63d69a8d949c327d01c54677e3/R/rquefts.R",
+    "reference": "https://www.reagro.org/methods/mechanistic/quefts/quefts.html",
+    "expected": {
+      "leaf_lim": 1928.19667,
+      "stem_lim": 1928.19667,
+      "store_lim": 3756.94929,
+      "N_supply": 90,
+      "P_supply": 11,
+      "K_supply": 90,
+      "N_uptake": 81.66872,
+      "P_uptake": 10.88951,
+      "K_uptake": 77.38765,
+      "N_gap": 60,
+      "P_gap": 205,
+      "K_gap": 0
+    },
+    "actual": {
+      "leaf_lim": 1928.1966742493064,
+      "stem_lim": 1928.1966742493064,
+      "store_lim": 3756.949291846318,
+      "N_supply": 90.0,
+      "P_supply": 11.0,
+      "K_supply": 90.0,
+      "N_uptake": 81.6687168986121,
+      "P_uptake": 10.889513246813802,
+      "K_uptake": 77.38764798671208,
+      "N_gap": 60.0,
+      "P_gap": 205.0,
+      "K_gap": 0.0
+    },
+    "max_abs_error": 4.2493063574511325e-06,
+    "scope": "Native C++ QUEFTS; no ML estimator is inferred"
+  }
+}
