@@ -1,0 +1,5 @@
+# Engine: https://github.com/xdsongy/3-PG2Py/tree/5f1daba7d47d45ecff0f358cbf64774cd0bdd840
+numpy==2.3.5
+scipy==1.17.0
+pandas==3.1.2
+xlrd==2.0.1
