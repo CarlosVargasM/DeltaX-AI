@@ -185,3 +185,27 @@ zonas de DeltaX siguen pendientes para estos motores.
 Evidencia: [CBM-CFS3](../validation/cbm_20261227.json),
 [CLIMADA](../validation/climada_20261227.json) y
 [Oasis](../validation/oasis_20261227.json).
+
+### 3-PG (3-PG2Py)
+
+Motor publicado GPL-3.0, ejecutado sin modificar, fijado en
+[xdsongy/3-PG2Py@5f1daba](https://github.com/xdsongy/3-PG2Py/tree/5f1daba7d47d45ecff0f358cbf64774cd0bdd840);
+[artículo científico](https://doi.org/10.1016/j.envsoft.2022.105358).
+Instalar `requirements/threepg.txt` y obtener el checkout del commit exacto como
+dependencia externa. No se redistribuye aquí su código ni se altera su modelo.
+Ejecutar:
+
+```bash
+python -m calculators.scientific 3-PG reference --source-dir /ruta/3-PG2Py
+```
+
+Se ejecutaron los dos sitios originales por 50 años (596 filas mensuales cada
+uno), reproduciendo 36 números del manual, página 3, con error máximo absoluto
+de 2.1e-11. Site1 retorna 8.812285963575277 m³/ha/año de variación de volumen
+en pie entre los años 49 y 50; Site2, 6.32963218596155 m³/ha/año.
+La comparación numérica independiente y los hashes de las entradas se
+encuentran en `validation/threepg_20261227.json`.
+El proveedor interno debe construir el archivo XLS nativo con parámetros
+forestales, meteorología, suelo y sitio regionales, y suministrar la fracción
+de área de cada sitio representativo. La salida es la variación de volumen
+en pie en m³/año, no captura neta de CO₂. Esta variante no es 3-PGmix.
