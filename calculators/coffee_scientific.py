@@ -154,3 +154,27 @@ if __name__=='__main__':
     results,evidence=evaluate(a.model,a.area,a.territory,provider=resolver,year=a.year)
     print(json.dumps(results,ensure_ascii=False,allow_nan=False))
     if a.audit:Path(a.audit).write_text(json.dumps(evidence,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+
+
+def coffee_growth_age(height_m, basal_diameter_cm=None, cultivation='unknown', *, engine=None):
+    """CR2024 original published logistic curves from DeltaX-CoffeeProbability.
+
+    Deploy with that repository's growth_logistic module installed on the
+    service path, or inject its authorized callable. Never recode the curves.
+    Return only the original study-window equivalent-age scenario envelope.
+    """
+    if engine is None:
+        from growth_logistic import estimate as engine
+    native = engine(height_m=float(height_m) if height_m is not None else None,
+                    basal_diameter_cm=float(basal_diameter_cm) if basal_diameter_cm is not None else None,
+                    cultivation=cultivation)
+    low,high=native['study_weeks']
+    admissible=[r for r in native['scenarios'] if all(
+        t is None or low-1e-9<=t<=high+1e-9 for t in (r['height_weeks'],r['diameter_weeks']))]
+    ages=[t for r in admissible for t in (r['height_weeks'],r['diameter_weeks']) if t is not None]
+    metric='Edad equivalente por tamaño (escenarios del estudio)'
+    if ages:
+        return _range(metric,ages,'semanas'), {'source':native['source'],'scenarios':admissible,
+            'chronological_age_confirmed':False,'locally_validated':False}
+    return {'metric':metric,'minimum':None,'maximum':None,'unit':'semanas'}, {
+        'source':native['source'],'scenarios':[],'chronological_age_confirmed':False,'locally_validated':False}
