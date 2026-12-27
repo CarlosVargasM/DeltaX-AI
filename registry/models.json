@@ -762,8 +762,8 @@
       "domain": "risk",
       "source_url": "https://github.com/CLIMADA-project/climada_python",
       "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "integration_status": "native_impact_calculator_executed",
+      "validation_status": "official_synthetic_fixture_reproduced_bundled_florida_demo_executed",
       "upstream": {
         "repo": "CLIMADA-project/climada_python",
         "code_license": "GPL-3.0",
@@ -771,7 +771,11 @@
         "default_branch": "main",
         "archived": false,
         "source_access": "verified"
-      }
+      },
+      "adapter": "calculators/climate_impact.py",
+      "evidence": "validation/climada_20261227.json",
+      "installed_version": "6.2.0",
+      "territorial_validation": "pending_peril_events_annual_frequencies_exposure_and_vulnerability"
     },
     {
       "id": 43,
@@ -782,8 +786,8 @@
       "domain": "insurance",
       "source_url": "https://github.com/OasisLMF/OasisLMF",
       "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "integration_status": "native_aal_calculator_executed_peril_model_pending",
+      "validation_status": "original_synthetic_two_period_case_reproduced_large_golden_fixture_unavailable",
       "upstream": {
         "repo": "OasisLMF/OasisLMF",
         "code_license": "BSD-3-Clause",
@@ -791,7 +795,11 @@
         "default_branch": "main",
         "archived": false,
         "source_access": "verified"
-      }
+      },
+      "adapter": "calculators/oasis.py",
+      "evidence": "validation/oasis_20261227.json",
+      "installed_version": "2.5.10",
+      "territorial_validation": "pending_regional_peril_vulnerability_models_and_native_loss_summary"
     },
     {
       "id": 44,
@@ -1109,10 +1117,19 @@
       "group": "complementary",
       "institution_hint": "Candidate from report",
       "domain": "forest-carbon",
-      "source_url": "https://verra.org/",
-      "source_status": "reference_pending_detailed_verification",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run"
+      "source_url": "https://github.com/cat-cfs/libcbm_py",
+      "source_status": "native_release_and_official_notebook_verified",
+      "integration_status": "native_libcbm_calculator_executed",
+      "validation_status": "official_tutorial_200_timesteps_25_values_reproduced",
+      "adapter": "calculators/cbm.py",
+      "evidence": "validation/cbm_20261227.json",
+      "upstream": {
+        "repo": "cat-cfs/libcbm_py",
+        "commit": "079db33150859ccf46101621dfd02422f6518f61",
+        "version": "2.10.4",
+        "code_license": "MPL-2.0"
+      },
+      "territorial_validation": "pending_regional_forest_inventory_yield_curves_disturbance_and_model_database"
     },
     {
       "id": 64,
