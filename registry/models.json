@@ -1138,10 +1138,19 @@
       "group": "complementary",
       "institution_hint": "Candidate from report",
       "domain": "forest-carbon",
-      "source_url": "https://verra.org/",
-      "source_status": "reference_pending_detailed_verification",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run"
+      "source_url": "https://github.com/xdsongy/3-PG2Py",
+      "source_status": "published_python_model_and_original_workbook_verified",
+      "integration_status": "native_3PG2Py_calculator_executed",
+      "validation_status": "original_50_year_2_sites_36_published_values_reproduced",
+      "adapter": "calculators/threepg.py",
+      "evidence": "validation/threepg_20261227.json",
+      "upstream": {
+        "repo": "xdsongy/3-PG2Py",
+        "commit": "5f1daba7d47d45ecff0f358cbf64774cd0bdd840",
+        "code_license": "GPL-3.0",
+        "paper_doi": "10.1016/j.envsoft.2022.105358"
+      },
+      "scope": "3-PG2Py single plot forest model; regional parameterization and input workbook required; not a mixed-species 3-PGmix simulation."
     },
     {
       "id": 65,
