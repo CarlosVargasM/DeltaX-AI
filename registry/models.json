@@ -398,10 +398,18 @@
       "group": "original",
       "institution_hint": "Agricultural research / CGIAR",
       "domain": "agriculture",
-      "source_url": "https://www.cgiar.org/",
-      "source_status": "reference_pending_detailed_verification",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run"
+      "source_url": "https://github.com/cropmodels/Rquefts",
+      "source_status": "QUEFTS_base_source_pinned_ML_variant_not_identified",
+      "integration_status": "native_QUEFTS_base_calculator_executed_ML_pending",
+      "validation_status": "published_default_12_outputs_reproduced",
+      "adapter": "calculators/quefts.py",
+      "evidence": "validation/quefts_20261227.json",
+      "upstream": {
+        "repo": "cropmodels/Rquefts",
+        "commit": "171321e4b39dab63d69a8d949c327d01c54677e3",
+        "code_license": "GPL-3.0-or-later"
+      },
+      "territorial_validation": "pending_local_NPK_supply_crop_parameters_attainable_biomass_and_fertilizer_data"
     },
     {
       "id": 18,
