@@ -18,7 +18,7 @@ FORECAST_MODELS = ('TimesFM 2.5', 'Chronos T5 small', 'Chronos 3 tiny',
 PROCESS_MODELS = ('AquaCrop-OSPy', 'RothC_Py', 'Banana-N', 'DSSAT', 'SIMPLE')
 CARBON_MODELS = ('ICBM', 'InVEST', 'Yasso')
 NUTRIENT_MODELS = ('QUEFTS',)
-NATIVE_EXPANSION = ('CBM-CFS3','CLIMADA','Oasis LMF')
+NATIVE_EXPANSION = ('CBM-CFS3','CLIMADA','Oasis LMF','3-PG')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -225,9 +225,13 @@ def evaluate(model, *inputs, mode='production', **kwargs):
         from importlib import import_module
         module=import_module({'CBM-CFS3':'calculators.cbm',
                               'CLIMADA':'calculators.climate_impact',
-                              'Oasis LMF':'calculators.oasis'}[model])
-        if mode == 'reference' and not inputs and not kwargs:
-            return module.reference()
+                              'Oasis LMF':'calculators.oasis',
+                              '3-PG':'calculators.threepg'}[model])
+        if mode == 'reference' and not inputs:
+            if model == '3-PG':
+                return module.reference(kwargs['upstream'])
+            if not kwargs:
+                return module.reference()
         if mode == 'territorial':
             return module.evaluate(*inputs,**kwargs)
         raise ValueError('Use reference or territorial mode for this model')
@@ -283,7 +287,7 @@ def main():
     if args.mode == 'reference':
         if args.model in FORECAST_MODELS:
             options['local_files_only'] = args.local_files_only
-        elif args.model not in CARBON_MODELS+NATIVE_EXPANSION:
+        elif args.model == '3-PG' or args.model not in CARBON_MODELS+NATIVE_EXPANSION:
             options['upstream'] = args.source_dir
     else:
         if args.model not in FORECAST_MODELS:
