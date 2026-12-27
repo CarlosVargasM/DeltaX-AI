@@ -34,3 +34,12 @@ La interfaz [Calculadoras inteligentes](demo.html) integra producción, pronóst
 variabilidad, ingresos, costos, vegetación, biomasa, suelo, clima y emisiones.
 Las entradas son datos sencillos; las fuentes se resuelven internamente.
 Ver [contratos y alcances](docs/quick-calculators.md).
+
+
+### Calculadoras científicas por modelo
+
+[Motor nativo y calculadoras de café](docs/scientific-calculators.md).
+[Resultados de ejecución](validation/scientific_calculators_20261226.json).
+Las variantes de predicción ejecutan inferencia con la fuente compartida; los
+modelos de procesos ejecutan sus ejemplos originales y requieren un proveedor
+de datos territoriales apropiado. No se sustituyen por las operaciones rápidas.
