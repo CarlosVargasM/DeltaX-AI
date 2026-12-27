@@ -1,0 +1,43 @@
+{
+  "result": {
+    "metric": "Pérdida anual esperada, demo Florida original",
+    "value": 76747878.57168342,
+    "unit": "USD/año"
+  },
+  "evidence": {
+    "version": "6.2.0",
+    "upstream_test": "https://github.com/CLIMADA-project/climada_python/blob/v6.2.0/climada/engine/test/test_impact_calc.py",
+    "test_metrics": {
+      "event": [
+        2,
+        4
+      ],
+      "exposure": [
+        1.2,
+        0.2,
+        1.0
+      ],
+      "aai": 2.4,
+      "expected_aai": 2.4
+    },
+    "synthetic_fixture": {
+      "expected_aggregate": 50,
+      "actual_aggregate": 49.99999999999999,
+      "event_count": 10,
+      "exposure_count": 50,
+      "matrix_cells_verified": 500
+    },
+    "demo": {
+      "exposures": 50,
+      "events": 216,
+      "aai": 76747878.57168342,
+      "currency": "USD",
+      "inputs_sha256": {
+        "demo_today.xlsx": "fb8638eee387821b02d65ba139efa37ef2da7f7a67a984a9b0b7cb02b3db8edf",
+        "tc_fl_1990_2004.h5": "a123d7c1052ceeee34c6775fb3fefbdf2e10dd00e75d01c3ab578742574d1668"
+      },
+      "scope": "Bundled tutorial data newly executed; no separate published AAI reference for this 216-event file established"
+    },
+    "scope": "Synthetic native regression verified; original Florida demo run separately"
+  }
+}
