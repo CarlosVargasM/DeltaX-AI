@@ -72,3 +72,12 @@ Los otros candidatos del catálogo y metodologías conservan su estado actual:
 no se les declara calculadora implementada por existir una referencia. Las
 pruebas de equivalencia y de transferencia territorial son resultados separados,
 sujetos a revisión del responsable del proyecto.
+
+### CR2024 — edad equivalente del café
+
+`coffee_growth_age(altura_m, diámetro_cm, cultivo)` utiliza directamente
+`growth_logistic.estimate` de DeltaX-CoffeeProbability, con ese repositorio
+en el entorno del servicio. Conserva sólo los escenarios que están dentro de
+las 24–218 semanas del estudio original. Reejecutó los 16 casos de comparación
+publicados de Comasagua, con igualdad numérica exacta, sin confundir edad
+equivalente por tamaño con edad cronológica ni medición de SV-05.
