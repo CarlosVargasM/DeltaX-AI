@@ -1,0 +1,91 @@
+{
+  "result": {
+    "metric": "Carbono acumulado de paja al primer año, aporte uniforme publicado",
+    "value": 895.6902534578279,
+    "unit": "kg C/ha"
+  },
+  "evidence": {
+    "paper": "https://doi.org/10.1046/j.1365-2389.2000.00319.x",
+    "report": "https://edepot.wur.nl/15401",
+    "source_parameters": "section 4.2.2 and Box 2",
+    "source_expected": "Table 6 and Box 2",
+    "temperature_C": 9,
+    "input": {
+      "straw": {
+        "R": 1.11,
+        "S": 0.66,
+        "annual_kg_C_ha": 2000,
+        "CE": 4.1,
+        "C1": 0.448,
+        "ce_tol": 0.005,
+        "c1_tol": 0.0005
+      },
+      "green_manure": {
+        "R": 1.39,
+        "S": 0.64,
+        "annual_kg_C_ha": 1700,
+        "CE": 1.83,
+        "C1": 0.375,
+        "ce_tol": 0.005,
+        "c1_tol": 0.0005
+      },
+      "farmyard_manure": {
+        "R": 0.7059,
+        "S": 0.6023,
+        "annual_kg_C_ha": 750,
+        "CE": 8.1,
+        "C1": 0.61,
+        "ce_tol": 0.05,
+        "c1_tol": 0.005
+      }
+    },
+    "results": {
+      "straw": {
+        "CE_years": 4.101787088915756,
+        "C1_years": 0.44784512672891397,
+        "SOC_1a_years": 3.6539419621868423,
+        "k_1a_per_year": 0.12256492614373213,
+        "MRT_1a_years": 8.158940991220426,
+        "first_year_kg_C_ha": 895.6902534578279,
+        "absolute_errors": {
+          "CE": 0.0017870889157567404,
+          "C1": 0.00015487327108604232
+        }
+      },
+      "green_manure": {
+        "CE_years": 1.8313413565641472,
+        "C1_years": 0.375390873313238,
+        "SOC_1a_years": 1.4559504832509091,
+        "k_1a_per_year": 0.2578321705522904,
+        "MRT_1a_years": 3.8784919579971198,
+        "first_year_kg_C_ha": 638.1644846325046,
+        "absolute_errors": {
+          "CE": 0.0013413565641471337,
+          "C1": 0.0003908733132380049
+        }
+      },
+      "farmyard_manure": {
+        "CE_years": 8.106752880996709,
+        "C1_years": 0.6105455967207698,
+        "SOC_1a_years": 7.496207284275939,
+        "k_1a_per_year": 0.08144726707350416,
+        "MRT_1a_years": 12.277882806031101,
+        "first_year_kg_C_ha": 457.90919754057734,
+        "absolute_errors": {
+          "CE": 0.00675288099670901,
+          "C1": 0.0005455967207698142
+        }
+      }
+    },
+    "numeric_checks": 6,
+    "scope": "Published MINIPb mono-component carbon equations, continuous input at constant conditions. The N/P extension is not implemented.",
+    "box2_arithmetic": {
+      "published_stock_kg_C_ha": 15331,
+      "recalculated_using_printed_terms_kg_C_ha": 15394.999999999998,
+      "difference_kg_C_ha": 63.99999999999818,
+      "recalculated_full_precision_kg_C_ha": 15405.155209107184,
+      "published_annual_input_kg_C_ha": 1991,
+      "recalculated_annual_input_using_printed_terms_kg_C_ha": 1991.0
+    }
+  }
+}
