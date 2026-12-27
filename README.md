@@ -62,3 +62,7 @@ en [calculadoras científicas](docs/scientific-calculators.md).
 3-PG2Py: [motor forestal publicado, dos sitios de referencia
 reproducidos](validation/threepg_20261227.json) y calculadora de variación anual
 de volumen en pie; usa entradas territoriales nativas.
+
+MINIPb: [ecuaciones publicadas de carbono orgánico y seis resultados
+reproducidos](validation/minip_20261227.json); se documenta por separado
+una discrepancia aritmética del informe de referencia. N/P sigue pendiente.
