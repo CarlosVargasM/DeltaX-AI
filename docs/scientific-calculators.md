@@ -97,3 +97,35 @@ El modelo DSSAT ejecuta su núcleo original. La fecha de siembra (1 de mayo de
 no observaciones de manejo agrícola. Salieron 3355,5 y 4412,0 t de materia seca
 de grano para las dos celdas meteorológicas. No es medición ni predicción
 calibrada del cultivo efectivamente presente en SV-05.
+
+
+## Ampliación — 27 de diciembre
+
+Tres nuevas calculadoras científicas accesibles por la misma API
+`calculators.scientific.evaluate` / `calculate`. Las entradas públicas
+son área, cultivo y ubicación; el proveedor interno suministra los parámetros
+de cada modelo y su procedencia. No hay coeficientes preasignados a un país.
+
+| Modelo | Prueba original ejecutada | Alcance |
+|---|---|---|
+| ICBM (1997) | Equilibrio +N +paja: joven 0,35625; antiguo 5,88843 kg C/m². Valores publicados redondeados: 0,356 y 5,89. Ocho tratamientos de la tabla 1 ejecutados. | Ecuaciones originales, no ajuste a parcelas locales. |
+| Yasso20 | 25 valores de cinco pools × cinco filas: error absoluto máximo 3,75e-12 con parámetros históricos del paquete oficial. | Solución matricial. El archivo de parámetros más reciente no reproduce el resultado antiguo (diferencia máxima 8,61918); ambas ejecuciones quedan registradas. |
+| InVEST Carbon | Prueba oficial: 0,86 t C inicial, 0,28 t C final, −0,58 t C. | Agregación matemática exacta de los cuatro pools; no ejecución GIS nativa. La instalación de natcap.invest falló al no existir gdal-config. |
+
+Las pruebas de referencia son reproducibles:
+
+```sh
+python -m calculators.scientific ICBM reference
+python -m calculators.scientific Yasso reference
+python -m calculators.scientific InVEST reference
+python -m unittest discover -s tests -p 'test_*carbon*.py' -v
+python -m unittest discover -s tests -p 'test_yasso_calculator.py' -v
+```
+
+El cálculo territorial no usa los parámetros de los experimentos como
+sustituto de datos locales. ICBM requiere partición joven/antiguo, aportes y
+factores de ambiente/humificación; Yasso requiere composición AWENH inicial y
+de aportes; InVEST requiere superficies comparables por cobertura y los
+cuatro pools de carbono. La disponibilidad de suelo agregado o biomasa
+satélite por sí sola no acredita estas entradas. Se conserva la evidencia
+en [carbon_calculators_20261227.json](../validation/carbon_calculators_20261227.json).
