@@ -153,3 +153,35 @@ alcanzable, longitud de temporada y aplicaciones de fertilizantes. SoilGrids
 no contiene por sí mismo las mediciones de P-Olsen y K intercambiable
 necesarias para inferir el suministro con las ecuaciones originales.
 [Resultados](../validation/quefts_20261227.json).
+
+### CBM-CFS3, CLIMADA y Oasis LMF — ampliación adicional
+
+Entornos separados, dependencias fijadas en `requirements/cbm-cfs3.txt`,
+`requirements/climada.txt` y `requirements/oasis.txt`. No se distribuyen
+los datos originales ni se copian maestros. CLIMADA requiere GDAL nativo;
+se ejecutó con Python 3.13 y las bibliotecas GDAL 3.10.3 ya instaladas en el
+sistema, pyproj compatible y wrapt < 2.
+
+| Motor | Ejecución numérica real | Alcance de la regresión |
+|---|---|---|
+| CBM-CFS3 / libcbm 2.10.4 | Tutorial 2, 200 pasos, 40.401 filas, −11.361,88447 t CO₂/año de cambio ecosistémico en el año 1 | 25 valores originales de la tabla de pools iniciales, máximo error 0,00000120 t C. La variación anual es el resultado nuevo calculado, no un valor independiente de la tabla publicada. |
+| CLIMADA 6.2.0 | Fixture oficial: 50 unidades/año; demo Florida de 216 eventos: 76.747.878,57 USD/año | 500 celdas de matriz y métricas originales verificadas; la demo de Florida se ejecutó con los archivos originales de la distribución, sin comparar su AAI con un valor publicado independiente. |
+| Oasis LMF 2.5.10 | 500 unidades monetarias/año, media analítica y muestreada, desviación 0 | Caso sintético original de dos períodos ejecutado con aalpy. No se obtuvo la pareja de binarios grandes de la prueba golden; no se afirma que un modelo regional de peligros haya sido ejecutado. |
+
+```sh
+python -m calculators.scientific CBM-CFS3 reference
+python -m calculators.scientific CLIMADA reference
+python -m calculators.scientific "Oasis LMF" reference
+```
+
+Las consultas territoriales resuelven internamente inventario, curvas de
+crecimiento y base de parámetros regionales (CBM-CFS3); exposición, eventos
+de peligro y vulnerabilidad (CLIMADA); y archivos nativos de pérdidas y
+ocurrencias con cobertura y moneda documentadas (Oasis). No se aplica la
+base canadiense del tutorial a cafetales tropicales ni se deduce una pérdida
+por clima de la superficie únicamente. Las pruebas de transferencia a las
+zonas de DeltaX siguen pendientes para estos motores.
+
+Evidencia: [CBM-CFS3](../validation/cbm_20261227.json),
+[CLIMADA](../validation/climada_20261227.json) y
+[Oasis](../validation/oasis_20261227.json).
