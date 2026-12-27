@@ -43,3 +43,10 @@ Ver [contratos y alcances](docs/quick-calculators.md).
 Las variantes de predicción ejecutan inferencia con la fuente compartida; los
 modelos de procesos ejecutan sus ejemplos originales y requieren un proveedor
 de datos territoriales apropiado. No se sustituyen por las operaciones rápidas.
+
+
+Ampliación de 27-12-2026: ICBM, Yasso20 e InVEST Carbon (agregación
+numérica), con [regresiones de los datos originales](validation/carbon_calculators_20261227.json)
+y proveedores internos de entradas por territorio. Los alcances y las
+diferencias de versiones se documentan; no se infieren parámetros territoriales
+ausentes.
