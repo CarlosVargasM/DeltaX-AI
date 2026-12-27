@@ -1,0 +1,126 @@
+{
+  "result": {
+    "metric": "Variación de carbono ecosistémico, primer año del tutorial",
+    "value": -11361.884466832349,
+    "unit": "t CO₂/año"
+  },
+  "evidence": {
+    "upstream": "https://github.com/cat-cfs/libcbm_py/blob/079db33150859ccf46101621dfd02422f6518f61/examples/cbm3_tutorial2.ipynb",
+    "libcbm_version": "2.10.4",
+    "input_sha256": {
+      "age_classes.csv": "63c06fd704a11762893307ca79fed0550992561d01f9b22d6aad9b38ae449c7e",
+      "classifiers.csv": "e17cd24b747b9fb39fb89736dd9f6089575ae3e517a9706dcd99dc1ac5f8d601",
+      "disturbance_events.csv": "fb4bee40cefb5e7ed01273723c66470aa3441a3cb9cd761f15b2a75b4542cd6c",
+      "disturbance_types.csv": "2273b6e28c9a79030d84913e8313ef0885cefae3905a870298fcfb5edbf028e9",
+      "growth_and_yield.csv": "02b6689e8239a9eec580c2b65a0e9fb1b9b1ee052a8f787cdfafccfe72d93c02",
+      "inventory.csv": "80cf08c56d72d63f607d3cfc5eeca6590e93460f86c56a1ef24edfcccc1c05f7",
+      "sit_config.json": "964923c131d219d3355ff864176a236d1c1b63a8cbe8a9e9737f6d0e10f6d1c7",
+      "transition_rules.csv": "6e3f3deec53b2352892174e2cea4bc548231a3af771c3e6ea30e35b8a37329d7"
+    },
+    "timesteps": 200,
+    "rows": 40401,
+    "published_columns": [
+      "SoftwoodMerch",
+      "SoftwoodFoliage",
+      "BelowGroundSlowSoil",
+      "SoftwoodStemSnag",
+      "SoftwoodBranchSnag"
+    ],
+    "expected": [
+      [
+        0.0,
+        0.0,
+        10529.242115,
+        5568.605479,
+        1544.809522
+      ],
+      [
+        0.003124,
+        0.376897,
+        5273.531854,
+        2666.157167,
+        666.417417
+      ],
+      [
+        0.030782,
+        1.867345,
+        5278.708266,
+        2553.02491,
+        574.973378
+      ],
+      [
+        0.117354,
+        4.744316,
+        5281.125622,
+        2444.693447,
+        496.077048
+      ],
+      [
+        0.303283,
+        9.168135,
+        5281.488695,
+        2340.959458,
+        428.006664
+      ]
+    ],
+    "actual": [
+      [
+        0.0,
+        0.0,
+        10529.24211380491,
+        5568.60547879597,
+        1544.8095219569109
+      ],
+      [
+        0.00312410814562873,
+        0.37689683894929227,
+        5273.531853995787,
+        2666.157166823064,
+        666.4174174432736
+      ],
+      [
+        0.030782367936332728,
+        1.8673453275362173,
+        5278.70826505927,
+        2553.02491014717,
+        574.9733775710764
+      ],
+      [
+        0.11735400583690789,
+        4.744316012307765,
+        5281.125621077339,
+        2444.693447035694,
+        496.07704760152404
+      ],
+      [
+        0.303282550141864,
+        9.16813493876,
+        5281.488694135498,
+        2340.9594580987873,
+        428.0066638852746
+      ]
+    ],
+    "max_abs_error_t_C": 1.1950887710554525e-06,
+    "first_two_years": {
+      "0": {
+        "biomass": 761594.3669456824,
+        "dom": 1906843.87214132,
+        "total": 2668438.2390870024,
+        "area_ha": 20200.0
+      },
+      "1": {
+        "biomass": 756338.1322728493,
+        "dom": 1909001.4110504715,
+        "total": 2665339.543323321,
+        "area_ha": 20200.0
+      }
+    },
+    "last_year": {
+      "biomass": 852145.5982000951,
+      "dom": 1752571.242683068,
+      "total": 2604716.840883163,
+      "area_ha": 20200.0
+    },
+    "scope": "Canadian reference: simulated ecosystem stock change, not gross photosynthesis or credits"
+  }
+}
