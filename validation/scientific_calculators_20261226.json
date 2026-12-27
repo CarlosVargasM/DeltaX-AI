@@ -1,0 +1,913 @@
+{
+  "date_chile": "2026-12-26",
+  "scope": "Fresh native inference for forecast models; fresh native fixture runs for five process models; recalculation using preserved native daily outputs for coffee models. No new R coffee simulation.",
+  "software_test_count": 10,
+  "forecast_models": [
+    {
+      "model": "TimesFM 2.5",
+      "production": {
+        "result": {
+          "metric": "Producción pronosticada, referencia nacional · 2027",
+          "value": 132.9977661371231,
+          "unit": "t"
+        },
+        "audit": {
+          "model": "TimesFM 2.5",
+          "native": {
+            "point": [
+              0.25681278109550476,
+              0.2676091492176056,
+              0.2659955322742462
+            ],
+            "quantiles": [
+              [
+                0.17301052808761597,
+                0.2041601538658142,
+                0.22159212827682495,
+                0.23933255672454834,
+                0.25681278109550476,
+                0.27480778098106384,
+                0.2920878529548645,
+                0.31878462433815,
+                0.37031298875808716
+              ],
+              [
+                0.1705857515335083,
+                0.19854658842086792,
+                0.22396445274353027,
+                0.2487313151359558,
+                0.2676091492176056,
+                0.28760942816734314,
+                0.3092508316040039,
+                0.3441309332847595,
+                0.40332579612731934
+              ],
+              [
+                0.16473346948623657,
+                0.19648528099060059,
+                0.22404426336288452,
+                0.243427574634552,
+                0.2659955322742462,
+                0.28806906938552856,
+                0.3133388161659241,
+                0.34888458251953125,
+                0.41331180930137634
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9
+            ],
+            "model_id": "google/timesfm-2.5-200m-pytorch",
+            "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+          },
+          "crop": "Coffee, green",
+          "country": "222",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/data/faostat-crops/222.json",
+          "source_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "history": [
+            1961,
+            2024
+          ],
+          "area_ha": 500.0,
+          "target_year": 2027,
+          "scope": "National yield reference, not a farm-specific yield measurement"
+        }
+      },
+      "territorial_ndvi": {
+        "result": {
+          "metric": "ndvi_mean pronosticado · 2027-01",
+          "value": 0.34180697798728943,
+          "unit": "1"
+        },
+        "audit": {
+          "model": "TimesFM 2.5",
+          "native": {
+            "point": [
+              0.4704669415950775,
+              0.34180697798728943
+            ],
+            "quantiles": [
+              [
+                0.3864402174949646,
+                0.41712677478790283,
+                0.43458646535873413,
+                0.45184269547462463,
+                0.4704669415950775,
+                0.48656004667282104,
+                0.5078797340393066,
+                0.53211909532547,
+                0.5707104206085205
+              ],
+              [
+                0.26790815591812134,
+                0.2924562394618988,
+                0.30968162417411804,
+                0.32476115226745605,
+                0.34180697798728943,
+                0.3573712110519409,
+                0.377140611410141,
+                0.3958517014980316,
+                0.43106305599212646
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9
+            ],
+            "model_id": "google/timesfm-2.5-200m-pytorch",
+            "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+          },
+          "history": [
+            "2023-01",
+            "2026-11"
+          ],
+          "scope": "A stock forecast is not gross capture or certified removal",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+          "unit": "1",
+          "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+          "interpretation": "Exploratory estimate of stored stock from a linear NDVI model without local calibration. Not a CO2 flux, a removal, a measured biomass or a credit."
+        }
+      },
+      "prior_heldout_reproduction": {
+        "period": [
+          "2026-06",
+          "2026-11"
+        ],
+        "train_months": 41,
+        "source_geometry_matches": true,
+        "mae_expected": 0.12528979135831197,
+        "mae_actual": 0.1252897615559896,
+        "mae_abs_difference": 2.9802322387695312e-08,
+        "same_train_length": true
+      }
+    },
+    {
+      "model": "Chronos T5 small",
+      "production": {
+        "result": {
+          "metric": "Producción pronosticada, referencia nacional · 2027",
+          "value": 135.38533449172974,
+          "unit": "t"
+        },
+        "audit": {
+          "model": "Chronos T5 small",
+          "native": {
+            "point": [
+              0.2899160385131836,
+              0.289916068315506,
+              0.2707706689834595
+            ],
+            "quantiles": [
+              [
+                0.23740296065807343,
+                0.2899160385131836,
+                0.3462582230567932
+              ],
+              [
+                0.224274680018425,
+                0.289916068315506,
+                0.34461718797683716
+              ],
+              [
+                0.228650763630867,
+                0.2707706689834595,
+                0.41025856137275696
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "amazon/chronos-t5-small",
+            "revision": "9f3b5a35068afff053d560264a07c79f8f777a53"
+          },
+          "crop": "Coffee, green",
+          "country": "222",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/data/faostat-crops/222.json",
+          "source_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "history": [
+            1961,
+            2024
+          ],
+          "area_ha": 500.0,
+          "target_year": 2027,
+          "scope": "National yield reference, not a farm-specific yield measurement"
+        }
+      },
+      "territorial_ndvi": {
+        "result": {
+          "metric": "ndvi_mean pronosticado · 2027-01",
+          "value": 0.38649702072143555,
+          "unit": "1"
+        },
+        "audit": {
+          "model": "Chronos T5 small",
+          "native": {
+            "point": [
+              0.48166459798812866,
+              0.38649702072143555
+            ],
+            "quantiles": [
+              [
+                0.456027626991272,
+                0.48166459798812866,
+                0.559352457523346
+              ],
+              [
+                0.35697561502456665,
+                0.38649702072143555,
+                0.4373825192451477
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "amazon/chronos-t5-small",
+            "revision": "9f3b5a35068afff053d560264a07c79f8f777a53"
+          },
+          "history": [
+            "2023-01",
+            "2026-11"
+          ],
+          "scope": "A stock forecast is not gross capture or certified removal",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+          "unit": "1",
+          "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+          "interpretation": "Exploratory estimate of stored stock from a linear NDVI model without local calibration. Not a CO2 flux, a removal, a measured biomass or a credit."
+        }
+      },
+      "prior_heldout_reproduction": {
+        "period": [
+          "2026-06",
+          "2026-11"
+        ],
+        "train_months": 41,
+        "source_geometry_matches": true,
+        "mae_expected": 0.13421981766382854,
+        "mae_actual": 0.13421981766382854,
+        "mae_abs_difference": 0.0,
+        "same_train_length": true
+      }
+    },
+    {
+      "model": "Chronos 3 tiny",
+      "production": {
+        "result": {
+          "metric": "Producción pronosticada, referencia nacional · 2027",
+          "value": 134.67265665531158,
+          "unit": "t"
+        },
+        "audit": {
+          "model": "Chronos 3 tiny",
+          "native": {
+            "point": [
+              0.26196178793907166,
+              0.2667161226272583,
+              0.26934531331062317
+            ],
+            "quantiles": [
+              [
+                0.1853054165840149,
+                0.26196178793907166,
+                0.37699341773986816
+              ],
+              [
+                0.15745408833026886,
+                0.2667161226272583,
+                0.43769949674606323
+              ],
+              [
+                0.13929134607315063,
+                0.26934531331062317,
+                0.48407435417175293
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "amazon/chronos-3-tiny",
+            "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235"
+          },
+          "crop": "Coffee, green",
+          "country": "222",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/data/faostat-crops/222.json",
+          "source_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "history": [
+            1961,
+            2024
+          ],
+          "area_ha": 500.0,
+          "target_year": 2027,
+          "scope": "National yield reference, not a farm-specific yield measurement"
+        }
+      },
+      "territorial_ndvi": {
+        "result": {
+          "metric": "ndvi_mean pronosticado · 2027-01",
+          "value": 0.35707345604896545,
+          "unit": "1"
+        },
+        "audit": {
+          "model": "Chronos 3 tiny",
+          "native": {
+            "point": [
+              0.4839681386947632,
+              0.35707345604896545
+            ],
+            "quantiles": [
+              [
+                0.3869708180427551,
+                0.4839681386947632,
+                0.5833975672721863
+              ],
+              [
+                0.29524970054626465,
+                0.35707345604896545,
+                0.457670658826828
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "amazon/chronos-3-tiny",
+            "revision": "54f1ce6f9b179e4d276c025ba91ccb17c93df235"
+          },
+          "history": [
+            "2023-01",
+            "2026-11"
+          ],
+          "scope": "A stock forecast is not gross capture or certified removal",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+          "unit": "1",
+          "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+          "interpretation": "Exploratory estimate of stored stock from a linear NDVI model without local calibration. Not a CO2 flux, a removal, a measured biomass or a credit."
+        }
+      },
+      "prior_heldout_reproduction": {
+        "period": [
+          "2026-06",
+          "2026-11"
+        ],
+        "train_months": 41,
+        "source_geometry_matches": true,
+        "mae_expected": 0.12843451578934986,
+        "mae_actual": 0.12843453069051106,
+        "mae_abs_difference": 1.4901161193847656e-08,
+        "same_train_length": true
+      }
+    },
+    {
+      "model": "Moirai 2.0 small",
+      "production": {
+        "result": {
+          "metric": "Producción pronosticada, referencia nacional · 2027",
+          "value": 126.91043317317963,
+          "unit": "t"
+        },
+        "audit": {
+          "model": "Moirai 2.0 small",
+          "native": {
+            "point": [
+              0.25802895426750183,
+              0.2560095191001892,
+              0.25382086634635925
+            ],
+            "quantiles": [
+              [
+                0.1906719207763672,
+                0.25802895426750183,
+                0.3545422852039337
+              ],
+              [
+                0.1747722029685974,
+                0.2560095191001892,
+                0.38751867413520813
+              ],
+              [
+                0.15929603576660156,
+                0.25382086634635925,
+                0.41475579142570496
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "Salesforce/moirai-2.0-R-small",
+            "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389"
+          },
+          "crop": "Coffee, green",
+          "country": "222",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/data/faostat-crops/222.json",
+          "source_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "history": [
+            1961,
+            2024
+          ],
+          "area_ha": 500.0,
+          "target_year": 2027,
+          "scope": "National yield reference, not a farm-specific yield measurement"
+        }
+      },
+      "territorial_ndvi": {
+        "result": {
+          "metric": "ndvi_mean pronosticado · 2027-01",
+          "value": 0.456940621137619,
+          "unit": "1"
+        },
+        "audit": {
+          "model": "Moirai 2.0 small",
+          "native": {
+            "point": [
+              0.5313982963562012,
+              0.456940621137619
+            ],
+            "quantiles": [
+              [
+                0.36432647705078125,
+                0.5313982963562012,
+                0.6981610059738159
+              ],
+              [
+                0.23769190907478333,
+                0.456940621137619,
+                0.6749346256256104
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "Salesforce/moirai-2.0-R-small",
+            "revision": "30f43ff08c8494f4943ae1521e9d4e94a0fbb389"
+          },
+          "history": [
+            "2023-01",
+            "2026-11"
+          ],
+          "scope": "A stock forecast is not gross capture or certified removal",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+          "unit": "1",
+          "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+          "interpretation": "Exploratory estimate of stored stock from a linear NDVI model without local calibration. Not a CO2 flux, a removal, a measured biomass or a credit."
+        }
+      },
+      "prior_heldout_reproduction": {
+        "period": [
+          "2026-06",
+          "2026-11"
+        ],
+        "train_months": 41,
+        "source_geometry_matches": true,
+        "mae_expected": 0.14403012076536814,
+        "mae_actual": 0.14403013566652934,
+        "mae_abs_difference": 1.4901161193847656e-08,
+        "same_train_length": true
+      }
+    },
+    {
+      "model": "Lag-Llama",
+      "production": {
+        "result": {
+          "metric": "Producción pronosticada, referencia nacional · 2027",
+          "value": 199.13625717163086,
+          "unit": "t"
+        },
+        "audit": {
+          "model": "Lag-Llama",
+          "native": {
+            "point": [
+              0.3041595220565796,
+              0.36256489157676697,
+              0.3982725143432617
+            ],
+            "quantiles": [
+              [
+                0.23731529712677002,
+                0.3041595220565796,
+                0.38016510009765625
+              ],
+              [
+                0.242545485496521,
+                0.36256489157676697,
+                0.5067628622055054
+              ],
+              [
+                0.3042963147163391,
+                0.3982725143432617,
+                0.5070581436157227
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "time-series-foundation-models/Lag-Llama",
+            "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+            "context_length": 32,
+            "samples": 100,
+            "seed": 0,
+            "weight_format": "restricted_weights_only_checkpoint",
+            "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9"
+          },
+          "crop": "Coffee, green",
+          "country": "222",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/data/faostat-crops/222.json",
+          "source_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "history": [
+            1961,
+            2024
+          ],
+          "area_ha": 500.0,
+          "target_year": 2027,
+          "scope": "National yield reference, not a farm-specific yield measurement"
+        }
+      },
+      "territorial_ndvi": {
+        "result": {
+          "metric": "ndvi_mean pronosticado · 2027-01",
+          "value": 0.5843484997749329,
+          "unit": "1"
+        },
+        "audit": {
+          "model": "Lag-Llama",
+          "native": {
+            "point": [
+              0.6411905884742737,
+              0.5843484997749329
+            ],
+            "quantiles": [
+              [
+                0.5397856831550598,
+                0.6411905884742737,
+                0.7602638006210327
+              ],
+              [
+                0.4540201425552368,
+                0.5843484997749329,
+                0.7927379012107849
+              ]
+            ],
+            "levels": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "model_id": "time-series-foundation-models/Lag-Llama",
+            "revision": "72dcfc29da106acfe38250a60f4ae29d1e56a3d9",
+            "context_length": 32,
+            "samples": 100,
+            "seed": 0,
+            "weight_format": "restricted_weights_only_checkpoint",
+            "source_commit": "df7531a83a19b3c6a0222d703ca9bf59ef7a6ab9"
+          },
+          "history": [
+            "2023-01",
+            "2026-11"
+          ],
+          "scope": "A stock forecast is not gross capture or certified removal",
+          "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/site/territorial-stock/SV-05.json",
+          "unit": "1",
+          "geometry_sha256": "aa0e434af7b8e8dc2a372fc91d3f8cf41f967f2a34638a795cd6792c6e996628",
+          "interpretation": "Exploratory estimate of stored stock from a linear NDVI model without local calibration. Not a CO2 flux, a removal, a measured biomass or a credit."
+        }
+      },
+      "prior_heldout_reproduction": {
+        "period": [
+          "2026-06",
+          "2026-11"
+        ],
+        "train_months": 41,
+        "source_geometry_matches": true,
+        "mae_expected": 0.21423314261436463,
+        "mae_actual": 0.21423317241668702,
+        "mae_abs_difference": 2.9802322387695312e-08,
+        "same_train_length": true
+      }
+    }
+  ],
+  "process_reference_results": {
+    "RothC_Py": {
+      "model": "RothC_Py",
+      "native": {
+        "source": "https://github.com/Rothamsted-Models/RothC_Py/tree/bd90ce3cf616d5316042b73a3b1f09c5b6e3b361",
+        "source_sha256": "17258d228a233b7cd515724e53da0e9319a60a457f3e0c444ab448421a7a75f9",
+        "input_sha256": "970430c588bf76677049e6f0688783ebd09f194cd6db66e785ea70f2076523df",
+        "fixture": "upstream example; not DeltaX territory",
+        "status": "executed",
+        "outputs": {
+          "year": {
+            "rows": 70,
+            "max_abs_delta": 4.218847493575595e-12,
+            "max_abs_diff_soc_t_C_ha": 4.050093593832571e-13,
+            "matches": true,
+            "final_soc_t_C_ha": 38.19152379985418
+          },
+          "month": {
+            "rows": 828,
+            "max_abs_delta": 4.440892098500626e-12,
+            "max_abs_diff_soc_t_C_ha": 4.050093593832571e-13,
+            "matches": true,
+            "final_soc_t_C_ha": 38.19152379985418
+          }
+        }
+      }
+    },
+    "AquaCrop-OSPy": {
+      "model": "AquaCrop-OSPy",
+      "native": {
+        "implementation": "AquaCrop-OSPy",
+        "version": "3.1.2",
+        "fixture": "tunis_climate.txt",
+        "location": "Tunisia reference fixture (not a DeltaX pilot)",
+        "crop": "Wheat",
+        "seasons": 6,
+        "dry_yield_t_ha": [
+          8.94165837632892,
+          8.312149262653195,
+          9.136377755098856,
+          8.817964804875013,
+          8.690620297035677,
+          8.936414399197995
+        ],
+        "status": "executed"
+      }
+    },
+    "Banana-N": {
+      "model": "Banana-N",
+      "native": {
+        "status": "executed",
+        "fixture": "seeded upstream synthetic inputs",
+        "adapter_result": {
+          "outputs": {
+            "Avg_SMN_kg_ha": 0.0,
+            "Avg_Biomass_g_mat": 9816.035482451069,
+            "Avg_Fruit_g_mat": 0.638370440607859,
+            "Yield_kg_ha": 0.8298815727902167
+          },
+          "weeks": 52,
+          "planting_date": "2000-01-01",
+          "upstream_commit": "5b6f0cb212cba5e3e584f321331991fe23a20566",
+          "density_note": "Pinned upstream reads plantingDensity fallback 1300 plants/ha; verify density before territorial use."
+        }
+      }
+    },
+    "DSSAT": {
+      "model": "DSSAT",
+      "native": {
+        "status": "executed",
+        "implementation": "DSSATTools packaged DSSAT executable",
+        "version": "2.1.6",
+        "fixture": "Synthetic daily weather and default silty loam soil; no territorial yield claim.",
+        "crop": "maize",
+        "tables": {
+          "PlantGro": 109,
+          "Weather": 110,
+          "SoilWat": 111,
+          "SoilOrg": 111
+        },
+        "final_GWAD_kg_ha": 9460.0,
+        "GWAD_note": "simulated maize grain dry weight, not observed yield"
+      }
+    },
+    "SIMPLE": {
+      "model": "SIMPLE",
+      "native": {
+        "status": "reference_executed",
+        "source": "https://github.com/ataraxno/SIMPLE_crop_model/tree/0a3eb21e73cd43d85a2dcc671ec57a5a15ba0598",
+        "license": "Apache-2.0",
+        "days": 139,
+        "yield": 2810.2580885752222,
+        "reference_yield": 2810.2580885752222,
+        "final_biomass": 4132.732483198856,
+        "max_abs_errors": {
+          "cum_temp": 0.0,
+          "biomass": 2.842170943040401e-14,
+          "solar": 2.7755575615628914e-17,
+          "yield": 0.0
+        },
+        "limitations": [
+          "Independent implementation, not original model validation",
+          "ARID hardcoded to zero: water stress absent",
+          "fCO2 undefined at CO2 <350 or exactly 700",
+          "Reference units not inferred"
+        ]
+      }
+    }
+  },
+  "coffee_native_outputs": {
+    "DynACof": {
+      "model": "DynACof",
+      "territory": "SV-05",
+      "area_ha": 500.0,
+      "year": 2025,
+      "artifact_id": 17312600518,
+      "artifact_sha256": "15f57ccb25905451394af95ad6ad45cc1a184ad51e6ff71fc7a17e55185189c6",
+      "run": 50494215181,
+      "native_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
+      "scope": "Regional reference weather and soil, shade and full sun model scenarios; no named full-sun pilot or observed/cooperative-wide estimates",
+      "scenarios": [
+        {
+          "weather": "sv05-weather-13.500,-88.125.csv",
+          "scenario": "full_sun",
+          "days": 365,
+          "gpp_t_co2": 23567.307630455223,
+          "npp_t_co2": 12307.10726661745
+        },
+        {
+          "weather": "sv05-weather-13.500,-88.125.csv",
+          "scenario": "shade",
+          "days": 365,
+          "gpp_t_co2": 23756.883145458,
+          "npp_t_co2": 12432.74826400777
+        },
+        {
+          "weather": "sv05-weather-14.000,-88.125.csv",
+          "scenario": "full_sun",
+          "days": 365,
+          "gpp_t_co2": 21325.84215855499,
+          "npp_t_co2": 12199.890462308931
+        },
+        {
+          "weather": "sv05-weather-14.000,-88.125.csv",
+          "scenario": "shade",
+          "days": 365,
+          "gpp_t_co2": 21263.45544055286,
+          "npp_t_co2": 12196.899550337968
+        }
+      ],
+      "new_native_run": false,
+      "units_source": "https://github.com/VEZY/DynACof/blob/dbe67964825edffda1b42b4de2f05d38f37eedbe/man/DynACof.Rd"
+    },
+    "CAF2021": {
+      "model": "CAF2021",
+      "territory": "SV-05",
+      "area_ha": 500.0,
+      "year": 2025,
+      "artifact_id": 17312521300,
+      "artifact_sha256": "23ae83dee3b5721a6c44b2a87985be4f5381d6e2c35fba87d7e9dfeadae59b6a",
+      "run": 50494215181,
+      "native_revision": "e752e2024c420cb1f4518fcfc29010fa65670afd",
+      "scope": "Regional reference weather and soil, shade and full sun model scenarios; no named full-sun pilot or observed/cooperative-wide estimates",
+      "scenarios": [
+        {
+          "weather": "sv05-weather-13.500,-88.125.csv",
+          "scenario": "full_sun",
+          "days": 365,
+          "system_stock_change_t_co2": -6663.2162684372925,
+          "pool_changes_kg_C_m2": {
+            "C_f": 0.32524867270512203,
+            "CT_f": 0.0,
+            "Csoil_f": -0.6886968328017016
+          }
+        },
+        {
+          "weather": "sv05-weather-13.500,-88.125.csv",
+          "scenario": "shade",
+          "days": 365,
+          "system_stock_change_t_co2": -5388.630802637378,
+          "pool_changes_kg_C_m2": {
+            "C_f": 0.32734889814005796,
+            "CT_f": 0.0540063548319477,
+            "Csoil_f": -0.675280569479499
+          }
+        },
+        {
+          "weather": "sv05-weather-14.000,-88.125.csv",
+          "scenario": "full_sun",
+          "days": 365,
+          "system_stock_change_t_co2": -5487.026757916802,
+          "pool_changes_kg_C_m2": {
+            "C_f": 0.386218083254356,
+            "CT_f": 0.0,
+            "Csoil_f": -0.6855104518679997
+          }
+        },
+        {
+          "weather": "sv05-weather-14.000,-88.125.csv",
+          "scenario": "shade",
+          "days": 365,
+          "system_stock_change_t_co2": -4331.456155686413,
+          "pool_changes_kg_C_m2": {
+            "C_f": 0.382277098470183,
+            "CT_f": 0.0547149798221961,
+            "Csoil_f": -0.6732533231480016
+          }
+        }
+      ],
+      "new_native_run": false
+    }
+  },
+  "dynacof_original_output_comparison": {
+    "source_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
+    "checks": {
+      "GPP": {
+        "actual": {
+          "rows": 731,
+          "min": 0.0421237268119774,
+          "max": 6.88749066457849,
+          "mean": 4.216655236730553,
+          "sum": 3082.3749780500343
+        },
+        "expected": {
+          "rows": 731.0,
+          "min": 0.0421237268119774,
+          "max": 6.88749066457849,
+          "mean": 4.21665523673055,
+          "sum": 3082.37497805003
+        },
+        "max_absolute_difference": 4.092726157978177e-12
+      },
+      "NPP": {
+        "actual": {
+          "rows": 731,
+          "min": 0.0331327275781854,
+          "max": 3.39064615419928,
+          "mean": 2.37944389994527,
+          "sum": 1739.3734908599924
+        },
+        "expected": {
+          "rows": 731.0,
+          "min": 0.0331327275781854,
+          "max": 3.39064615419928,
+          "mean": 2.37944389994527,
+          "sum": 1739.37349085999
+        },
+        "max_absolute_difference": 2.5011104298755527e-12
+      },
+      "LAI": {
+        "actual": {
+          "rows": 731,
+          "min": 0.0236933045356371,
+          "max": 4.5732037131202,
+          "mean": 2.7981835176430767,
+          "sum": 2045.472151397089
+        },
+        "expected": {
+          "rows": 731.0,
+          "min": 0.0236933045356371,
+          "max": 4.5732037131202,
+          "mean": 2.79818351764308,
+          "sum": 2045.47215139709
+        },
+        "max_absolute_difference": 1.1368683772161603e-12
+      },
+      "W_tot": {
+        "actual": {
+          "rows": 731,
+          "min": 332.0,
+          "max": 425.0,
+          "mean": 340.1240965636027,
+          "sum": 248630.71458799357
+        },
+        "expected": {
+          "rows": 731.0,
+          "min": 332.0,
+          "max": 425.0,
+          "mean": 340.124096563603,
+          "sum": 248630.714587994
+        },
+        "max_absolute_difference": 4.3655745685100555e-10
+      }
+    },
+    "scope": "Numeric re-aggregation of previously executed original example, not new native R execution"
+  },
+  "caf2021_original_artifact": {
+    "artifact_id": 17040645630,
+    "sha256": "aa2f014953854be4e2d1e158637435e35f54331befe3a02f213835b7d303ec03",
+    "status": "retrieved_original_RDS_not_decoded"
+  },
+  "limitations": [
+    "Forecast reference comparisons use previous DeltaX holdout, not reproduction of proprietary upstream training data.",
+    "National yield reference is not a field yield.",
+    "AquaCrop-OSPy and SIMPLE are independent implementations; Banana-N and DSSAT reference fixtures are synthetic.",
+    "Territorial process-model provider is an interface, not connected to actual management and weather inputs yet.",
+    "Coffee simulations use regional reference weather and soil with model scenario parameters. The 500 ha is a hypothetical scale, not a mapped parcel or observed farm.",
+    "GPP, NPP and net system stock change are distinct metrics."
+  ]
+}
