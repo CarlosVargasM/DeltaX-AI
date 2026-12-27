@@ -129,3 +129,27 @@ de aportes; InVEST requiere superficies comparables por cobertura y los
 cuatro pools de carbono. La disponibilidad de suelo agregado o biomasa
 satélite por sí sola no acredita estas entradas. Se conserva la evidencia
 en [carbon_calculators_20261227.json](../validation/carbon_calculators_20261227.json).
+
+### QUEFTS (base de QUEFTS + ML)
+
+Se compila el C++ original separado del paquete Rquefts, con los tres blobs
+verificados de la revisión `171321e4b39dab63d69a8d949c327d01c54677e3`.
+El adaptador no redistribuye el motor. Se reproducen las doce salidas del
+ejemplo de Regional Agronomy (rendimiento de órgano cosechado 3756,94929 kg/ha;
+error absoluto máximo 0,00000425). No se afirma que la variante ML esté
+identificada o integrada.
+
+```sh
+git clone https://github.com/cropmodels/Rquefts /ruta/Rquefts
+git -C /ruta/Rquefts checkout 171321e4b39dab63d69a8d949c327d01c54677e3
+python -m calculators.scientific QUEFTS reference --source-dir /ruta/Rquefts
+DELTAX_QUEFTS_SOURCE=/ruta/Rquefts python -m unittest discover -s tests -p test_quefts_calculator.py -v
+```
+
+El servicio compila una vez `calculators.quefts.build`; después usa el
+ejecutable para consultas rápidas. El proveedor interno aporta suministro
+N/P/K, recuperación de fertilizante, parámetros del cultivo, biomasa
+alcanzable, longitud de temporada y aplicaciones de fertilizantes. SoilGrids
+no contiene por sí mismo las mediciones de P-Olsen y K intercambiable
+necesarias para inferir el suministro con las ecuaciones originales.
+[Resultados](../validation/quefts_20261227.json).
