@@ -1,0 +1,36 @@
+{
+  "result": {
+    "metric": "Pérdida anual media Oasis AAL, caso original de prueba",
+    "value": 500.0,
+    "unit": "unidades monetarias/año"
+  },
+  "evidence": {
+    "source": "https://github.com/OasisLMF/OasisLMF/blob/2.5.10/tests/pytools/aalpy/test_aalpy.py",
+    "version": "2.5.10",
+    "input_sha256": {
+      "input/occurrence.bin": "44b26db82224a23fa4e03fbfe41aa7ab6e0cef472eb9354dca226a0598031945",
+      "work/gul/summarypy1.bin": "8f1e880150105d27e0ca36fc0c39061d083f97226e6596aa818b387c733be32c"
+    },
+    "results": [
+      {
+        "SummaryId": 1,
+        "SampleType": 1,
+        "MeanLoss": 500.0,
+        "SDLoss": 0.0
+      },
+      {
+        "SummaryId": 1,
+        "SampleType": 2,
+        "MeanLoss": 500.0,
+        "SDLoss": 0.0
+      }
+    ],
+    "expected": {
+      "mean_loss": 500,
+      "sd_loss": 0,
+      "periods": 2
+    },
+    "scope": "Native aalpy using the original upstream synthetic 500-loss/two-period case; full golden multi-summary file unavailable",
+    "missing_reference": "The two larger upstream summarypy*.bin files returned transport errors; no golden multi-summary regression claimed"
+  }
+}
