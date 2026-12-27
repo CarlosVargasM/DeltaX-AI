@@ -1,0 +1,163 @@
+{
+  "result": {
+    "metric": "Variación anual de volumen en pie, Site1, años 49–50",
+    "value": 8.812285963575277,
+    "unit": "m³/ha/año"
+  },
+  "evidence": {
+    "source": "https://github.com/xdsongy/3-PG2Py",
+    "revision": "5f1daba7d47d45ecff0f358cbf64774cd0bdd840",
+    "guide_page": 3,
+    "guide_sha256": "adeebc9d9059c17b6c43e31d9fb283da30aedd25051846519ee5d861e813937a",
+    "workbook_sha256": "93347616e712c06f6761a4878ec59fe940aa4bed7f53617a5485e8d4af98905d",
+    "source_file_sha256": {
+      "EnKF.py": "73054f1be01b0c6765aca061eea2a34e66f300cc2d978d4f577beaeec9c1940f",
+      "Spatial.py": "92f385b4359f2ee4e69ea1ee42751324cc85ec750b8eccc298b9ff6e6f8aebdb",
+      "getModelInitialParameterValues.py": "f28f61e62b39e8e4d47f3dd0441adb2a348321be5ac668a1dc295ad977b8a276",
+      "getSingleSiteParameters.py": "e38a6d789ecdd399a1cd62b422b5826b41791650c1b23cecd20a5300df1e27f1",
+      "getSiteSeries.py": "718dd0aa5538bd552c2480bd8ebcf8d5864663866dc6db054bcce0ee7e487d09",
+      "getSoilTypeData.py": "d49ec0d0a063a852b076ea33eb6973e9f6e244f8412c81aa735d477d018f11ba",
+      "globalVariables.py": "00da1459927eb5fb739d4f3f9f681b22a2859b8dd53e6b691aa7ad4fb02fcc42",
+      "main.py": "ea1032615d5e42435762110ec426f51153109d1b889b38c95e884a41661ca0b2",
+      "main_module.py": "a36c1b913ef1f86f33e834fa933c822dabcf7be72a8a11281f10860125c759d6",
+      "main_module_EnKF.py": "8c0a8527038aac6cd21309072f83e30b1964a21a1babd65fb08678ded242d755",
+      "main_module_spatial.py": "f4c6c431bf7935d697e092b3b90aa73893417ffc400585ace0344463b3332471",
+      "sobol_lib.py": "f9520bc158b938ce4cba03aeeaaeae4124d6be25bfcd2ce7ead6b1a26cf4301d",
+      "water_module.py": "279bb2439b5639f97cb4416cfb77e6eaee0028aad0731e60211391eb59f91767"
+    },
+    "reference_url": "https://github.com/xdsongy/3-PG2Py/blob/5f1daba7d47d45ecff0f358cbf64774cd0bdd840/User%20guide%20-%203-PG2Py.pdf",
+    "published_columns": [
+      "MeanDBH",
+      "BasalArea",
+      "StandVolume",
+      "MAI"
+    ],
+    "expected": {
+      "1": [
+        2.39570672566831,
+        0.945720208795411,
+        1.37447434369277,
+        3.29873842486205
+      ],
+      "2": [
+        2.51684794359141,
+        1.04378084290955,
+        1.56726401315413,
+        3.13452802630779
+      ],
+      "6": [
+        3.3407737173259,
+        1.8390328451979,
+        3.29316429022041,
+        3.95179714826413
+      ],
+      "7": [
+        3.43952438503316,
+        1.94936045119235,
+        3.5651049150776,
+        3.88920536190252
+      ],
+      "8": [
+        3.50996849126101,
+        2.03002693794054,
+        3.77312577926157,
+        3.77312577926128
+      ],
+      "9": [
+        3.57774344271404,
+        2.10918053187369,
+        3.98125564604166,
+        3.67500521173051
+      ],
+      "10": [
+        3.67850060321061,
+        2.22965171231412,
+        4.29394085896059,
+        3.68052073626884
+      ],
+      "12": [
+        4.14133031655843,
+        2.82601920243367,
+        5.86136811111763,
+        4.39602608333797
+      ],
+      "13": [
+        4.43445151737281,
+        3.24022514034581,
+        7.00818191769736,
+        4.94695194190376
+      ]
+    },
+    "actual": {
+      "1": [
+        2.395706725668306,
+        0.945720208795411,
+        1.3744743436927709,
+        3.29873842486205
+      ],
+      "2": [
+        2.5168479435914124,
+        1.0437808429095468,
+        1.5672640131541329,
+        3.1345280263077906
+      ],
+      "6": [
+        3.3407737173259036,
+        1.8390328451979023,
+        3.2931642902204126,
+        3.9517971482641348
+      ],
+      "7": [
+        3.4395243850331587,
+        1.9493604511923472,
+        3.565104915077601,
+        3.889205361902515
+      ],
+      "8": [
+        3.509968491261007,
+        2.0300269379405447,
+        3.7731257792615676,
+        3.773125779261281
+      ],
+      "9": [
+        3.5777434427140418,
+        2.1091805318736867,
+        3.981255646041661,
+        3.6750052117305065
+      ],
+      "10": [
+        3.678500603210612,
+        2.229651712314124,
+        4.293940858980591,
+        3.680520736268839
+      ],
+      "12": [
+        4.14133031655843,
+        2.8260192024336748,
+        5.861368111117628,
+        4.396026083337971
+      ],
+      "13": [
+        4.434451517372815,
+        3.240225140345809,
+        7.008181917697365,
+        4.946951941903758
+      ]
+    },
+    "numeric_checks": 36,
+    "max_absolute_difference": 2.000088983322712e-11,
+    "sites": {
+      "Site1": {
+        "monthly_rows": 596,
+        "last_volume_m3_ha": 603.4975390608106,
+        "last_year_volume_change_m3_ha": 8.812285963575277
+      },
+      "Site2": {
+        "monthly_rows": 596,
+        "last_volume_m3_ha": 371.68110131334055,
+        "last_year_volume_change_m3_ha": 6.329632185961543
+      }
+    },
+    "scope": "Unmodified published 3-PG2Py single-stand engine; independent checks on guide page 3. Final annual volume is a newly calculated output, not a published comparison; not CO2 flux."
+  }
+}
