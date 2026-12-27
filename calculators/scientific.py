@@ -18,7 +18,7 @@ FORECAST_MODELS = ('TimesFM 2.5', 'Chronos T5 small', 'Chronos 3 tiny',
 PROCESS_MODELS = ('AquaCrop-OSPy', 'RothC_Py', 'Banana-N', 'DSSAT', 'SIMPLE')
 CARBON_MODELS = ('ICBM', 'InVEST', 'Yasso')
 NUTRIENT_MODELS = ('QUEFTS',)
-NATIVE_EXPANSION = ('CBM-CFS3','CLIMADA','Oasis LMF','3-PG')
+NATIVE_EXPANSION = ('CBM-CFS3','CLIMADA','Oasis LMF','3-PG','MINIP')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -226,7 +226,8 @@ def evaluate(model, *inputs, mode='production', **kwargs):
         module=import_module({'CBM-CFS3':'calculators.cbm',
                               'CLIMADA':'calculators.climate_impact',
                               'Oasis LMF':'calculators.oasis',
-                              '3-PG':'calculators.threepg'}[model])
+                              '3-PG':'calculators.threepg',
+                              'MINIP':'calculators.minip'}[model])
         if mode == 'reference' and not inputs:
             if model == '3-PG':
                 return module.reference(kwargs['upstream'])
