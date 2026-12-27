@@ -1,0 +1,4 @@
+# Python environment with compatible native GDAL installation.
+climada==6.2.0
+pyproj>=3.7,<4
+wrapt<2
