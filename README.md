@@ -50,3 +50,7 @@ numérica), con [regresiones de los datos originales](validation/carbon_calculat
 y proveedores internos de entradas por territorio. Los alcances y las
 diferencias de versiones se documentan; no se infieren parámetros territoriales
 ausentes.
+
+También se incorporó el núcleo C++ de QUEFTS como dependencia externa fijada
+y verificada, con [12 salidas originales reproducidas](validation/quefts_20261227.json).
+La variante combinada con ML se mantiene diferenciada.
