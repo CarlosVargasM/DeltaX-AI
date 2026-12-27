@@ -906,7 +906,7 @@
     "Forecast reference comparisons use previous DeltaX holdout, not reproduction of proprietary upstream training data.",
     "National yield reference is not a field yield.",
     "AquaCrop-OSPy and SIMPLE are independent implementations; Banana-N and DSSAT reference fixtures are synthetic.",
-    "Territorial process-model provider is an interface, not connected to actual management and weather inputs yet.",
+    "DSSAT executed two regional weather/SoilGrids reference-management scenarios; other process-model providers still need study-zone model-native inputs.",
     "Coffee simulations use regional reference weather and soil with model scenario parameters. The 500 ha is a hypothetical scale, not a mapped parcel or observed farm.",
     "GPP, NPP and net system stock change are distinct metrics."
   ],
@@ -1206,5 +1206,265 @@
       }
     ],
     "matched": 16
-  }
+  },
+  "dssat_territorial_scenarios": [
+    {
+      "weather_cell": "sv05-weather-13.500,-88.125.csv",
+      "result": {
+        "metric": "Materia seca de grano simulada al último día",
+        "value": 3355.5,
+        "unit": "t"
+      },
+      "evidence": {
+        "model": "DSSAT",
+        "location": "SV-05",
+        "crop": "maize",
+        "area_ha": 500.0,
+        "source_inputs": {
+          "weather_native_artifact_id": 17312600518,
+          "weather_artifact_sha256": "15f57ccb25905451394af95ad6ad45cc1a184ad51e6ff71fc7a17e55185189c6",
+          "weather_file": "dynacof/sv05-weather-13.500,-88.125/full_sun/inputs/2-Meteorology.txt",
+          "weather_file_sha256": "c5795149ed3634b5ad92eb90bab62ebfabf1ad3f27574e27ca65fee2c0c56c7f",
+          "soilgrids": {
+            "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/data/soilgrids/territories.json",
+            "sha256": "02b19d57c458da9b9e3407fa84aa9625c0dd6b690253e32b855ed7a2eb7003ac",
+            "retrieved_at": "2026-12-25T21:47:58+00:00",
+            "nature": "modelled 250 m grid prediction at the reference point; not a field measurement nor a territorial average",
+            "resolution_m": 250,
+            "license": "CC BY 4.0"
+          },
+          "soil_layers": [
+            {
+              "bottom_cm": 5,
+              "SLCL": 34.9,
+              "SLSI": 39.8,
+              "SBDM": 1.06,
+              "SLOC": 6.33,
+              "SLHW": 6.1,
+              "SCEC": 35.4,
+              "SLLL": 0.18454074079689736,
+              "SDUL": 0.3993585357947522,
+              "SSAT": 0.5257248318315816,
+              "SSKS": 2.604667750261219,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 15,
+              "SLCL": 36.7,
+              "SLSI": 39.0,
+              "SBDM": 1.08,
+              "SLOC": 4.55,
+              "SLHW": 6.1,
+              "SCEC": 34.6,
+              "SLLL": 0.18797476466969898,
+              "SDUL": 0.3981138315562929,
+              "SSAT": 0.5245991836903217,
+              "SSKS": 2.3300812661923995,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 30,
+              "SLCL": 39.6,
+              "SLSI": 37.9,
+              "SBDM": 1.14,
+              "SLOC": 2.85,
+              "SLHW": 6.1,
+              "SCEC": 34.6,
+              "SLLL": 0.19224579134653652,
+              "SDUL": 0.39127595278059984,
+              "SSAT": 0.5150745656071929,
+              "SSKS": 1.6906844105652938,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 60,
+              "SLCL": 38.8,
+              "SLSI": 38.3,
+              "SBDM": 1.16,
+              "SLOC": 3.3,
+              "SLHW": 6.1,
+              "SCEC": 35.0,
+              "SLLL": 0.18952874387874397,
+              "SDUL": 0.38616135620194436,
+              "SSAT": 0.5075359585301797,
+              "SSKS": 1.5142572600134823,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 100,
+              "SLCL": 37.5,
+              "SLSI": 38.1,
+              "SBDM": 1.16,
+              "SLOC": 3.6399999999999997,
+              "SLHW": 6.2,
+              "SCEC": 34.7,
+              "SLLL": 0.18639928932628197,
+              "SDUL": 0.3827466005517042,
+              "SSAT": 0.5041778176357011,
+              "SSKS": 1.5229244707457104,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 200,
+              "SLCL": 34.0,
+              "SLSI": 38.7,
+              "SBDM": 1.17,
+              "SLOC": 3.63,
+              "SLHW": 6.2,
+              "SCEC": 34.6,
+              "SLLL": 0.17731662286149608,
+              "SDUL": 0.3732137485917136,
+              "SSAT": 0.49305788216483043,
+              "SSKS": 1.475162252567853,
+              "SRGF": 1.0
+            }
+          ],
+          "hydraulic_parameters": {
+            "method": "Rosetta3 arithmetic means + van Genuchten with pressure head in cm",
+            "version": "0.3.2"
+          },
+          "management": {
+            "planting_date": "2025-05-01",
+            "cultivar": "990002",
+            "elevation_m": 1425,
+            "basis": "configured reference scenario; other management settings are native DSSAT defaults"
+          }
+        },
+        "scope": "Regional reference weather and point-predicted SoilGrids; reference management, not observed farm yield",
+        "native": {
+          "rows": 86,
+          "GWAD_kg_ha": 6711.0
+        }
+      }
+    },
+    {
+      "weather_cell": "sv05-weather-14.000,-88.125.csv",
+      "result": {
+        "metric": "Materia seca de grano simulada al último día",
+        "value": 4412.0,
+        "unit": "t"
+      },
+      "evidence": {
+        "model": "DSSAT",
+        "location": "SV-05",
+        "crop": "maize",
+        "area_ha": 500.0,
+        "source_inputs": {
+          "weather_native_artifact_id": 17312600518,
+          "weather_artifact_sha256": "15f57ccb25905451394af95ad6ad45cc1a184ad51e6ff71fc7a17e55185189c6",
+          "weather_file": "dynacof/sv05-weather-14.000,-88.125/full_sun/inputs/2-Meteorology.txt",
+          "weather_file_sha256": "c754ded68e7c6c7c2a36d0c560d0eb54910833435bbf29e168665119ac252a9b",
+          "soilgrids": {
+            "source": "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-EarthEngine/main/data/soilgrids/territories.json",
+            "sha256": "02b19d57c458da9b9e3407fa84aa9625c0dd6b690253e32b855ed7a2eb7003ac",
+            "retrieved_at": "2026-12-25T21:47:58+00:00",
+            "nature": "modelled 250 m grid prediction at the reference point; not a field measurement nor a territorial average",
+            "resolution_m": 250,
+            "license": "CC BY 4.0"
+          },
+          "soil_layers": [
+            {
+              "bottom_cm": 5,
+              "SLCL": 34.9,
+              "SLSI": 39.8,
+              "SBDM": 1.06,
+              "SLOC": 6.33,
+              "SLHW": 6.1,
+              "SCEC": 35.4,
+              "SLLL": 0.18454074079689736,
+              "SDUL": 0.3993585357947522,
+              "SSAT": 0.5257248318315816,
+              "SSKS": 2.604667750261219,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 15,
+              "SLCL": 36.7,
+              "SLSI": 39.0,
+              "SBDM": 1.08,
+              "SLOC": 4.55,
+              "SLHW": 6.1,
+              "SCEC": 34.6,
+              "SLLL": 0.18797476466969898,
+              "SDUL": 0.3981138315562929,
+              "SSAT": 0.5245991836903217,
+              "SSKS": 2.3300812661923995,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 30,
+              "SLCL": 39.6,
+              "SLSI": 37.9,
+              "SBDM": 1.14,
+              "SLOC": 2.85,
+              "SLHW": 6.1,
+              "SCEC": 34.6,
+              "SLLL": 0.19224579134653652,
+              "SDUL": 0.39127595278059984,
+              "SSAT": 0.5150745656071929,
+              "SSKS": 1.6906844105652938,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 60,
+              "SLCL": 38.8,
+              "SLSI": 38.3,
+              "SBDM": 1.16,
+              "SLOC": 3.3,
+              "SLHW": 6.1,
+              "SCEC": 35.0,
+              "SLLL": 0.18952874387874397,
+              "SDUL": 0.38616135620194436,
+              "SSAT": 0.5075359585301797,
+              "SSKS": 1.5142572600134823,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 100,
+              "SLCL": 37.5,
+              "SLSI": 38.1,
+              "SBDM": 1.16,
+              "SLOC": 3.6399999999999997,
+              "SLHW": 6.2,
+              "SCEC": 34.7,
+              "SLLL": 0.18639928932628197,
+              "SDUL": 0.3827466005517042,
+              "SSAT": 0.5041778176357011,
+              "SSKS": 1.5229244707457104,
+              "SRGF": 1.0
+            },
+            {
+              "bottom_cm": 200,
+              "SLCL": 34.0,
+              "SLSI": 38.7,
+              "SBDM": 1.17,
+              "SLOC": 3.63,
+              "SLHW": 6.2,
+              "SCEC": 34.6,
+              "SLLL": 0.17731662286149608,
+              "SDUL": 0.3732137485917136,
+              "SSAT": 0.49305788216483043,
+              "SSKS": 1.475162252567853,
+              "SRGF": 1.0
+            }
+          ],
+          "hydraulic_parameters": {
+            "method": "Rosetta3 arithmetic means + van Genuchten with pressure head in cm",
+            "version": "0.3.2"
+          },
+          "management": {
+            "planting_date": "2025-05-01",
+            "cultivar": "990002",
+            "elevation_m": 1425,
+            "basis": "configured reference scenario; other management settings are native DSSAT defaults"
+          }
+        },
+        "scope": "Regional reference weather and point-predicted SoilGrids; reference management, not observed farm yield",
+        "native": {
+          "rows": 103,
+          "GWAD_kg_ha": 8824.0
+        }
+      }
+    }
+  ]
 }
