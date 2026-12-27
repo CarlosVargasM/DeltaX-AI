@@ -510,10 +510,10 @@
       "group": "original",
       "institution_hint": "Swedish research",
       "domain": "carbon",
-      "source_url": "https://www.slu.se/en/",
-      "source_status": "related_implementation_verified_exact_model_pending",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "source_url": "https://www.oandren.com/ICBM/1-35.pdf",
+      "source_status": "original_paper_equations_and_table_verified",
+      "integration_status": "exact_equation_calculator_executed",
+      "validation_status": "published_equilibrium_values_reproduced",
       "upstream": {
         "repo": "LukeEcomod/SoilCarbon",
         "code_license": null,
@@ -521,7 +521,10 @@
         "default_branch": "master",
         "archived": false,
         "source_access": "verified"
-      }
+      },
+      "adapter": "calculators/carbon_models.py",
+      "evidence": "validation/carbon_calculators_20261227.json",
+      "territorial_validation": "pending_initial_pool_partition_carbon_input_humification_and_climate_factor"
     },
     {
       "id": 27,
@@ -532,8 +535,8 @@
       "domain": "carbon",
       "source_url": "https://www.syke.fi/en-US",
       "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "integration_status": "published_equation_calculator_executed",
+      "validation_status": "historical_original_fixture_reproduced_new_parameters_differ",
       "upstream": {
         "repo": "YASSOmodel/Yasso20",
         "code_license": "GPL-3.0",
@@ -541,7 +544,10 @@
         "default_branch": "main",
         "archived": false,
         "source_access": "verified"
-      }
+      },
+      "adapter": "calculators/yasso.py",
+      "evidence": "validation/carbon_calculators_20261227.json",
+      "territorial_validation": "pending_AWENH_pool_partition_and_litter_composition"
     },
     {
       "id": 28,
@@ -961,8 +967,8 @@
       "domain": "ecosystems",
       "source_url": "https://naturalcapitalproject.stanford.edu/software/invest",
       "source_status": "repository_metadata_and_commit_verified",
-      "integration_status": "not_integrated",
-      "validation_status": "not_run",
+      "integration_status": "carbon_area_aggregation_calculator_executed",
+      "validation_status": "official_regression_values_reproduced_not_native_GIS",
       "upstream": {
         "repo": "natcap/invest",
         "code_license": "Apache-2.0",
@@ -970,7 +976,10 @@
         "default_branch": "main",
         "archived": false,
         "source_access": "verified"
-      }
+      },
+      "adapter": "calculators/carbon_models.py",
+      "evidence": "validation/carbon_calculators_20261227.json",
+      "territorial_validation": "pending_comparable_land_cover_and_four_carbon_pools"
     },
     {
       "id": 54,
