@@ -1,5 +1,22 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeltaX AI · Calculadoras</title><link rel="stylesheet" href="demo.css"><script type="module" src="demo.mjs"></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeltaX AI · Calculadoras</title><link rel="stylesheet" href="demo.css"><script type="module" src="demo.mjs"></script>
+<style id="deltax-territorial-ui-v1">
+@media screen{
+
+/* DeltaX Territorial UI v1 — presentation only, no data or model changes. */
+:root{--dx-focus:#e0b64d;--dx-radius:16px}
+button:not(:disabled),a,input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--dx-focus);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+button:not(:disabled):active{filter:brightness(.96)}
+table,.value,.metric strong,.metric b,#tiles strong,.answer{font-variant-numeric:tabular-nums}
+button:not(:disabled):hover{border-color:var(--dx-focus)}
+progress{accent-color:var(--dx-focus)}
+@media(prefers-reduced-motion:reduce){button,a,input,select,textarea{transition:none!important}}
+body{background:radial-gradient(ellipse at 80% 0,#253d2b,transparent 55%),#0b1917}.result{border-color:#568165;box-shadow:0 12px 40px #0004;background:radial-gradient(ellipse at 10% 5%,#2d4936,transparent 75%),#152d24}.result .answer{letter-spacing:-.06em}.layout>form{box-shadow:0 8px 24px #0002}button{transition:background-color .16s ease,box-shadow .16s ease}button:not(:disabled):hover{box-shadow:0 0 0 3px #c4f17e30}@media(prefers-reduced-motion:no-preference){.intro,.layout>form,.result{animation:dx-calc-fade .4s ease-out both}@keyframes dx-calc-fade{from{opacity:.3}to{opacity:1}}}
+}
+</style>
+</head>
 <body><header><a href="index.html" class="brand"><img src="https://raw.githubusercontent.com/CarlosVargasM/DeltaX-FinancialIntelligence/main/docs/logo-oficial.webp" alt="DeltaX"><strong>DeltaX AI</strong></a><a href="index.html">Modelos →</a></header>
 <main><section class="intro"><h1>Calculadoras inteligentes</h1><p>Elige qué quieres calcular.</p></section>
 <div class="layout"><form id="form"><label for="operation">Calculadora</label><select id="operation"></select><div id="fields"></div><button id="submit" type="submit">Calcular</button></form>
