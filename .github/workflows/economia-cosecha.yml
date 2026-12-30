@@ -1,0 +1,28 @@
+name: Pronóstico económico de la cosecha
+on:
+  workflow_dispatch:
+  push:
+    branches: [economia-cosecha-2027]
+    paths: ['validation/economia_cosecha.py','.github/workflows/economia-cosecha.yml']
+permissions:
+  contents: write
+jobs:
+  pronostico:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements/forecast.txt requests
+      - run: python -m validation.economia_cosecha site-data/harvest-economics.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-data/harvest-economics.json
+          git commit -m "Pronóstico de precios de café e insumos hasta diciembre de 2027 [skip ci]"
+          git push
