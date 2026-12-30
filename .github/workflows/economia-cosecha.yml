@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [economia-cosecha-2027]
-    paths: ['validation/economia_cosecha.py','validation/clima_co2.py','.github/workflows/economia-cosecha.yml']
+    paths: ['validation/economia_cosecha.py','validation/clima_co2.py','validation/cosecha_clima.py','.github/workflows/economia-cosecha.yml']
 permissions:
   contents: write
 jobs:
@@ -21,9 +21,10 @@ jobs:
       - run: pip install -r requirements/forecast.txt requests h3
       - run: python -m validation.economia_cosecha site-data/harvest-economics.json
       - run: python -m validation.clima_co2 site-data/climate-co2.json
+      - run: python -m validation.cosecha_clima site-data/harvest-climate.json site-data/climate-co2.json
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site-data/harvest-economics.json site-data/climate-co2.json
+          git add site-data/harvest-economics.json site-data/climate-co2.json site-data/harvest-climate.json
           git commit -m "Pronóstico de precios de café e insumos hasta diciembre de 2027 [skip ci]"
           git push
