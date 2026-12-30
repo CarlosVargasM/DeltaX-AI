@@ -55,9 +55,13 @@ def main(salida):
     out={'schema':'deltax.climate-co2/1','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),'source':'NASA POWER (diario) y Sentinel-2 de DeltaX-MRV','method':'DeltaX-MRV/engine/daily_gpp.py','co2_scope':'absorción bruta de las plantas; no es captura neta ni crédito','cells':{},'territories':{}}
     PAR={}
     for g in sorted(set(celda.values())):
-        k=f'{g[0]},{g[1]}'; W,U=power(*g,['T2M','T2M_MAX','T2M_MIN','PRECTOTCORR','RH2M','GWETROOT'],'19910101',hoy.strftime('%Y%m%d')); P,UP=power(*g,['ALLSKY_SFC_PAR_TOT'],'20220501',hoy.strftime('%Y%m%d'))
+        k=f'{g[0]},{g[1]}'; W,U=power(*g,['T2M','T2M_MAX','T2M_MIN','PRECTOTCORR','RH2M','GWETROOT'],'19910101',hoy.strftime('%Y%m%d')); P,UP=power(*g,['ALLSKY_SFC_PAR_TOT','ALLSKY_SFC_SW_DWN'],'20220501',hoy.strftime('%Y%m%d'))
         u=UP['ALLSKY_SFC_PAR_TOT'].lower().replace(' ',''); fa=1 if 'mj' in u else 3.6 if 'kw' in u and 'hr' in u else .0864
-        PAR[g]=({d:x*fa for d,x in P['ALLSKY_SFC_PAR_TOT'].items()},W['T2M']); c={'units':U}
+        par0={d:x*fa for d,x in P['ALLSKY_SFC_PAR_TOT'].items()}; sw=P['ALLSKY_SFC_SW_DWN']; us=UP['ALLSKY_SFC_SW_DWN'].lower(); fs=1 if 'mj' in us else 3.6
+        co=[d for d in par0 if d in sw]; ra=sum(par0[d] for d in co)/sum(sw[d]*fs for d in co); ult_par=max(par0)      # días recientes: radiación solar de la misma fuente × proporción observada
+        for d,x in sw.items():
+            if d>ult_par:par0[d]=x*fs*ra
+        PAR[g]=(par0,W['T2M']); c={'units':U,'par_observed_to':ult_par.isoformat(),'par_ratio':round(ra,4),'light_to':max(par0).isoformat()}; print('luz',ult_par,max(par0),round(ra,3))
         for n,v,s in(('rain_mm','PRECTOTCORR',True),('temp_c','T2M',False),('soil_water','GWETROOT',False)):
             m=mensual(W[v],s); nor=defaultdict(list)
             for a,b in m.items():
