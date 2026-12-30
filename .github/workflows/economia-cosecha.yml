@@ -3,13 +3,13 @@ on:
   workflow_dispatch:
   push:
     branches: [economia-cosecha-2027]
-    paths: ['validation/economia_cosecha.py','.github/workflows/economia-cosecha.yml']
+    paths: ['validation/economia_cosecha.py','validation/clima_co2.py','.github/workflows/economia-cosecha.yml']
 permissions:
   contents: write
 jobs:
   pronostico:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       PYTHONPATH: ${{ github.workspace }}
     steps:
@@ -18,11 +18,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements/forecast.txt requests
+      - run: pip install -r requirements/forecast.txt requests h3
       - run: python -m validation.economia_cosecha site-data/harvest-economics.json
+      - run: python -m validation.clima_co2 site-data/climate-co2.json
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site-data/harvest-economics.json
+          git add site-data/harvest-economics.json site-data/climate-co2.json
           git commit -m "Pronóstico de precios de café e insumos hasta diciembre de 2027 [skip ci]"
           git push
