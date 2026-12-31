@@ -50,7 +50,7 @@ def main(sal,clima):
         ll={y:F[y][0]+F[y][1]+F[y][2] for y in an}; o=sorted(an,key=ll.get); k=len(o)//3; med=lambda s:float(np.mean([Y[a]/np.mean([Y[b] for b in (a-1,a,a+1) if b in Y])-1 for a in s]))
         hi={m:float(f(h,2027-max(Y))['point'][-1]) for m,f in AI.items()}; g=math.exp(float(e.sum()))
         me=lambda X:{m:round(float(np.mean(v)),4) if v else None for m,v in X.items()}
-        adopta=bool(E['mediana']) and sum(np.mean(EC[m]) for m in AI)<sum(np.mean(E[m]) for m in AI)      # solo se usa donde reduce el error medido
+        adopta=bool(E['mediana'] and sum(np.mean(EC[m]) for m in AI)<sum(np.mean(E[m]) for m in AI))      # solo se usa donde reduce el error medido
         out['crops'][c]={'last_year':max(Y),'effect_2027':round(g-1,4),'parts':{x:round(float(e[i]+e[i+n]),4) for i,x in enumerate(EPOCAS)},'yield_ai':{m:round(v,5) for m,v in hi.items()},'yield_with_climate':{m:round(v*g,5) for m,v in hi.items()},'mape':me(E),'mape_with_climate':me(EC),'adopted':adopta,'tests':len(E['mediana']),'dry_years':[round(med(o[:k]),4),o[:k][:6]],'wet_years':[round(med(o[-k:]),4),o[-k:][-6:]]}
         print(c,json.dumps(out['crops'][c],ensure_ascii=False),flush=True)
     json.dump(out,open(sal,'w'),ensure_ascii=False,indent=1,allow_nan=False)
