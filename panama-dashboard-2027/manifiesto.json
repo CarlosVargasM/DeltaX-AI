@@ -1,0 +1,45 @@
+{
+ "fecha": "2027-01-01",
+ "archivos": [
+  {
+   "archivo": "LICENCIA-DATOS.md",
+   "bytes": 540,
+   "sha256": "00907015ac88d5aec7871cb6d85e6b4635fe8cd7a7e2901873934ece9e492475"
+  },
+  {
+   "archivo": "consumo/README.md",
+   "bytes": 457,
+   "sha256": "789ca26e43a01ae7a58ae46e2bb42048c75b067c6946b3635700508a2a9f0dcd"
+  },
+  {
+   "archivo": "datos/vigor_84.json",
+   "bytes": 22621,
+   "sha256": "51233b3a526753a579d391f4aaea66fd9382aa6f0f5ef69fd039102fa43bbefe"
+  },
+  {
+   "archivo": "datos/vigor_moirai.json",
+   "bytes": 3775,
+   "sha256": "2af05735aacea657eddc98153cc84dfb10700d78fb92459dfcd8999502f87418"
+  },
+  {
+   "archivo": "datos/vigor_parques.json",
+   "bytes": 5001,
+   "sha256": "58f45452878362aa337017014197e32b4068d731da661d257779a3a2287915f0"
+  },
+  {
+   "archivo": "programas/vigor_84.py",
+   "bytes": 4245,
+   "sha256": "04018b2d2dd0e2a7d576abf0966f2d469732f13b75d863a5705534dbb592440c"
+  },
+  {
+   "archivo": "programas/vigor_moirai.py",
+   "bytes": 2228,
+   "sha256": "f0f34b01fd0ef2dd6f71eccd92720574807902f5f7c005482a99382e1b0a12d8"
+  },
+  {
+   "archivo": "programas/vigor_parques.py",
+   "bytes": 2652,
+   "sha256": "a2b469b2ebb0f2df413ba76884eaa29702dd77e092fefc4cd3f8b4ab106977f3"
+  }
+ ]
+}
