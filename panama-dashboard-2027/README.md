@@ -4,7 +4,7 @@
 
 **Licencia y uso.** Chronos y TimesFM, Apache 2.0. Moirai 2.0, CC BY-NC 4.0, solo para uso no comercial.
 
-Resultados del tablero DeltaX para Panamá 2027. Son archivos nuevos: no cambian maestros, motores, SQL, workflows ni configuración. Los programas citan rutas del paquete del tablero.
+Resultados del tablero DeltaX para Panamá 2027. Son archivos nuevos: no cambian maestros, motores, SQL, workflows ni configuración. Los programas citan rutas del paquete del tablero. La carpeta `consumo/` trae los formatos que leen los motores de DeltaX y el lector `leer.py`.
 
 | Archivo | Bytes | SHA-256 |
 |---|---:|---|
